@@ -2,17 +2,17 @@
   "schemaVersion": "2",
   "generatedBy": "kbd-runtime",
   "projectionContractVersion": 2,
-  "sourceRevision": 117,
-  "derivedRevision": 117,
+  "sourceRevision": 168,
+  "derivedRevision": 168,
   "frontier": {
-    "464b5e51-b329-43fd-93b7-ba899d827cd0": 113,
+    "464b5e51-b329-43fd-93b7-ba899d827cd0": 164,
     "f480dc0e-b72c-4dda-88fc-06aeedbfa3f8": 4
   },
   "conflictCount": 0,
   "phase": "phase-3-voice-validation",
   "phaseId": "phase-3-voice-validation",
   "parentPhase": null,
-  "last_updated": "2026-10-26T14:23:21.048969Z",
+  "last_updated": "2026-10-26T23:36:18.680684Z",
   "last_updated_by": "kbd-runtime",
   "changes_total": 3,
   "changes_completed": 3,
@@ -50,8 +50,8 @@
     "runId": "phase-3b-substrate-hardening-20261026T085321Z",
     "primaryCounter": "implementation",
     "implementation": {
-      "completed": 22,
-      "total": 23,
+      "completed": 23,
+      "total": 24,
       "status": "BLOCKED"
     },
     "evidence": {

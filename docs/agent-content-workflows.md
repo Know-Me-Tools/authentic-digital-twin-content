@@ -18,6 +18,11 @@ Read the package's `SKILL.md`, then the relevant references:
 - `references/profile-onboarding.md` and `templates/evidence-handoff.template.md`:
   explicit profile/source authority, collector/curator/ingestion handoffs, reviewed
   UTF-8 spans, held-out splits, versioning and deletion/invalidation receipts.
+- `references/article-workflow.md`, `templates/article-packet.template.md` and
+  `templates/article-evaluation.template.md`: situation-specific source selection,
+  reader problem/stakes, accessible mechanism, usable result and separate evaluation.
+  `references/article-worked-example.md` demonstrates an incomplete synthetic corpus
+  and an editable worksheet without claiming authentic generation.
 - `references/surreal-memory-schema.md`: optional projection of canonical files.
 - `references/shadow-pattern-detector.md`: scoped soft warnings, not a personality
   diagnosis or a substitute for author review.
@@ -35,9 +40,12 @@ rules and evaluation results separate; a previous selection or the bundled refer
 is never an implicit default. The uncomfortable failure is fluent output assembled
 from another author's rules or AI text mislabeled as authentic owner evidence.
 
-- **Generate:** identify the author, target surface, register, and tier; read the
-  author's index, state, and all eleven numbered substrate documents. Apply that
-  author's rejection filters and supported heuristics. Draft and annotate output.
+- **Generate:** identify the author, audience, channel, purpose, register and tier;
+  read index/state and the generation-safe training views of all eleven numbered
+  documents. Never load mixed held-out text into the composing context. Apply
+  context-supported rules and current instructions, then draft and annotate. Articles
+  use the packet and separate evaluation receipt; an incomplete plan does not bypass
+  the original-word/register gates.
 - **Rewrite:** preserve source provenance, classify blocks by actual contribution,
   and retain blocks designated AI verbatim unchanged. An agent's rewrite is still
   AI-generated until a human's substantive contribution is evidenced.
@@ -114,6 +122,16 @@ or optional EdgeQuake require scoped destination authorization and live verifica
 Keep configuration validation distinct from tested compatibility. MCP evidence tools
 and replay are metadata-only; raw-source inspection uses authorized current evidence
 views. No source payload belongs in durable job/transport event logs.
+
+The local article workflow adds explicit source/context selection, draft import,
+evaluation and export; inspect the installed capability before use. It is not
+automatic semantic retrieval, rule extraction or a prose generator. Service-held-out
+evaluation returns IDs/hashes and descriptive aggregates only, never excerpts.
+Independence remains unverified because raw access and pasted drafts cannot establish
+blindness. Distinct channels are not reviewed registers; the service's missing
+register field leaves Gate 2 unverified. Portable manual records may document
+registers separately. Artifact verification is operator-reported unless supported
+by actual execution evidence; human voice approval remains a separate author verdict.
 
 ## Verification at the task boundary
 

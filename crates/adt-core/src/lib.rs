@@ -1,10 +1,12 @@
 //! Host-owned, durable application operations shared by HTTP and MCP.
 //!
 //! This crate is deliberately independent of transports, credentials and remote clients.
+mod article;
 mod external;
 mod models;
 mod store;
 
+pub use article::*;
 pub use external::*;
 pub use models::*;
 pub use store::{MAX_EVIDENCE_BYTES, RebuildWork, Store};

@@ -4,6 +4,7 @@ import { createApi, dateLabel, readable } from './api.mts';
 import type { Api, Capabilities, Evidence, EvidenceInput, Job, JobEvent, Profile } from './api.mts';
 import { EvidenceForm } from './EvidenceForm';
 import { ServiceDiscovery } from './ServiceDiscovery';
+import { ArticleWorkbench } from './ArticleWorkbench';
 
 const activeStatuses = new Set(['queued', 'running']);
 const errorMessage = (error: unknown) => error instanceof Error ? error.message : 'The request failed. Try again.';
@@ -172,6 +173,7 @@ function ProfileWorkspace({ api, initialProfile, onProfile }: { api: Api; initia
         {!jobs.length ? <p className="muted activity-empty">No rebuilds yet. Your first job will appear here.</p> : <><label className="job-select">Rebuild job<select aria-label="Rebuild job" value={activeJob} onChange={event => setActiveJob(event.target.value)}>{jobs.map(item => <option key={item.id} value={item.id}>v{item.source_version} · {readable(item.status)} · {dateLabel(item.created_at)}</option>)}</select></label>{job && <JobActivity key={job.id} api={api} profileId={profileId} job={job} />}</>}
       </section>
     </aside></div>
+    {!loading && <ArticleWorkbench key={`${profile.id}:${profile.version}:${refresh}`} api={api} profile={profile} evidence={evidence} onCorpusChange={() => { setNotice('Article content cleared while the current corpus is refreshed. Changed evidence invalidates older packets and drafts.'); setRefresh(value => value + 1); }} />}
     {pendingDelete && <DeleteDialog source={pendingDelete} busy={busy} error={error} onCancel={() => setPendingDelete(null)} onConfirm={removeEvidence} />}
   </>;
 }

@@ -34,6 +34,8 @@ On Windows, supply an absolute Windows configuration path. Open `http://127.0.0.
 
 Raw source inspection is authenticated REST with no-store caching. MCP tools and persisted replay return metadata only. This prevents transport history from retaining deleted source bodies. Source text is still sensitive while actively stored; directory backup and host access policy remain the operator's responsibility.
 
+For articles, use the [local writing workflow](article-writing.md): prepare a situation-specific evidence packet, import a draft and usable artifact, inspect its separate evaluation, and export Markdown with provenance. It works with remote integrations disabled. It does not run a language model or certify voice, factual truth or production readiness. The [article API](mcp/article-workflow.md) documents current fields and permissions.
+
 ## External integration decision
 
 Use UAR for orchestration with its existing liter-llm inference integration. Keep consent, provenance, profile authorization and deletion policy in this service. The [architecture decision](architecture/decision-multi-profile-service.md) links source assessments. The [executor guide](storage/adapters.md) documents concrete UAR upload, search, task admission, result reconciliation and cleanup, plus memory entity projection and scoped graph reads. These operations require explicit per-profile grants and current evidence permissions. The service does not install teams, migrate SurrealDB or ingest account data automatically.

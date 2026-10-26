@@ -28,7 +28,7 @@
     },
     {
       "path": "SKILL.md",
-      "sha256": "b025db5888b6b68d2bb00ba8fb9ed0068cb26c37a3de2e14d658dba21eb5c517",
+      "sha256": "374da20278aae28b1cc2f00fc5c154f0bc16a50bdde3d9989f36a348fa6d9bd3",
       "source": "skills/authentic-digital-twin-content/SKILL.md"
     },
     {
@@ -187,6 +187,16 @@
       "source": "skills/authentic-digital-twin-content/references/annotation-scheme.md"
     },
     {
+      "path": "references/article-worked-example.md",
+      "sha256": "f0678eb1572262b0cbdce329fa25b0e731da1baaf3dae02d7c4fab0bda9331ad",
+      "source": "skills/authentic-digital-twin-content/references/article-worked-example.md"
+    },
+    {
+      "path": "references/article-workflow.md",
+      "sha256": "4082ac6019a3cc3b88eb54e97bc3f129ff33482e1a7ea331f3e98b90ca2645b0",
+      "source": "skills/authentic-digital-twin-content/references/article-workflow.md"
+    },
+    {
       "path": "references/authenticity-standard.md",
       "sha256": "80de9060b4569a613b9d2f3ea817f1a639dbf7d8b9479b44938c23f571dcc5bd",
       "source": "skills/authentic-digital-twin-content/references/authenticity-standard.md"
@@ -230,6 +240,16 @@
       "path": "templates/STATE.template.md",
       "sha256": "54a1a7c09a9a01657c4c0a5f534e45e0839c2cc3cfb485d79bd566aa7509b54a",
       "source": "skills/authentic-digital-twin-content/templates/STATE.template.md"
+    },
+    {
+      "path": "templates/article-evaluation.template.md",
+      "sha256": "23575f3aa3e9e22e401095e2aced2ddd3ecb432077c9b2ecb0d413dc0e7b6035",
+      "source": "skills/authentic-digital-twin-content/templates/article-evaluation.template.md"
+    },
+    {
+      "path": "templates/article-packet.template.md",
+      "sha256": "000a1e97a37b06b1ea6271715bc1dc20d42ffc8031ec9ac660ec3264a5d871e8",
+      "source": "skills/authentic-digital-twin-content/templates/article-packet.template.md"
     },
     {
       "path": "templates/evidence-handoff.template.md",

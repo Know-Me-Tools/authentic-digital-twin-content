@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "platform": "darwin",
+  "observed_at": "2026-10-26T23:18:08.096Z",
+  "source": "native_inventory",
+  "status": "inspection_unavailable",
+  "candidates": [
+    {
+      "id": "47bdc997f888cdb3230b1c81d9ded78b39a06aa873e3f6d06858ead350b0a79c",
+      "kind": "liter_llm",
+      "label": "ai.prometheus.liter-llm-api",
+      "domain": "user",
+      "executable_name": "liter-llm-api-launch.sh",
+      "endpoint_hint": null,
+      "listen_hint": null,
+      "found": true,
+      "running": "unknown",
+      "pid": null,
+      "health": "unknown",
+      "compatibility": "unknown",
+      "authorization": "not_granted",
+      "observed_version": null,
+      "reasons": [
+        "Inventory is not a health, compatibility or authorization check.",
+        "Set an explicit nonsecret endpoint; no endpoint was inferred from environment or config files."
+      ]
+    },
+    {
+      "id": "ace228264d54514572b9e866e6dde5d65368041d9651229296533215854ec2bf",
+      "kind": "surreal_memory",
+      "label": "ai.prometheus.surreal-memory-native",
+      "domain": "user",
+      "executable_name": "surreal-memory-server",
+      "endpoint_hint": null,
+      "listen_hint": null,
+      "found": true,
+      "running": "unknown",
+      "pid": null,
+      "health": "unknown",
+      "compatibility": "unknown",
+      "authorization": "not_granted",
+      "observed_version": null,
+      "reasons": [
+        "Inventory is not a health, compatibility or authorization check.",
+        "Set an explicit nonsecret endpoint; no endpoint was inferred from environment or config files."
+      ]
+    },
+    {
+      "id": "1b1681c0bbdb3e29cc3e4ccf5124c83d80da3537f148c72a403ab41ff9087418",
+      "kind": "surrealdb",
+      "label": "ai.prometheus.surrealdb-native",
+      "domain": "user",
+      "executable_name": "surreal",
+      "endpoint_hint": null,
+      "listen_hint": null,
+      "found": true,
+      "running": "unknown",
+      "pid": null,
+      "health": "unknown",
+      "compatibility": "unknown",
+      "authorization": "not_granted",
+      "observed_version": null,
+      "reasons": [
+        "Inventory is not a health, compatibility or authorization check.",
+        "Set an explicit nonsecret endpoint; no endpoint was inferred from environment or config files."
+      ]
+    },
+    {
+      "id": "3af2e901d339bcd486951a0edd4590603cafb0f9f523475afac0264063237d3c",
+      "kind": "uar",
+      "label": "com.prometheus.universal-agent-runtime",
+      "domain": "user",
+      "executable_name": "universal-agent-runtime",
+      "endpoint_hint": null,
+      "listen_hint": null,
+      "found": true,
+      "running": "unknown",
+      "pid": null,
+      "health": "unknown",
+      "compatibility": "unknown",
+      "authorization": "not_granted",
+      "observed_version": null,
+      "reasons": [
+        "Inventory is not a health, compatibility or authorization check.",
+        "Set an explicit nonsecret endpoint; no endpoint was inferred from environment or config files."
+      ]
+    }
+  ],
+  "resolutions": [
+    {
+      "kind": "uar",
+      "source": "discovery",
+      "status": "requires_verification",
+      "candidate_id": null,
+      "endpoint_hint": null,
+      "reason": "Existing candidate found. Verify running service identity, health, required version/capabilities and profile authorization before reuse."
+    },
+    {
+      "kind": "surreal_memory",
+      "source": "discovery",
+      "status": "requires_verification",
+      "candidate_id": null,
+      "endpoint_hint": null,
+      "reason": "Existing candidate found. Verify running service identity, health, required version/capabilities and profile authorization before reuse."
+    },
+    {
+      "kind": "surrealdb",
+      "source": "discovery",
+      "status": "requires_verification",
+      "candidate_id": null,
+      "endpoint_hint": null,
+      "reason": "Existing candidate found. Verify running service identity, health, required version/capabilities and profile authorization before reuse."
+    },
+    {
+      "kind": "liter_llm",
+      "source": "discovery",
+      "status": "requires_verification",
+      "candidate_id": null,
+      "endpoint_hint": null,
+      "reason": "Existing candidate found. Verify running service identity, health, required version/capabilities and profile authorization before reuse."
+    },
+    {
+      "kind": "edgequake",
+      "source": "none",
+      "status": "not_found",
+      "candidate_id": null,
+      "endpoint_hint": null,
+      "reason": "No active launch-agent candidate found. Configure an existing endpoint manually."
+    }
+  ],
+  "warnings": [
+    "Native inspection is unavailable or incomplete. Missing running state remains unknown."
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "contractVersion": "1",
+  "kind": "kbd.adopted-contract",
+  "identity": {
+    "projectId": "fc7e5931-e8c0-49de-9cd6-5a491afe5fe7",
+    "runId": "phase-3b-substrate-hardening-20261026T085321Z",
+    "phaseId": "article-workflow",
+    "planRevision": 1,
+    "contractDigest": "ae9c72a4f6151c8660a9746f824ae6678aa9b73da7581134881ad369f1ad42af"
+  },
+  "digestNormalization": {
+    "algorithm": "sha256",
+    "command": "jq -S -c 'del(.identity.contractDigest) | del(.identity.planRevision)'",
+    "stalenessRule": "Reject any digest different from the latest non-superseded canonical adoption decision."
+  },
+  "adoptionSource": "User explicitly continued Digital Twin for articles with KBD and teams; local attributable writing/evaluation path independent of live UAR. User requirements: real-life problem and reader stakes, accessible mechanism, usable production code or artifact. No private external transmission.",
+  "decisionOwner": "Owner scope; Codex integrator for bounded local milestone",
+  "amendmentPolicy": "Material scope changes require owner instruction and superseding canonical adoption; do not silently expand.",
+  "releaseClaim": {
+    "userOperation": "Prepare source-attributed article packet, import a draft, inspect separate held-out descriptive evaluation and export current content through local authenticated service/admin and portable skill.",
+    "supportedEnvironments": [
+      "macOS local real Axum/React/Chrome boundary with synthetic authors"
+    ],
+    "currentCapabilities": "Preserved adapter phase at82ad0f4; no local article workflow before this change.",
+    "explicitUnknowns": [
+      "Human voice acceptance",
+      "Factual entailment and independently executed artifact quality",
+      "Evaluator independence from externally accessed sources",
+      "Live UAR1.3.0/provider/remote Surreal3.3.0",
+      "Windows/Linux execution"
+    ]
+  },
+  "statusVocabulary": [
+    "PASS",
+    "FAIL",
+    "BLOCKED",
+    "UNKNOWN"
+  ],
+  "scenarioMatrix": [
+    {
+      "id": "AR-01",
+      "name": "Eligible situational packet",
+      "ownerTask": "2+3",
+      "productionEntry": "Real authenticated Axum/Store/files plus built React/Chrome and portable skill scenario as applicable",
+      "oracle": "Exact spans/hash/offsets and context reasons; mixed and held-out duplicate material never becomes voice evidence; inadequate corpus remains explicit.",
+      "negativeControl": "Foreign or ineligible evidence cannot enter packet.",
+      "realCollaborators": [
+        "Real production Store and filesystem",
+        "Real Axum HTTP/MCP",
+        "Built React and Chrome for UI",
+        "Portable package and exact generated bundle"
+      ],
+      "fixtures": "Synthetic author text, tokens and isolated local data roots only; remote integrations disabled",
+      "evidence": "Commands/exits/assertions, source and fixture hashes, screenshots, independent review and explicit NOT RUN gates"
+    },
+    {
+      "id": "AR-02",
+      "name": "Draft import, restart and export",
+      "ownerTask": "2+3",
+      "productionEntry": "Real authenticated Axum/Store/files plus built React/Chrome and portable skill scenario as applicable",
+      "oracle": "Real service completes packet/import/evaluation/export with disabled integrations and restart; provenance/disclosure/source manifest retained.",
+      "negativeControl": "Unknown citation, absent claim or stale version rejected; no fake production or voice approval.",
+      "realCollaborators": [
+        "Real production Store and filesystem",
+        "Real Axum HTTP/MCP",
+        "Built React and Chrome for UI",
+        "Portable package and exact generated bundle"
+      ],
+      "fixtures": "Synthetic author text, tokens and isolated local data roots only; remote integrations disabled",
+      "evidence": "Commands/exits/assertions, source and fixture hashes, screenshots, independent review and explicit NOT RUN gates"
+    },
+    {
+      "id": "AR-03",
+      "name": "Separated held-out evaluation and revision",
+      "ownerTask": "2+3",
+      "productionEntry": "Real authenticated Axum/Store/files plus built React/Chrome and portable skill scenario as applicable",
+      "oracle": "Permitted held-out original metrics are draft/corpus-bound; service never supplies held-out text; revision changes hash and invalidates old evaluation.",
+      "negativeControl": "Missing permission/coverage remains incomplete; no authenticity score or independence claim.",
+      "realCollaborators": [
+        "Real production Store and filesystem",
+        "Real Axum HTTP/MCP",
+        "Built React and Chrome for UI",
+        "Portable package and exact generated bundle"
+      ],
+      "fixtures": "Synthetic author text, tokens and isolated local data roots only; remote integrations disabled",
+      "evidence": "Commands/exits/assertions, source and fixture hashes, screenshots, independent review and explicit NOT RUN gates"
+    },
+    {
+      "id": "AR-04",
+      "name": "Isolation and private payload invalidation",
+      "ownerTask": "2+3",
+      "productionEntry": "Real authenticated Axum/Store/files plus built React/Chrome and portable skill scenario as applicable",
+      "oracle": "Corpus mutation clears article private payloads; restart scans find no source/brief/draft/holdout bytes in snapshot/replay.",
+      "negativeControl": "Wrong tenant/profile and stale export fail.",
+      "realCollaborators": [
+        "Real production Store and filesystem",
+        "Real Axum HTTP/MCP",
+        "Built React and Chrome for UI",
+        "Portable package and exact generated bundle"
+      ],
+      "fixtures": "Synthetic author text, tokens and isolated local data roots only; remote integrations disabled",
+      "evidence": "Commands/exits/assertions, source and fixture hashes, screenshots, independent review and explicit NOT RUN gates"
+    },
+    {
+      "id": "AR-05",
+      "name": "Real admin article workflow",
+      "ownerTask": "4",
+      "productionEntry": "Real authenticated Axum/Store/files plus built React/Chrome and portable skill scenario as applicable",
+      "oracle": "Built React and real Axum in Chrome complete preparation/import/evaluation/export with keyboard/narrow/error/stale states.",
+      "negativeControl": "No bearer storage and prior admin/discovery regressions pass.",
+      "realCollaborators": [
+        "Real production Store and filesystem",
+        "Real Axum HTTP/MCP",
+        "Built React and Chrome for UI",
+        "Portable package and exact generated bundle"
+      ],
+      "fixtures": "Synthetic author text, tokens and isolated local data roots only; remote integrations disabled",
+      "evidence": "Commands/exits/assertions, source and fixture hashes, screenshots, independent review and explicit NOT RUN gates"
+    },
+    {
+      "id": "AR-06",
+      "name": "Portable writing and evidence discipline",
+      "ownerTask": "5+6",
+      "productionEntry": "Real authenticated Axum/Store/files plus built React/Chrome and portable skill scenario as applicable",
+      "oracle": "Relative-linked procedure/templates/synthetic scenario show problem/stakes/mechanism/usable artifact and separate evaluation.",
+      "negativeControl": "Tiny synthetic corpus fails gate; generated examples never original evidence; no private fixture/provider call.",
+      "realCollaborators": [
+        "Real production Store and filesystem",
+        "Real Axum HTTP/MCP",
+        "Built React and Chrome for UI",
+        "Portable package and exact generated bundle"
+      ],
+      "fixtures": "Synthetic author text, tokens and isolated local data roots only; remote integrations disabled",
+      "evidence": "Commands/exits/assertions, source and fixture hashes, screenshots, independent review and explicit NOT RUN gates"
+    }
+  ],
+  "functionalScope": [
+    "Local canonical article workflow",
+    "Authenticated REST and metadata-only MCP",
+    "React article workbench",
+    "Portable source-aware writing/evaluation guide"
+  ],
+  "resilienceScope": {
+    "policy": "Required acceptance never deferred as done; checkpoint BLOCKED at exhaustion.",
+    "deferredOptional": [
+      "Live runtime qualification",
+      "Semantic retrieval",
+      "Automatic inference"
+    ]
+  },
+  "exclusions": [
+    "Remote service changes",
+    "Private provider transmission",
+    "Credential loading or new access",
+    "Artifact command execution",
+    "Authenticity or production readiness certification",
+    "Push/PR/deploy/publication",
+    "External reflection transmission"
+  ],
+  "requiredSafetyChecks": [
+    "Tenant/profile/version authorization",
+    "Eligible original training spans; held-out separation",
+    "Private derived payload deletion and replay exclusion",
+    "No executable ingested instructions",
+    "No bearer browser persistence",
+    "No real corpus in tracked fixtures"
+  ],
+  "budgets": {
+    "timeMinutes": 180,
+    "toolCalls": 350,
+    "repairAttempts": 6,
+    "noProgressLimit": 3,
+    "tokenBudget": "UNKNOWN",
+    "tokenFallback": "Use elapsed time and correction groups; report unknown tool/token accounting honestly.",
+    "exhaustion": "Checkpoint BLOCKED without weakening acceptance"
+  },
+  "evidenceInvalidation": "Contract/source/fixture/version changes invalidate affected receipts; retain earlier failed evidence.",
+  "workerRoutes": {
+    "agent": "Native Codex role subagents; root one integrator",
+    "model": "Inherited OpenAI frontier Codex; exact model/effort UNKNOWN, no override",
+    "billing": "Existing session only",
+    "subagents": "Core, server, admin, skill maintainer; independent reviewers at boundary",
+    "reviewRoundsMax": 2
+  },
+  "boundaryPacket": {
+    "postImplementationOnly": true,
+    "singleRun": true,
+    "commands": [
+      "cargo test --workspace",
+      "cargo fmt --all -- --check",
+      "cargo clippy --workspace --all-targets -- -D warnings",
+      "npm --prefix apps/admin run build",
+      "node --test tests/service/*.test.mjs",
+      "Portable compiler/bundle/test checks",
+      "Managed OpenSpec strict validate",
+      "git diff --check",
+      "gitleaks git --staged --redact"
+    ],
+    "expectedEffects": [
+      "Only local compilation, synthetic temp data and browser captures"
+    ],
+    "requiredApprovals": "Local implementation/testing authorized; live external calls not authorized by this phase",
+    "receipts": [
+      "/tmp/adt-multi-profile-service/.kbd-orchestrator/phases/article-workflow/verification.md",
+      "Independent artifact-only review reports"
+    ],
+    "cleanup": [
+      "Stop test servers",
+      "Retain evidence receipts",
+      "Preserve prior private import"
+    ],
+    "stopConditions": [
+      "Isolation/revocation failure",
+      "Unexpected remote transmission",
+      "Budget exhaustion or unresolved blocking review"
+    ]
+  },
+  "status": {
+    "implementationComplete": false
+  }
+}

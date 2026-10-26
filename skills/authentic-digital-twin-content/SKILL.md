@@ -71,17 +71,18 @@ Gate 2 have recorded passing evidence for its current corpus version. The user w
 
 Steps:
 
-1. **Identify the surface.** What is the user producing? If not stated, ask. Surface determines the annotation tier (see `references/communication-surface-taxonomy.md`) and the register to draw from the substrate.
-2. **Read the substrate.** Load all eleven numbered files. The personality profile and rejection filters in the corrections document are non-negotiable inputs. For Tier 2 / Tier 3 surfaces, pay particular attention to documents 07 (humor and emphasis), 10 (collaboration style), and the register-specific patterns.
+1. **Identify the surface and situation.** What is the user producing, for whom, through which channel, and to accomplish what? Use explicit task context; ask only for missing choices that change the work. Surface determines the annotation tier (see `references/communication-surface-taxonomy.md`) and register. For articles, prepare the [article packet](references/article-workflow.md): recognizable reader problem and stakes, accessible mechanism, and a real usable result. An incomplete plan can be prepared while evidence gates remain unmet; it does not authorize qualified Generate mode.
+2. **Read the generation-safe substrate.** Check all eleven numbered documents for the selected version, but load only their active permissioned training views into the composing context. Held-out text must remain in a separate private evaluation store, never inside these generation views. If a document mixes training and held-out material, have an authorized curator separate it before composing; do not read the mixed body first. The supported personality/profile context and applicable rejection filters are inputs, not evidence of unstated traits. For Tier 2 / Tier 3, pay particular attention to documents 07 (humor and emphasis), 10 (collaboration style), and register-specific patterns.
 3. **Check Gate 3 (surface-register match).** If the substrate does not cover the target surface's primary register, warn the user before generating.
 4. **Classify actual contribution** using `references/annotation-scheme.md`. New agent prose is AI-generated regardless of content type or voice fidelity. Preserve verified human passages and attributed quotations separately. Use the human-edited category only when substantive human edits are evidenced; unknown model/provider/tool values remain unknown.
 4b. **Apply the selected profile's supported heuristics.** Use document 11's source-backed rules for this task and register. Do not import another author's numbered heuristics or infer behavior from absent personality assessments. Unsupported classifications remain unresolved.
+4c. **Resolve contextual conflicts explicitly.** Current explicit author instructions govern the task within factual, consent and provenance constraints. Prefer verified context-matched original samples, then explicit scoped corrections, then broader observations, then inferred tendencies. Record each rule's source, scope and counterexamples. A directive prompt can show a preference without supplying public-article cadence; no template requires a rhetorical device in every paragraph.
 5. **Generate the content** from the selected profile's current, permissioned training substrate and register-specific rejection filters. Keep held-out evidence out of generation and rule extraction. Record the profile/corpus version and source references used.
 6. **Apply annotations** per `references/annotation-scheme.md` at the correct tier:
    - Tier 1: per-block italic eyebrow line + footer manifest
    - Tier 2: single compact disclosure tag at top or end
    - Tier 3: channel-level disclosure statement
-7. **Run the rejection check** before returning. If any sentence matches the rejection-filter patterns, rewrite that sentence and re-check.
+7. **Run the rejection check** before returning. If a sentence matches an applicable context-supported rejection filter, rewrite and re-check it. For articles, complete the separate [article evaluation receipt](templates/article-evaluation.template.md), including artifact checks and actual evidence gaps. Structural checks and descriptive held-out metrics do not establish author approval.
 8. **Profile-specific shadow-pattern check (Tier 1 long-form only).** Use only patterns supported by the selected profile. The four Operator patterns below belong to the Travis reference profile; do not assign them to other authors. If an applicable pattern is detected, append a soft warning. Skip this step when that profile has no supported pattern, or for Tier 2 and Tier 3 surfaces.
 
    | Shadow | Detection signal |
@@ -111,7 +112,7 @@ An article exists, written in AI-default voice or in a voice that does not match
 
 Steps:
 
-1. **Read the existing article and the substrate.**
+1. **Read the existing article and generation-safe substrate** under Mode A's held-out separation rules.
 2. **Classify every block by actual contribution**, preserving author/source identity, quotations and known AI provenance. Content type does not establish human authorship.
 3. **Rewrite the requested blocks** using Mode A's selected-profile and annotation rules. An agent rewrite remains AI output until an actual substantive human edit is evidenced; matching the author's voice is not that evidence.
 4. **Preserve blocks designated verbatim unchanged**, including source attribution. Keep the input and rewrite identities distinct; a generated example is not an authentic owner sample.
@@ -197,11 +198,16 @@ Never produce any of these in `Travis James` or `Travis ← AI` blocks:
 - *Tepid hedges:* "It might be worth considering", "could potentially be a good fit", "various stakeholders", "several options", "many community banks" (use 4,500).
 - *Invitational closes:* "Let me know your thoughts", "Happy to discuss", "Feel free to reach out."
 
-**Required positive patterns (Travis):**
+**Observed tendencies to consider in context (Travis):**
+
+These historical descriptions are candidates, not mandatory constructions. Apply
+one only when current original evidence and the intended audience/purpose support
+it. Current instructions and context-matched counterexamples take precedence. Do
+not manufacture numbers, experiences or evidence to fit a pattern.
 
 - **Statement → Mechanism → Stakes** paragraph architecture.
-- **Reframe Move:** "Not A. B." sentence pairs that force the reader to abandon A and adopt B in adjacent breath.
-- **Hard-stop sentences** (6–12 words) at paragraph beginnings, paragraph endings, and between two longer sentences for pacing.
+- **Reframe Move:** a contrast may clarify a demonstrated misconception; do not force "Not A. B." pairs or introduce an alternative the reader did not need.
+- **Short sentences** can vary pacing where supported by the selected register. No sentence-length quota or repeated fragment pattern is required.
 - **Comparative framing:** never evaluate a thing in isolation; name the alternative at the same architectural layer.
 - **Specific numbers** over rounded ones (4,500 community banks; 16× memory gap; 58 ms; ~1,800 lines).
 - **Trade-offs surfaced** on every architectural claim — strong claim followed by quiet limit.
@@ -223,6 +229,9 @@ For other authors, the equivalent positive patterns and rejection filters live i
 | Voice extraction process (bootstrap mode) | `references/voice-extraction-process.md` |
 | Profile onboarding and source-team handoffs | `references/profile-onboarding.md` |
 | Permission, provenance and span review handoff | `templates/evidence-handoff.template.md` |
+| Article procedure and source-context selection | `references/article-workflow.md` |
+| Private article packet and evaluation receipt | `templates/article-packet.template.md`, `templates/article-evaluation.template.md` |
+| Synthetic article-planning and worksheet example | `references/article-worked-example.md` |
 | Surreal-memory graph schema | `references/surreal-memory-schema.md` |
 | Substrate file templates | `templates/` |
 | Worked example: rewritten article | `zed-workspace-article.md` |

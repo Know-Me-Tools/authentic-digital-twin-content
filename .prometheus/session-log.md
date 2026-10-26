@@ -89,3 +89,7 @@ Append-only. Dated entries. Mark superseded entries; do not delete them.
 ## 2026-10-26 — Adapter execution boundary
 
 Concrete adapter/discovery local boundary passed81tests, strictlint and2independent confirmations. No live runtime/DB or private upload. Source hash manifest and failure receipts retained; local preservation follows.
+
+## 2026-10-26 — Article workflow boundary
+
+Article workflow boundary:90 local tests passed with independent security/acceptance review. Local preparation/import/evaluation/export is implemented; live generation and author voice verdict remain unverified. Three repair groups retained in receipts.

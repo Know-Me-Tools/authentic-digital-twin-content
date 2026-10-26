@@ -70,6 +70,24 @@ impl TwinMcp {
                 })
                 .await
             }
+            "list_articles" => {
+                let args: Profile = parse(args)?;
+                core_call(move || {
+                    store
+                        .list_articles(&principal, &args.profile_id)
+                        .map(|articles| json!({"articles": articles}))
+                })
+                .await
+            }
+            "get_article_status" => {
+                let args: ArticleReference = parse(args)?;
+                core_call(move || {
+                    store
+                        .article_metadata(&principal, &args.profile_id, &args.article_id)
+                        .map(|article| json!(article))
+                })
+                .await
+            }
             "evidence_list" => {
                 let args: Profile = parse(args)?;
                 core_call(move || store.list_evidence(&principal, &args.profile_id)
@@ -265,6 +283,12 @@ struct Profile {
 }
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
+struct ArticleReference {
+    profile_id: String,
+    article_id: String,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
 struct CreateProfile {
     name: String,
     description: Option<String>,
@@ -371,6 +395,19 @@ fn tools() -> Vec<Tool> {
             "evidence_list",
             "List evidence metadata only; never returns source text",
             object(json!({"profile_id":string}), &["profile_id"]),
+        ),
+        (
+            "list_articles",
+            "List article metadata only; composing and draft bodies are available through authorized REST",
+            object(json!({"profile_id":string}), &["profile_id"]),
+        ),
+        (
+            "get_article_status",
+            "Read current article metadata, including invalidation; never returns brief, draft or held-out text",
+            object(
+                json!({"profile_id":string,"article_id":string}),
+                &["profile_id", "article_id"],
+            ),
         ),
         (
             "evidence_add",

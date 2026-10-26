@@ -1,3 +1,4 @@
+mod article;
 mod config;
 mod discovery;
 mod execution;
@@ -67,6 +68,14 @@ pub async fn application(
         config.adapters.clone(),
     );
     capabilities["external_execution"] = json!({"enabled":config.execution.enabled,"authorization":"per_profile_grant","restart":"read_only_reconciliation","result_delivery":"authenticated_rest_only"});
+    capabilities["article_workflow"] = json!({
+        "status":"local",
+        "operations":["prepare","import_draft","evaluate","export"],
+        "generation":"not_performed",
+        "content_delivery":"authenticated_rest_only",
+        "mcp_delivery":"metadata_only",
+        "human_voice_verdict":"pending"
+    });
     capabilities["generation"]["reason"] = json!(
         "UAR executor is implemented; execution requires explicit profile grants, credentials and runtime identity verification. Configuration alone is not a live connection receipt."
     );

@@ -1,0 +1,19 @@
+{
+  "stage": "plan",
+  "completedAt": "2026-10-26T23:19:55Z",
+  "outputs": [
+    "plan.md",
+    "adopted-contract.json"
+  ],
+  "nextStage": "execute",
+  "summaryForNext": "Six tasks; AR04 clarified to preserve unrelated active originals while removing revoked and dependent payloads. No scope expansion or live calls.",
+  "skipped": false,
+  "skipReason": null,
+  "identity": {
+    "projectId": "fc7e5931-e8c0-49de-9cd6-5a491afe5fe7",
+    "runId": "phase-3b-substrate-hardening-20261026T085321Z",
+    "phaseId": "article-workflow",
+    "planRevision": 1,
+    "contractDigest": "faa735405aa4f39fa52cf10c0ea01c2ff6358c4d4d36415ecab0d557bed8a39c"
+  }
+}

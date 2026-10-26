@@ -14,6 +14,7 @@ use crate::{AppState, core_call, error, start_rebuild};
 
 pub(crate) fn routes() -> Router<AppState> {
     Router::new()
+        .merge(crate::article::routes())
         .route("/api/service-discovery", get(crate::discovery::inspect))
         .route(
             "/api/v1/profiles/{profile}/external-operations",
@@ -66,7 +67,7 @@ pub(crate) fn routes() -> Router<AppState> {
         .route("/api/v1/profiles/{profile}/jobs/{job}/events", get(events))
 }
 
-fn result<T: serde::Serialize>(value: Result<T, adt_core::Error>) -> Response {
+pub(crate) fn result<T: serde::Serialize>(value: Result<T, adt_core::Error>) -> Response {
     match value {
         Ok(value) => Json(value).into_response(),
         Err(failure) => {
@@ -83,7 +84,7 @@ fn result<T: serde::Serialize>(value: Result<T, adt_core::Error>) -> Response {
     }
 }
 
-fn body<T>(input: Result<Json<T>, JsonRejection>) -> Result<T, Box<Response>> {
+pub(crate) fn body<T>(input: Result<Json<T>, JsonRejection>) -> Result<T, Box<Response>> {
     input.map(|Json(value)| value).map_err(|_| {
         Box::new(error(
             StatusCode::BAD_REQUEST,

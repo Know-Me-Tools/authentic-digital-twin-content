@@ -1,5 +1,43 @@
 # Durable profile and evidence application service
 
+## Local article workflow
+
+`prepare_article` creates a private writing packet from explicitly selected,
+reviewed human-original training spans with both `voice_analysis` and `generation`
+permission. Exact source IDs, hashes, UTF-8 offsets and channel/audience match
+reasons remain visible. Held-out duplicate hashes are excluded. The 2,000-word
+gate counts unique eligible corpus content; distinct channels are descriptive,
+not proof of two writing registers. Inadequate evidence permits a planning packet
+with warnings, never a qualified voice claim.
+
+`submit_article_draft` imports structured opening, mechanism and conclusion text,
+source-span citations, generated/unknown contribution provenance and a usable
+artifact record. It checks expected profile version and article revision before
+replacing the draft and evaluation atomically. A citation must point to an exact
+prepared span and a claim occurring in its named section; this is reference
+integrity, not factual entailment. Provider/model/tool and artifact verification
+are caller assertions. No artifact command or code is executed.
+
+`article_evaluation` reads the evaluation saved at import. Only reviewed original
+held-out evidence explicitly permitted for `evaluation` contributes descriptive
+word/sentence metrics. It returns IDs/hashes and metrics, never held-out excerpts.
+Human voice acceptance and evaluator independence remain pending/unverified.
+`export_article` returns Markdown and a provenance manifest; it never injects
+held-out or selected source text into the draft. Authorized exported copies cannot
+be recalled by later local deletion.
+
+`list_articles` and `article_metadata` expose only safe metadata, including an
+invalidated status. Current private packet/evaluation/export operations refuse
+stale corpus versions. Every corpus change atomically removes earlier article
+briefs, excerpts, drafts and evaluations from the canonical snapshot. Independent
+active evidence stays canonical. A serde-default article map preserves loading
+of old snapshots; no remote system or credential is needed.
+
+The uncomfortable limitation is that a structurally complete imported draft can
+still be false, generic or unusable. Descriptive checks do not establish authentic
+voice or production readiness. The full service integration boundary must verify
+the public REST/MCP/browser path; core fixtures alone do not certify completion.
+
 `Store` is a synchronous, cloneable host application service. The Axum host owns
 authentication and calls it with a verified `Principal`; every operation also
 checks tenant and profile scope. `"*"` is an explicit tenant-admin profile grant.

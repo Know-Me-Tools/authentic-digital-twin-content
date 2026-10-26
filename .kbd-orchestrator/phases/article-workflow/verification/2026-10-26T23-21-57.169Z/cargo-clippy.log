@@ -1,0 +1,22 @@
+    Checking adt-core v0.1.0 (/private/tmp/adt-multi-profile-service/crates/adt-core)
+error: unneeded unit expression
+   --> crates/adt-core/src/article.rs:912:17
+    |
+912 |                 ()
+    |                 ^^ help: remove the final `()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#unused_unit
+    = note: `-D clippy::unused-unit` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::unused_unit)]`
+
+error: unneeded unit expression
+   --> crates/adt-core/src/article.rs:924:17
+    |
+924 |                 ()
+    |                 ^^ help: remove the final `()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#unused_unit
+
+error: could not compile `adt-core` (lib test) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `adt-core` (lib) due to 2 previous errors

@@ -65,3 +65,11 @@ UAR remains the only orchestrator with liter-llm behind it. Exact release source
 ## 2026-10-26 — Adapter execution boundary
 
 Use explicit UAR orchestration with liter-llm behind it; native discovery inventories existing services but does not auto-activate unverified bindings. Exact release source inspection is not live compatibility.
+
+## 2026-10-26 — Local article workflow continuation
+
+User needs the twin for articles while live UAR qualification remains pending. Add a bounded canonical prepare/import/evaluate/export path and portable article packet rather than claim runtime generation. Explicit source selection/context fit is inspectable; no semantic retrieval claim. Holdout metrics expose no excerpts, and human voice approval remains pending. Existing profile/consent/version/deletion rules remain authoritative. Plan and adoption live under article-workflow; native specialists implement disjoint files with one integration owner.
+
+## 2026-10-26 — Article workflow boundary
+
+Article generation remains in an explicitly authorized writing context. Service stores attributable packets, imported drafts and separate descriptive evaluation. It never exposes held-out excerpts in article outputs or equates operator-entered artifact status with independent execution.

@@ -1,0 +1,105 @@
+{
+  "changeName": "article-workflow",
+  "schemaName": "spec-driven",
+  "planningHome": {
+    "kind": "repo",
+    "root": "/private/tmp/adt-multi-profile-service",
+    "changesDir": "/private/tmp/adt-multi-profile-service/openspec/changes",
+    "defaultSchema": "spec-driven"
+  },
+  "changeRoot": "/private/tmp/adt-multi-profile-service/openspec/changes/article-workflow",
+  "artifactPaths": {
+    "proposal": {
+      "outputPath": "proposal.md",
+      "resolvedOutputPath": "/private/tmp/adt-multi-profile-service/openspec/changes/article-workflow/proposal.md",
+      "existingOutputPaths": [
+        "/private/tmp/adt-multi-profile-service/openspec/changes/article-workflow/proposal.md"
+      ]
+    },
+    "specs": {
+      "outputPath": "specs/**/*.md",
+      "resolvedOutputPath": "/private/tmp/adt-multi-profile-service/openspec/changes/article-workflow/specs/**/*.md",
+      "existingOutputPaths": [
+        "/private/tmp/adt-multi-profile-service/openspec/changes/article-workflow/specs/article-workflow/spec.md"
+      ]
+    },
+    "design": {
+      "outputPath": "design.md",
+      "resolvedOutputPath": "/private/tmp/adt-multi-profile-service/openspec/changes/article-workflow/design.md",
+      "existingOutputPaths": [
+        "/private/tmp/adt-multi-profile-service/openspec/changes/article-workflow/design.md"
+      ]
+    },
+    "tasks": {
+      "outputPath": "tasks.md",
+      "resolvedOutputPath": "/private/tmp/adt-multi-profile-service/openspec/changes/article-workflow/tasks.md",
+      "existingOutputPaths": [
+        "/private/tmp/adt-multi-profile-service/openspec/changes/article-workflow/tasks.md"
+      ]
+    }
+  },
+  "isPlanningComplete": true,
+  "isComplete": true,
+  "applyRequires": [
+    "tasks"
+  ],
+  "nextSteps": [
+    "All planning artifacts are complete. Run openspec instructions apply --change \"article-workflow\" --json to inspect implementation progress."
+  ],
+  "actionContext": {
+    "mode": "repo-local",
+    "sourceOfTruth": "repo",
+    "planningArtifacts": [
+      "proposal",
+      "specs",
+      "design",
+      "tasks"
+    ],
+    "linkedContext": [],
+    "allowedEditRoots": [
+      "/private/tmp/adt-multi-profile-service"
+    ],
+    "requiresAffectedAreaSelection": false,
+    "constraints": [
+      "Repo-local change artifacts and implementation edits are scoped to this project."
+    ]
+  },
+  "artifacts": [
+    {
+      "id": "proposal",
+      "outputPath": "proposal.md",
+      "status": "done",
+      "requires": []
+    },
+    {
+      "id": "specs",
+      "outputPath": "specs/**/*.md",
+      "status": "done",
+      "requires": [
+        "proposal"
+      ]
+    },
+    {
+      "id": "design",
+      "outputPath": "design.md",
+      "status": "done",
+      "requires": [
+        "proposal"
+      ]
+    },
+    {
+      "id": "tasks",
+      "outputPath": "tasks.md",
+      "status": "done",
+      "requires": [
+        "specs",
+        "design"
+      ]
+    }
+  ],
+  "root": {
+    "path": "/private/tmp/adt-multi-profile-service",
+    "source": "nearest"
+  }
+}
+{"code":0,"schemaVersion":1,"time":"2026-10-26T23:34:53.352Z","operation":"run","project":"/tmp/adt-multi-profile-service","status":"completed","version":"1.15.0","latestVerified":false,"policy":"selected-cache","cliExitCode":0,"receipt":"/Users/gqadonis/.prometheus/openspec/receipts/dc6d10ea3abc6d31981e7bec/1793057693353-f2c18aa3-57be-401b-9559-3133808bb1e3.json"}

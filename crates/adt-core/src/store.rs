@@ -35,6 +35,8 @@ pub(crate) struct State {
     events: BTreeMap<String, Vec<JobEvent>>,
     #[serde(default)]
     pub(crate) external_operations: BTreeMap<String, crate::external::ExternalRecord>,
+    #[serde(default)]
+    pub(crate) articles: BTreeMap<String, crate::article::ArticleRecord>,
 }
 
 impl Default for State {
@@ -47,6 +49,7 @@ impl Default for State {
             jobs: BTreeMap::new(),
             events: BTreeMap::new(),
             external_operations: BTreeMap::new(),
+            articles: BTreeMap::new(),
         }
     }
 }
@@ -627,7 +630,8 @@ fn validate_state(state: &State) -> Result<()> {
             return Err(Error::Storage);
         }
     }
-    crate::external::validate_operations(state)
+    crate::external::validate_operations(state)?;
+    crate::article::validate_articles(state)
 }
 
 pub(crate) fn authorize<'a>(
@@ -765,6 +769,7 @@ fn advance_version(state: &mut State, profile_id: &str) -> Result<u64> {
 }
 
 fn invalidate_jobs(state: &mut State, profile_id: &str) -> Result<()> {
+    crate::article::invalidate_articles(state, profile_id);
     crate::external::invalidate_operations(state, profile_id)?;
     let ids: Vec<String> = state
         .jobs

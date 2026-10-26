@@ -63,3 +63,11 @@ Append-only. Dated entries. Mark superseded entries; do not delete them.
 ## 2026-10-26 — Adapter execution boundary
 
 Late remote mappings must invalidate aggregate cleanup until every potentially accepted write is resolved. Persist UAR run/member identity across restart; do not accept model-generated provider claims. Root-only verification attributes do not belong in the distributed skill policy.
+
+## 2026-10-26 — Article evidence boundaries
+
+Channel diversity does not establish register coverage because the service evidence schema has no register field. Held-out metrics must not supply excerpts to the composing lane. Revocation scans distinguish dependent article payloads from unrelated active canonical originals; deleting the latter would violate evidence preservation.
+
+## 2026-10-26 — Article workflow boundary
+
+A wrapping label can include restored textarea child text for exact text-based Playwright lookup. Use the actual accessible textbox name and assert persisted values; preserve production privacy checks. Skill document edits require refreshing the generated authoring hash manifest.

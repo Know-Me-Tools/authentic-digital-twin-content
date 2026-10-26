@@ -115,6 +115,7 @@ impl AdapterConfig {
             env_reference(&uar.bearer_token_env)?;
             let mut scopes = BTreeSet::new();
             let mut stores = BTreeSet::new();
+            let mut teams = BTreeSet::new();
             nonempty_bindings(uar.bindings.len())?;
             for binding in &uar.bindings {
                 scope(&binding.tenant_id, &binding.profile_id, &mut scopes)?;
@@ -129,6 +130,15 @@ impl AdapterConfig {
                 if !stores.insert((&binding.owner_key, &binding.knowledge_base_id)) {
                     return Err(AdapterError::InvalidConfig(
                         "profiles must not share a UAR knowledge base",
+                    ));
+                }
+                if !teams.insert((
+                    &binding.owner_key,
+                    &binding.workspace_id,
+                    &binding.team_instance_id,
+                )) {
+                    return Err(AdapterError::InvalidConfig(
+                        "profiles must not share a UAR team instance",
                     ));
                 }
             }
@@ -209,7 +219,7 @@ impl ValidatedAdapters {
             generation: AdapterCapability {
                 name: AdapterKind::Uar,
                 status: CapabilityStatus::Unavailable,
-                reason: "Agent extraction and content generation require an explicitly authorized, verified UAR binding and executor; no remote executor is implemented in this slice.".to_string(),
+                reason: "Configuration alone does not enable generation. The trusted host must explicitly authorize execution and verify the UAR binding before any operation.".to_string(),
             },
         }
     }

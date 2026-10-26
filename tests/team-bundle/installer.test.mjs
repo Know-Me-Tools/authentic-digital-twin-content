@@ -47,7 +47,9 @@ function snapshot(root) {
 test('isolated skill installs all native formats, original/companion skills, and Zed instructions; rerun is idempotent', t => {
   const { temporary, skill, project } = fixture(t);
   const attributes = readFileSync(join(source, '.gitattributes'));
-  assert.deepEqual(attributes, readFileSync(join(repository, '.gitattributes')));
+  // The repository may append local verification-log rules. The distributable
+  // prefix remains exact; those checkout-only rules are not installed downstream.
+  assert.ok(readFileSync(join(repository, '.gitattributes')).subarray(0, attributes.length).equals(attributes));
   assert.equal(manifest.authoringEntries.find(entry => entry.path === '.gitattributes')?.sha256, digest(attributes));
   const settings = '{"hooks":{"SessionStart":[]},"permissions":{"deny":["Read(secret)"]}}\n';
   const opencode = '{"plugin":["existing-plugin"]}\n';

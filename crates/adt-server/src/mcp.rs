@@ -17,14 +17,21 @@ pub(crate) struct TwinMcp {
     store: Store,
     principal: Principal,
     capabilities: Value,
+    external: crate::execution::ExternalHost,
 }
 
 impl TwinMcp {
-    pub(crate) fn new(store: Store, principal: Principal, capabilities: Value) -> Self {
+    pub(crate) fn new(
+        store: Store,
+        principal: Principal,
+        capabilities: Value,
+        external: crate::execution::ExternalHost,
+    ) -> Self {
         Self {
             store,
             principal,
             capabilities,
+            external,
         }
     }
 
@@ -128,6 +135,66 @@ impl TwinMcp {
                         .map(|events| json!(events))
                 })
                 .await
+            }
+            "external_admit" => {
+                let args: ExternalAdmission = parse(args)?;
+                let host = self.external.clone();
+                core_call(move || {
+                    host.admit(&principal, &args.profile_id, &args.request)
+                        .map(|v| json!(v))
+                })
+                .await
+            }
+            "external_list" => {
+                let args: Profile = parse(args)?;
+                core_call(move || {
+                    store
+                        .list_external(&principal, &args.profile_id)
+                        .map(|v| json!({"operations":v}))
+                })
+                .await
+            }
+            "external_get" | "external_events" | "external_execute" | "external_reconcile"
+            | "external_cleanup" => {
+                let args: ExternalReference = parse(args)?;
+                match name {
+                    "external_execute" => self
+                        .external
+                        .execute(&principal, &args.profile_id, &args.operation_id)
+                        .await
+                        .map(|v| json!(v)),
+                    "external_reconcile" => self
+                        .external
+                        .reconcile(&principal, &args.profile_id, &args.operation_id)
+                        .await
+                        .map(|v| json!(v)),
+                    "external_cleanup" => self
+                        .external
+                        .cleanup(&principal, &args.profile_id, &args.operation_id)
+                        .await
+                        .map(|v| json!(v)),
+                    "external_events" => {
+                        core_call(move || {
+                            store
+                                .external_events(
+                                    &principal,
+                                    &args.profile_id,
+                                    &args.operation_id,
+                                    args.after,
+                                )
+                                .map(|v| json!(v))
+                        })
+                        .await
+                    }
+                    _ => {
+                        core_call(move || {
+                            store
+                                .get_external(&principal, &args.profile_id, &args.operation_id)
+                                .map(|v| json!(v))
+                        })
+                        .await
+                    }
+                }
             }
             _ => Err(adt_core::Error::Validation("Unknown tool")),
         }
@@ -236,6 +303,21 @@ struct Events {
     after: u64,
 }
 
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct ExternalAdmission {
+    profile_id: String,
+    request: adt_core::ExternalRequest,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct ExternalReference {
+    profile_id: String,
+    operation_id: String,
+    #[serde(default)]
+    after: u64,
+}
+
 fn object(properties: Value, required: &[&str]) -> Value {
     json!({"type":"object","properties":properties,"required":required,"additionalProperties":false})
 }
@@ -261,7 +343,7 @@ fn tools() -> Vec<Tool> {
             "split",
         ],
     );
-    let entries = vec![
+    let mut entries = vec![
         (
             "capabilities",
             "Read adapter status without contacting external services",
@@ -336,6 +418,30 @@ fn tools() -> Vec<Tool> {
             ),
         ),
     ];
+    entries.push(("external_admit","Persist a scoped external operation intent; returns metadata only",object(json!({"profile_id":string,"request":object(json!({"kind":{"type":"string","enum":["uar_upload","uar_generate","memory_project"]},"evidence_ids":{"type":"array","items":string},"expected_version":{"type":["integer","null"]},"instruction":{"type":["string","null"]}}), &["kind","evidence_ids"])}), &["profile_id","request"])));
+    entries.push((
+        "external_list",
+        "List external operation metadata",
+        object(json!({"profile_id":string}), &["profile_id"]),
+    ));
+    for (name, description) in [
+        ("external_get", "Read external operation metadata"),
+        ("external_events", "Read persisted metadata-only progress"),
+        (
+            "external_execute",
+            "Dispatch authorized persisted work explicitly; returns metadata only",
+        ),
+        (
+            "external_reconcile",
+            "Read remote status for known durable mappings without repeating writes",
+        ),
+        (
+            "external_cleanup",
+            "Clear local private payload and request mapped remote cleanup",
+        ),
+    ] {
+        entries.push((name,description,object(json!({"profile_id":string,"operation_id":string,"after":{"type":"integer","minimum":0}}), &["profile_id","operation_id"])));
+    }
     entries
         .into_iter()
         .map(|(name, description, schema)| {

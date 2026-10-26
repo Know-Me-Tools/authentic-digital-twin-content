@@ -1,0 +1,18 @@
+✔ ADT-06: real Axum / React profile, evidence, jobs and revocation flow (9616.636542ms)
+ℹ Real Axum + React + Chrome flow completed; screenshots /tmp/adt-multi-profile-service/.kbd-orchestrator/phases/adapter-execution-discovery/verification/browser/browser-confirmed; external adapters not contacted.
+✔ AX07 real Axum / React / compiled discovery: explicit host access and truthful inventory states (10281.726458ms)
+ℹ Real Axum / React / compiled helper acceptance complete; synthetic inventory only; screenshots /tmp/adt-multi-profile-service/.kbd-orchestrator/phases/adapter-execution-discovery/verification/browser/browser-confirmed.
+✔ AX06 compiled CLI: inventory is redacted and running is not readiness (79.59425ms)
+✔ AX06 compiled CLI: explicit configuration wins; invalid configuration never falls back (519.779167ms)
+✔ AX06 compiled CLI: unique verified instance requires fresh matching profile authorization (1219.240375ms)
+✔ AX06 compiled CLI: ambiguity and port conflict block automatic reuse (714.517833ms)
+✔ AX06 compiled CLI: missing, incomplete and unsupported inventories remain manual (1331.6445ms)
+✔ AX06 compiled CLI: malformed and oversized input fail without disclosure (445.511208ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10655.371333

@@ -154,7 +154,7 @@ See [the team guide](docs/agent-teams.md) and
 [standalone installer instructions](skills/authentic-digital-twin-content/scripts/README.md).
 Node.js 22+ runs the shipped `.mjs`; maintainers build typed runtime sources with
 TypeScript 7. Windows, macOS and Linux are targets. Client definition installation
-does not certify live execution or implement the planned Rust server.
+does not certify live execution or start the separate [Rust service](docs/service.md).
 
 ### Registration
 

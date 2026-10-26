@@ -1,0 +1,7 @@
+# Assessment: adapter-execution-discovery
+
+Source contracts: /tmp/adt-uar-executor-contract.md and /tmp/adt-memory-executor-contract.md. UAR inspected HEAD eddd5508c902f892b20042ec545900cac16747c6 reports1.1.1; requested runtime1.3.0 is not verified. Memory HEAD1184156d9cf2fb576faf83284cb7339f42011ef5 pins SDK3.3.0 but exposes unauthenticated entities and no DB-version attestation. Official SurrealDB HTTP documentation confirms GET /version returns surrealdb-x.y.z. Reqwest0.13.5 existing pin remains; current official docs plus cached source must guide added HTTPS/multipart client features.
+
+First slice is committed at c0e20d59c5b53196afb6adb0096ea1d75dbd3a01. Existing execution gaps: adapters only prepare config, UAR team KB selection empty, no remote executor/generation/graph retrieval, no installed-service discovery. Real UAR admission has team/task revisions and command digest receipts; KB upload lacks idempotency. Memory add_memory and durable operations retain payload/history, so choose entity projection and explicit scoped gateway.
+
+Read-only discovery found existing UAR/surreal-memory/SurrealDB/liter-llm launch labels with PIDs. No health/version/execution readiness or authorization follows; no services changed. Parent owns shared UAR setup separately. Old KBD missing phase-start receipt has no supported truthful recovery; old phase blocked by typed state, new independent phase starts with actual timestamp and before guard. No private evidence or credential values copied.

@@ -26,13 +26,15 @@ struct Tombstone {
 
 #[derive(Clone, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
-struct State {
+pub(crate) struct State {
     schema_version: u32,
-    profiles: BTreeMap<String, Profile>,
-    evidence: BTreeMap<String, Evidence>,
+    pub(crate) profiles: BTreeMap<String, Profile>,
+    pub(crate) evidence: BTreeMap<String, Evidence>,
     tombstones: BTreeMap<String, Tombstone>,
     jobs: BTreeMap<String, Job>,
     events: BTreeMap<String, Vec<JobEvent>>,
+    #[serde(default)]
+    pub(crate) external_operations: BTreeMap<String, crate::external::ExternalRecord>,
 }
 
 impl Default for State {
@@ -44,6 +46,7 @@ impl Default for State {
             tombstones: BTreeMap::new(),
             jobs: BTreeMap::new(),
             events: BTreeMap::new(),
+            external_operations: BTreeMap::new(),
         }
     }
 }
@@ -152,7 +155,8 @@ impl Store {
                 "Interrupted during restart; explicitly submit a new rebuild",
             )?;
         }
-        if !interrupted.is_empty() || !state_path.exists() {
+        let external_recovered = crate::external::recover_operations(&mut state)?;
+        if !interrupted.is_empty() || external_recovered || !state_path.exists() {
             persist(&root, &state)?;
         }
         Ok(Self(Arc::new(Inner {
@@ -164,7 +168,7 @@ impl Store {
         })))
     }
 
-    fn state(&self) -> Result<MutexGuard<'_, State>> {
+    pub(crate) fn state(&self) -> Result<MutexGuard<'_, State>> {
         let guard = self.0.state.lock().map_err(|_| Error::Storage)?;
         if !self.0.healthy.load(Ordering::Acquire) {
             return Err(Error::Storage);
@@ -172,7 +176,7 @@ impl Store {
         Ok(guard)
     }
 
-    fn transact<T>(&self, operation: impl FnOnce(&mut State) -> Result<T>) -> Result<T> {
+    pub(crate) fn transact<T>(&self, operation: impl FnOnce(&mut State) -> Result<T>) -> Result<T> {
         let mut current = self.state()?;
         let mut next = current.clone();
         let output = operation(&mut next)?;
@@ -623,10 +627,14 @@ fn validate_state(state: &State) -> Result<()> {
             return Err(Error::Storage);
         }
     }
-    Ok(())
+    crate::external::validate_operations(state)
 }
 
-fn authorize<'a>(state: &'a State, principal: &Principal, profile_id: &str) -> Result<&'a Profile> {
+pub(crate) fn authorize<'a>(
+    state: &'a State,
+    principal: &Principal,
+    profile_id: &str,
+) -> Result<&'a Profile> {
     validate_principal(principal)?;
     state
         .profiles
@@ -757,6 +765,7 @@ fn advance_version(state: &mut State, profile_id: &str) -> Result<u64> {
 }
 
 fn invalidate_jobs(state: &mut State, profile_id: &str) -> Result<()> {
+    crate::external::invalidate_operations(state, profile_id)?;
     let ids: Vec<String> = state
         .jobs
         .values()
@@ -796,7 +805,7 @@ fn transition(state: &mut State, job_id: &str, status: JobStatus, message: &str)
     Ok(())
 }
 
-fn now() -> String {
+pub(crate) fn now() -> String {
     Utc::now().to_rfc3339()
 }
 

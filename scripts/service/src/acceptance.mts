@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -9,15 +9,19 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const npmCli = process.env.npm_execpath;
 if (!npmCli) throw new Error('Run through npm --prefix apps/admin run verify:service so npm supplies its portable Node CLI path.');
 const stamp = new Date().toISOString().replaceAll(':', '-');
-const receiptDir = join(root, '.kbd-orchestrator/phases/multi-profile-service/verification', stamp);
+const waypoint = JSON.parse(readFileSync(join(root, '.kbd-orchestrator/current-waypoint.json'), 'utf8')) as { activePhaseId?: string };
+const phase = waypoint.activePhaseId;
+if (!phase || !/^[a-z0-9][a-z0-9-]*$/.test(phase)) throw new Error('A valid canonical active phase is required for verification receipts.');
+const receiptDir = join(root, '.kbd-orchestrator/phases', phase, 'verification', stamp);
 mkdirSync(receiptDir, { recursive: true });
 const node = process.execPath;
 const gates: Gate[] = [
+  { name: 'discovery-build', command: node, args: ['scripts/service-discovery/build.mjs', '--check'] },
   { name: 'admin-build', command: node, args: [npmCli, '--prefix', 'apps/admin', 'run', 'build'] },
   { name: 'cargo-integration', command: 'cargo', args: ['test', '--workspace'] },
   { name: 'cargo-format', command: 'cargo', args: ['fmt', '--all', '--', '--check'] },
   { name: 'cargo-clippy', command: 'cargo', args: ['clippy', '--workspace', '--all-targets', '--', '-D', 'warnings'] },
-  { name: 'browser-integration', command: node, args: ['--test', 'tests/service/admin-browser.test.mjs'] },
+  { name: 'browser-integration', command: node, args: ['--test', ...readdirSync(join(root, 'tests/service')).filter(name => name.endsWith('.test.mjs')).sort().map(name => join('tests/service', name))] },
   { name: 'portable-build', command: node, args: ['scripts/portability/build.mjs', '--check'] },
   { name: 'team-compile', command: node, args: ['scripts/team-bundle/compile.mjs', '--check'] },
   { name: 'team-bundle', command: node, args: ['scripts/team-bundle/build.mjs', '--check'] },
@@ -26,6 +30,7 @@ const gates: Gate[] = [
 ];
 const results: Result[] = [];
 for (const gate of gates) {
+  if (gate.name === 'browser-integration') process.env.ADT_BROWSER_ARTIFACTS = join(receiptDir, 'browser');
   if (gate.name === 'browser-integration' && !process.env.ADT_SERVER_BINARY) {
     // Cargo may use a configured build cache outside the checkout. Discover it;
     // do not assume target/debug or override the operator's target directory.

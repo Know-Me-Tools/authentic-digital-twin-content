@@ -57,3 +57,11 @@ Append-only. Dated entries. Mark superseded entries; do not delete them.
 ## 2026-10-26 — Multi-profile local boundary
 
 - Use UAR orchestration with its existing liter-llm inference layer based on actual source inspection. ADT retains canonical consent/provenance and profile authorization; remote knowledge bases are scoped projections. Configuration validation is not connection evidence.
+
+## 2026-10-26 — Adapter execution and installed-service reuse
+
+UAR remains the only orchestrator with liter-llm behind it. Exact release source 774469746fee4de99be41dc1cd231857067e4487 confirms the used UAR 1.3.0 contracts, but does not certify the currently running 1.0.0 service. Remote execution defaults off. Concrete clients use host grants and synthetic peers for this acceptance phase. Launch discovery reads narrow identity fields only; full plist arguments can contain secrets. The native route cannot produce health/compatibility/authorization receipts, so explicit verified configuration remains required for use. No launch agent is installed or changed.
+
+## 2026-10-26 — Adapter execution boundary
+
+Use explicit UAR orchestration with liter-llm behind it; native discovery inventories existing services but does not auto-activate unverified bindings. Exact release source inspection is not live compatibility.

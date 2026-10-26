@@ -1,0 +1,17 @@
+{
+  "recordedAt": "2026-10-26T14:23:22.669Z",
+  "evaluator": "PASS, eight bound scenarios",
+  "guard": {
+    "outcome": "pass",
+    "authoritativeRevision": 119,
+    "sourceRevision": 118,
+    "position": "adapter-execution-discovery",
+    "findings": [],
+    "outstandingObligations": {},
+    "exactSignal": "Completed phase 8 out of 8: Executable scoped adapters and existing service discovery",
+    "repairedProjections": [],
+    "receiptId": "f5fb1d69f786ac4e0cfdd482f7b35dd9d49c27427198a62c06db5bc3c9be55e0",
+    "precommit": false
+  },
+  "scope": "Local synthetic integration acceptance; live compatibility NOT RUN; historical earlier phase remains blocked"
+}

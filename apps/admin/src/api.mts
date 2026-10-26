@@ -20,13 +20,24 @@ export interface Job { id: string; profile_id: string; kind: string; status: Job
 export interface JobEvent { sequence: number; at: string; status: JobStatus; message: string }
 export interface Capability { name: string; status: string; reason: string }
 export interface Capabilities { version: string; adapters: Capability[]; generation: Capability }
+export interface ServiceCandidate {
+  id: string; kind: string; label: string; domain: string; executable_name: string;
+  endpoint_hint: string | null; listen_hint: string | null; found: boolean; running: string;
+  pid: number | null; health: string; compatibility: string; authorization: string;
+  observed_version: string | null; reasons: string[];
+}
+export interface ServiceResolution { kind: string; source: string; status: string; candidate_id: string | null; endpoint_hint: string | null; reason: string }
+export interface ServiceInventory {
+  schema_version: 1; platform: string; observed_at: string; source: string; status: string;
+  candidates: ServiceCandidate[]; resolutions: ServiceResolution[]; warnings: string[];
+}
 export class ApiError extends Error {
   constructor(public readonly status: number, message: string) { super(message); }
 }
 
 export function createApi(token: string) {
-  async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
-    const response = await fetch(`/api/v1${path}`, {
+  async function request<T>(path: string, options: RequestInit = {}, prefix = '/api/v1'): Promise<T> {
+    const response = await fetch(`${prefix}${path}`, {
       ...options,
       cache: 'no-store',
       credentials: 'omit',
@@ -45,6 +56,7 @@ export function createApi(token: string) {
   return {
     profiles: (signal?: AbortSignal) => request<{ profiles: Profile[] }>('/profiles', { signal }),
     capabilities: (signal?: AbortSignal) => request<Capabilities>('/capabilities', { signal }),
+    serviceDiscovery: (signal?: AbortSignal) => request<ServiceInventory>('/service-discovery', { signal }, '/api'),
     createProfile: (name: string, description: string) => request<Profile>('/profiles', { method: 'POST', body: JSON.stringify({ name, description }) }),
     profile: (id: string, signal?: AbortSignal) => request<Profile>(scoped(id), { signal }),
     evidence: (id: string, signal?: AbortSignal) => request<{ evidence: Evidence[] }>(`${scoped(id)}/evidence`, { signal }),

@@ -151,6 +151,13 @@ code { font: .67rem/1.6 ui-monospace, monospace; }
 .capability { padding: 15px; border: 1px solid var(--line); border-radius: 7px; background: #f9faf7; }
 .capability h3 { font-size: .77rem; text-transform: capitalize; }
 .capability p { font-size: .73rem; color: var(--muted); margin-top: 9px; }
+.service-discovery { border-top: 1px solid var(--line); margin-top: 22px; padding-top: 22px; }
+.discovery-summary { margin-top: 18px; font-size: .82rem; }
+.discovery-summary > span { display: block; }
+.discovery-service, .discovery-candidate summary { overflow-wrap: anywhere; min-width: 0; }
+.discovery-candidate { border-top: 1px solid var(--line); margin-top: 13px; padding-top: 5px; }
+.discovery-candidate dl { grid-template-columns: 100px minmax(0, 1fr); }
+.discovery-endpoint { overflow-wrap: anywhere; }
 .empty-state { min-height: 450px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px; }
 .empty-state h1 { max-width: 550px; }
 .empty-state p:not(.eyebrow) { max-width: 480px; color: var(--muted); font-size: .89rem; margin-top: 14px; }

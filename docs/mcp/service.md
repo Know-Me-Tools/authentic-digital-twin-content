@@ -1,6 +1,6 @@
 # HTTP MCP and administration service
 
-The first service slice provides independent profiles, explicitly authorized evidence, local eligibility inventories and durable job inspection through Axum. `adt-server` calls the same `adt-core` host operations from REST and MCP. It does not generate prose, contact configured adapters, install agents or certify human authorship.
+The service provides independent profiles, explicitly authorized evidence, local eligibility inventories and durable job inspection through Axum. `adt-server` calls the same `adt-core` host operations from REST and MCP. Explicit host grants can enable concrete UAR generation and memory projection; configuration alone cannot. It does not install agents or certify human authorship.
 
 The uncomfortable limit: durable metadata is not a distributed agent runtime. This release supports one process owning a data root. Configured external systems remain unverified; interrupted running work is blocked for explicit operator reconciliation. A queued local rebuild can resume under a currently configured authorized principal.
 
@@ -17,6 +17,8 @@ Run the built binary with `adt-server --config <configuration.json>`. Configurat
 | `allowed_origins` | Explicit browser origins including scheme and port. No wildcard CORS. |
 | `principals` | Array of `{token_sha256, principal:{tenant_id,subject,profile_ids,can_create_profiles}}`. Digest is lowercase SHA256; the raw bearer token is never configuration data. |
 | `adapters` | Optional validated configuration from [adapter contracts](../storage/adapters.md); defaults disabled. No credential environment values are resolved. |
+| `execution` | Default-disabled host execution with exact profile grants and outbound policy. Credential references resolve only for enabled authorized operations. |
+| `discovery` | Optional fixed Node/helper paths, overrides and explicit host-operator tenant/subject grants. Inventory never installs or starts services. |
 
 All API and MCP requests require `Authorization: Bearer <token>`. This bounded digest registry is a service/gateway seam, not an identity provider. A tenant-admin profile grant is the explicit string `*`; creating a profile requires that grant plus create permission. The server derives tenant and subject exclusively from the verified registry entry. Operators must provision/rotate credentials out of band. Restart with an updated registry to revoke a credential. Changed principal/profile scopes cannot reuse prior transport persistence; old metadata remains inaccessible to that changed scope. Keep the data root private according to operator policy.
 
@@ -36,6 +38,8 @@ This is an implemented allowlist, not an independent conformance certification. 
 For an rmcp 3.7 client, select `ClientServiceExt::serve_with_lifecycle` with `ClientLifecycleMode::Discover { preferred_versions: vec![ProtocolVersion::V_2026_07_28] }` for the modern revision. Plain `ServiceExt::serve` retains the legacy initialize lifecycle regardless of a modern ClientConfig preference. A standalone discovery request after legacy initialization does not seed automatic per-request metadata. The acceptance test explicitly selects each lifecycle and checks the resulting peer revision.
 
 Available tools: `capabilities`, `profiles_list`, `profiles_create`, `profiles_get`, `evidence_list`, `evidence_add`, `evidence_delete`, `jobs_create`, `jobs_list`, `jobs_get`, `jobs_events`. Their JSON schemas are returned by `tools/list`. Profile operations require `profile_id`; evidence add accepts an `evidence` object matching EvidenceInput; deletion also requires `evidence_id`; job inspection requires `job_id`; events optionally accepts `after` (default zero). `jobs_create` accepts `kind: "rebuild"` and optional `expected_version`.
+
+External tools are `external_admit`, `external_list`, `external_get`, `external_events`, `external_execute`, `external_reconcile` and `external_cleanup`. They use the same host authorization, persistent intent and source-version fences as REST. Admission does not dispatch; execution is explicit. Reconciliation performs reads only. Results contain metadata, never retrieved excerpts, instructions or generated text. Current generated output and graph bodies are available only through authenticated no-store REST described in the [executor guide](../storage/adapters.md).
 
 Evidence add/list tools return the explicit core metadata projection, excluding source text, source identifiers, permission explanations and context. Original source inspection is available through authenticated REST, reading current canonical records. MCP tool outputs, errors and job events do not echo raw inputs. Future generated/source-text MCP tools require a revised deletion/retention design before activation.
 
@@ -64,6 +68,6 @@ Local jobs persist queue acceptance before a response, then run through the shar
 - principal-scoped session restore, replay isolation and session deletion;
 - absence of legacy SSE and stdio routes.
 
-The additional `real_service_adapter_capabilities_and_invalid_startup` scenario starts the real service with reserved `.invalid` endpoint configuration, checks configured-unverified capabilities and unavailable generation, and verifies deletion returns pending projection receipts. An embedded database configuration must exit before creating its data root. These checks perform configuration validation only; no remote executor exists in the service.
+The additional `real_service_adapter_capabilities_and_invalid_startup` scenario starts the real service with reserved `.invalid` endpoint configuration, checks configured-unverified capabilities and unavailable generation, and verifies deletion returns pending projection receipts. An embedded database configuration must exit before creating its data root. These checks perform configuration validation only. The separate `crates/adt-server/tests/external.rs` scenarios exercise the concrete executor through the real host and synthetic HTTP peers, including restart uncertainty, scoped generation/graph output and revocation during preflight. Synthetic version responses do not certify a live deployment.
 
 Run these only at the completed production boundary, under the integrator's single Cargo writer. This file records scenario intent, not a passing result. Browser acceptance is owned separately in `tests/service/admin-browser.test.mjs`. Exact shared-remote SurrealDB 3.3.0, UAR/EdgeQuake integration and Windows execution remain NOT RUN unless a separate receipt proves them.

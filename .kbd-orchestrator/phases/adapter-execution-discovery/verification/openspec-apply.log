@@ -1,0 +1,84 @@
+{
+  "changeName": "adapter-execution-discovery",
+  "changeDir": "/private/tmp/adt-multi-profile-service/openspec/changes/adapter-execution-discovery",
+  "schemaName": "spec-driven",
+  "contextFiles": {
+    "proposal": [
+      "/private/tmp/adt-multi-profile-service/openspec/changes/adapter-execution-discovery/proposal.md"
+    ],
+    "specs": [
+      "/private/tmp/adt-multi-profile-service/openspec/changes/adapter-execution-discovery/specs/adapter-execution/spec.md",
+      "/private/tmp/adt-multi-profile-service/openspec/changes/adapter-execution-discovery/specs/service-discovery/spec.md"
+    ],
+    "design": [
+      "/private/tmp/adt-multi-profile-service/openspec/changes/adapter-execution-discovery/design.md"
+    ],
+    "tasks": [
+      "/private/tmp/adt-multi-profile-service/openspec/changes/adapter-execution-discovery/tasks.md"
+    ]
+  },
+  "progress": {
+    "total": 7,
+    "complete": 6,
+    "remaining": 1
+  },
+  "tasks": [
+    {
+      "id": "1",
+      "description": "1.1 Freeze source-backed contracts and the adopted finite acceptance matrix.",
+      "done": true,
+      "sourcePath": "/private/tmp/adt-multi-profile-service/openspec/changes/adapter-execution-discovery/tasks.md",
+      "line": 3
+    },
+    {
+      "id": "2",
+      "description": "2.1 Implement actual bounded UAR HTTP client execution and source-based DTOs.",
+      "done": true,
+      "sourcePath": "/private/tmp/adt-multi-profile-service/openspec/changes/adapter-execution-discovery/tasks.md",
+      "line": 4
+    },
+    {
+      "id": "3",
+      "description": "3.1 Implement exact-version-checked memory entity projection and graph retrieval.",
+      "done": true,
+      "sourcePath": "/private/tmp/adt-multi-profile-service/openspec/changes/adapter-execution-discovery/tasks.md",
+      "line": 5
+    },
+    {
+      "id": "4",
+      "description": "4.1 Implement durable scoped external operations, eligibility, uncertainty and invalidation.",
+      "done": true,
+      "sourcePath": "/private/tmp/adt-multi-profile-service/openspec/changes/adapter-execution-discovery/tasks.md",
+      "line": 6
+    },
+    {
+      "id": "5",
+      "description": "5.1 Integrate clients into authenticated REST and metadata-only HTTP MCP with real-host synthetic-peer tests.",
+      "done": true,
+      "sourcePath": "/private/tmp/adt-multi-profile-service/openspec/changes/adapter-execution-discovery/tasks.md",
+      "line": 7
+    },
+    {
+      "id": "6",
+      "description": "6.1 Implement redacted launch-agent discovery and admin service-discovery visibility.",
+      "done": true,
+      "sourcePath": "/private/tmp/adt-multi-profile-service/openspec/changes/adapter-execution-discovery/tasks.md",
+      "line": 8
+    },
+    {
+      "id": "7",
+      "description": "7.1 Run completed-path acceptance and independent reviews; record limits and preserve local delivery.",
+      "done": false,
+      "sourcePath": "/private/tmp/adt-multi-profile-service/openspec/changes/adapter-execution-discovery/tasks.md",
+      "line": 9
+    }
+  ],
+  "taskTrackingConfigured": true,
+  "state": "ready",
+  "instruction": "Read context files, work through pending tasks, mark complete as you go.\nPause if you hit blockers or need clarification.",
+  "root": {
+    "path": "/private/tmp/adt-multi-profile-service",
+    "source": "nearest"
+  }
+}
+{"code":0,"schemaVersion":1,"time":"2026-10-26T14:06:42.232Z","operation":"run","project":"/tmp/adt-multi-profile-service","status":"completed","version":"1.15.0","latestVerified":false,"policy":"selected-cache","cliExitCode":0,"receipt":"/Users/gqadonis/.prometheus/openspec/receipts/dc6d10ea3abc6d31981e7bec/1793023602233-c20fac84-000b-40b8-9382-874226a5d012.json"}

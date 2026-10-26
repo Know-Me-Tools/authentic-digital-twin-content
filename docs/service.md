@@ -1,6 +1,6 @@
 # Local multi-profile service
 
-The `multi-profile-service` change adds a local administration slice alongside the portable skill. It is an Axum application with authenticated REST and Streamable HTTP MCP, plus a React 19 admin. Evidence files remain canonical. Optional remote configuration does not activate a connection, upload a source or establish compatibility. Consult the phase verification receipt for observed acceptance results.
+The service combines authenticated Axum REST and Streamable HTTP MCP with a React 19 admin. Evidence files remain canonical. Explicit host operations can execute UAR and memory clients; optional configuration alone does not activate a connection, upload a source or establish compatibility. Consult the phase verification receipts for observed acceptance results.
 
 ## Build and run
 
@@ -36,9 +36,13 @@ Raw source inspection is authenticated REST with no-store caching. MCP tools and
 
 ## External integration decision
 
-Use UAR for orchestration with its existing liter-llm inference integration. Keep consent, provenance, profile authorization and deletion policy in this service. The [architecture decision](architecture/decision-multi-profile-service.md) links exact source assessments. Adapter preparation is a local contract; this slice does not execute UAR jobs, generate prose, build a remote graph, migrate SurrealDB or ingest account data.
+Use UAR for orchestration with its existing liter-llm inference integration. Keep consent, provenance, profile authorization and deletion policy in this service. The [architecture decision](architecture/decision-multi-profile-service.md) links source assessments. The [executor guide](storage/adapters.md) documents concrete UAR upload, search, task admission, result reconciliation and cleanup, plus memory entity projection and scoped graph reads. These operations require explicit per-profile grants and current evidence permissions. The service does not install teams, migrate SurrealDB or ingest account data automatically.
 
-Shared remote SurrealDB must be exactly 3.3.0. Its namespace/database/profile isolation and full history purge must be proven through authorized live testing. EdgeQuake is optional and does not block local operation. An admitted remote task is not a completed index or deletion. Credentials are references in configuration and are not resolved at startup.
+Shared remote SurrealDB must be exactly 3.3.0. The memory client probes its actual version before writes; namespace/database/profile isolation requires an authenticated, isolated gateway. EdgeQuake is optional and has no enabled executor in this phase. An admitted remote task is not a completed index or deletion. Credentials are references in configuration and are not resolved at startup. UAR team history has no complete purge contract: generation requires explicit remote-retention permission and never promises global erasure.
+
+The admin's **Inspect installed services** action is available only to explicitly configured host operators. It inventories existing launch agents without creating, starting or changing services. Found, running, healthy, compatible and authorized remain separate states. See the [discovery guide](../scripts/service-discovery/README.md) for configuration precedence, ambiguity and manual setup. A discovered PID never enables execution. The shared runtime setup owner remains responsible for the requested UAR 1.3.0 installation.
+
+To expose inventory, add an optional `discovery` object to the private server configuration with absolute `node_executable` and `helper_path` paths, an `allowed_operators` array of exact `{tenant_id, subject}` pairs, and optional `overrides` containing `{kind, endpoint}`. The helper path points to this checkout's `scripts/service-discovery/discover.mjs`; use the Node executable actually installed on that host. Empty operator grants deny inspection. Ordinary profile creation permission does not grant access to host inventory. Overrides identify existing instances and preserve their configured endpoint paths; they do not activate adapters.
 
 ## Verification
 
@@ -48,6 +52,6 @@ After installing the portable compiler dependencies with `npm ci --prefix script
 npm --prefix apps/admin run verify:service
 ```
 
-This runs the finite local acceptance commands serially and writes timestamped logs and a JSON receipt under `.kbd-orchestrator/phases/multi-profile-service/verification/`. It stops at a failed gate. Browser acceptance uses an installed Chrome through Playwright and starts only a temporary local server with synthetic data. It does not download a browser or connect to providers. A successful run does not certify remote systems, Windows/Linux execution on a Mac, or a human author's voice acceptance.
+This runs the finite local acceptance commands serially and writes timestamped logs and a JSON receipt under the canonical active phase's `.kbd-orchestrator/phases/<phase>/verification/` directory. It stops at a failed gate. Rust acceptance starts the real service against synthetic UAR/memory HTTP peers; browser acceptance uses installed Chrome through Playwright and a temporary local server with synthetic data. It does not download a browser or connect to providers. A successful run does not certify remote systems, Windows/Linux execution on a Mac, or a human author's voice acceptance.
 
-The uncomfortable limitation is that a working local console can look like a completed remote digital twin. Generation, extraction, semantic graphs and downstream erasure remain unavailable or unverified until their actual adapters and evidence gates are completed.
+The uncomfortable limitation is that a working executor can look like a verified remote digital twin. Live UAR 1.3.0, shared SurrealDB 3.3.0, provider inference, semantic quality, full downstream erasure and human voice acceptance remain separate unverified gates. Discovery proposes reuse; it does not grant access or change an installed runtime.

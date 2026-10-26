@@ -1,9 +1,13 @@
 mod config;
+mod discovery;
+mod execution;
 mod mcp;
 mod persistence;
 mod rest;
 
 pub use config::{ServerConfig, TokenPrincipal, sha256};
+pub use discovery::{DiscoveryConfig, DiscoveryOperator, DiscoveryOverride};
+pub use execution::{ExecutionConfig, ExecutionGrant};
 
 use adt_core::{Principal, Store};
 use axum::{
@@ -34,6 +38,7 @@ struct ScopedMcp {
 pub(crate) struct AppState(Arc<AppInner>);
 struct AppInner {
     store: Store,
+    external: execution::ExternalHost,
     config: ServerConfig,
     capabilities: Value,
     mcp: HashMap<String, ScopedMcp>,
@@ -56,6 +61,15 @@ pub async fn application(
         .filter_map(|entry| entry["name"].as_str().map(str::to_owned))
         .collect();
     let store = Store::open_with_projections(&config.data_root, projection_names)?;
+    let external = execution::ExternalHost::new(
+        store.clone(),
+        config.execution.clone(),
+        config.adapters.clone(),
+    );
+    capabilities["external_execution"] = json!({"enabled":config.execution.enabled,"authorization":"per_profile_grant","restart":"read_only_reconciliation","result_delivery":"authenticated_rest_only"});
+    capabilities["generation"]["reason"] = json!(
+        "UAR executor is implemented; execution requires explicit profile grants, credentials and runtime identity verification. Configuration alone is not a live connection receipt."
+    );
     let mut services = HashMap::new();
     for entry in &config.principals {
         let key = config::scope_key(&entry.principal);
@@ -75,8 +89,12 @@ pub async fn application(
             .enforce_origin_validation()
             .with_max_request_body_bytes(MAX_BODY);
         transport_config.session_store = Some(persistence.clone());
-        let handler =
-            mcp::TwinMcp::new(store.clone(), entry.principal.clone(), capabilities.clone());
+        let handler = mcp::TwinMcp::new(
+            store.clone(),
+            entry.principal.clone(),
+            capabilities.clone(),
+            external.clone(),
+        );
         let service =
             StreamableHttpService::new(move || Ok(handler.clone()), manager, transport_config);
         services.insert(
@@ -108,6 +126,7 @@ pub async fn application(
     }
     let state = AppState(Arc::new(AppInner {
         store,
+        external,
         config,
         capabilities,
         mcp: services,

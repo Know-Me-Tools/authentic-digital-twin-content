@@ -1,0 +1,156 @@
+{
+  "phase": "adapter-execution-discovery",
+  "runId": "phase-3b-substrate-hardening-20261026T085321Z",
+  "contractDigest": "33a25a9f7af923f0cef6d24401ae37bc0506fa60ed8c41f5333fdadf2aacf48f",
+  "sourceDigests": {
+    "Cargo.lock": "bd3ce5d1c45a82ac4af7665eae54f9b48fe9296c8b8a87f7e326b52378545551",
+    "Cargo.toml": "04fa38fbee5fe269a3a791250d769cab91254c717b1c4cec977972f4125e9b2d",
+    "README.md": "37eb2f0e68103255e6d17971633ec357b0f68a49e9a54f8d1d03d801951c6077",
+    "apps/admin/SURFACE.md": "fe8580fa8c9340d27a57d13e6c228da2bf2e8aad78d45889f2cfc564645877ab",
+    "apps/admin/dist/assets/index-3_DaFuhM.js": "7714359697eace0f021cf2b93edb5b7562acd403ee48266128a0cbcc69430b7b",
+    "apps/admin/dist/assets/index-DM4xOWBt.css": "77f8fba05b6b2ee41b3f427e728832e2277773be0e9153e76839464ef091fd4b",
+    "apps/admin/dist/index.html": "4cf4fed0805cc0aa6dc23df08e544b487ed3027ddaa727e6f6d30ada45740421",
+    "apps/admin/src/App.tsx": "e5bd78bde263a5df943126096ffd7bd46d829e8360e52e5421382a39d61c1ba7",
+    "apps/admin/src/ServiceDiscovery.tsx": "88da94e085dd3e00a069386b57dc44660f6a55047492d1649cbd68beb68893f9",
+    "apps/admin/src/api.mts": "ba35f25ba8da595fb79bb4ba7399a8310b58889a3e1c57955a58f65f650fd24e",
+    "apps/admin/src/style.css": "ea14740a7139af26dbbbc1047a06f062eb0ec075a3d1ff032e0d9d5649cda648",
+    "config/service.example.json": "1391237f1e9f672798d149b74e8b88d8ba3225ed9480e38a2894ff1191f353cc",
+    "crates/adt-adapters/Cargo.toml": "d578e22176f4e668c22a3a123ada01a1b55c79a8dfb6e0f6824e089dd469cfcc",
+    "crates/adt-adapters/src/config.rs": "eb4cd4e1720c44feb7217eb4727e14f5c7d803606fe2e6740d07ce02c7494ff5",
+    "crates/adt-adapters/src/http.rs": "60f70ed6d321a69d55a590c101c90b27a66ac27de09b05dd7509903865d3c57f",
+    "crates/adt-adapters/src/lib.rs": "19edfde202254161bde33c95dc7288033ce9beb9bfd6e4a0d89c007198dc1648",
+    "crates/adt-adapters/src/memory.rs": "d9691aed0c42bc343eafed387ff199da534998e47da47a9a6c3f22fb48b4bf53",
+    "crates/adt-adapters/src/uar.rs": "9af74dbd22fdc6147dbb6dff94875dd877dd45ceb5c85568f92f038cc8d90b07",
+    "crates/adt-adapters/tests/contracts.rs": "c3bfa6034c04fe3041c85bd81749260246a6dbbf31efc633714166276be3eaaf",
+    "crates/adt-adapters/tests/http_client.rs": "9ac52689d1a581f5e872bd963672a0b5b64699c33faef2314e6f390a8576d3dd",
+    "crates/adt-adapters/tests/memory_client.rs": "95561f29a4b0c604aa9a9e3a95f73d9e5ebef8d1d93efccb0570cad454e7e0b1",
+    "crates/adt-core/README.md": "d1517ce8dd4882b49915a7929731e1491f47d665a2ed301687107a87ef6e7915",
+    "crates/adt-core/src/external.rs": "215d2e7c56f4934bc17c621bd28d01a774ccd6a46602b870e8dd1bf8fd838d19",
+    "crates/adt-core/src/lib.rs": "702e11340c9d37d021b63849977e808580806f08c5b6390987eabb1591128085",
+    "crates/adt-core/src/store.rs": "7cabb0d815424907a238c368af1011606167a7358bd5983cd3b8ca88605acc68",
+    "crates/adt-core/tests/external_flow.rs": "68e9c68a34a28636d834fdb3d251ae65bd3dcc1d9502106f206fc201b3131256",
+    "crates/adt-server/src/config.rs": "fd604d6ccace4611b3a335abec59f46c3907c244dec760d0635b86cd23cbda76",
+    "crates/adt-server/src/discovery.rs": "a2ff6e5a24451eb9e9db7e22a350e3c76985bfe3b7ba5dc86ced10f7146aaa99",
+    "crates/adt-server/src/execution.rs": "9ae1836f7f56c0f91223bb2880f3e46b2d19992b67c151c81f87ca6934d976ce",
+    "crates/adt-server/src/lib.rs": "13c70b9996da6944c53b30489ce49d0088866fd866ee72679d990d5147fec3c1",
+    "crates/adt-server/src/mcp.rs": "816491e9d713910fc0cca5303b7950936b3360b95992945e39f9d524c18b30e3",
+    "crates/adt-server/src/rest.rs": "332e804d01cdb83e40c60e883cf063dd4a380c737e9fed6b161b1834c545141d",
+    "crates/adt-server/tests/external.rs": "b0d90f0414323b5fae805abb9107b9ba30585fe1698d9eec409f9bcf99f6be09",
+    "docs/mcp/service.md": "5056b47180ba79bda0cf2f86eec1d818222643e013e582f4d68e173404fdcb9a",
+    "docs/service.md": "15482d421bdcc2997ffd210a9d5834131646e892e4d304cceb63decaa004d330",
+    "docs/storage/adapters.md": "f5043576d1ab5e49dd696d7de6c5f618638bdae43ca0b8ccb7edb3e33ceac549",
+    "docs/storage/memory-executor.md": "4c6b70a15aad3c241f0fb49afca6d28ff2d6600c079cb571332cfa7ca004d0e9",
+    "openspec/changes/archive/2026-10-26-adapter-execution-discovery/design.md": "a4f396a5d6c361748508c0d4ecf5299a64225af824b841d1a715da3ae5432234",
+    "openspec/changes/archive/2026-10-26-adapter-execution-discovery/proposal.md": "8d8d7e3b95d19abe81309fc1c8f012a3844359060061796d0feb5ea9432fe012",
+    "openspec/changes/archive/2026-10-26-adapter-execution-discovery/specs/adapter-execution/spec.md": "26124c9292818e25613e459972d849b053a78056660af316f0ab069f3828a54b",
+    "openspec/changes/archive/2026-10-26-adapter-execution-discovery/specs/service-discovery/spec.md": "55655e65571858b45393405cb54cb418ec0cc68e207c3893e8c7fe888a3deaeb",
+    "openspec/changes/archive/2026-10-26-adapter-execution-discovery/tasks.md": "e7fcb1b19648a9eef6e28365b925e210bfcafa0f4bb4f4ca007613cb4f86c116",
+    "openspec/specs/adapter-execution/spec.md": "b55199ada315a3f264d7df63fa4a7993c7a710418ca464b77edf4f8133b6f38e",
+    "openspec/specs/service-discovery/spec.md": "0730b1cf408a3be09b827d221b5f34edd617766da41ce42a8b218a85b172841f",
+    "scripts/service-discovery/README.md": "b307ba5e3594610345f36157c4c18ba6212bda7c07c851649d8c3cdbe09fbf80",
+    "scripts/service-discovery/build.mjs": "f564846a31209a6df5e1fd28ddadd185b712af8ee244fbe1f517cc5518ded540",
+    "scripts/service-discovery/discover.mjs": "034f6111a8d984935d04486ea2842224fb1a2347441541756c3f9e45197ed2b5",
+    "scripts/service-discovery/src/discover.mts": "5be4f4c254f87038ddd3e62085b8cd3db13ec6813485c95c9a6fea717d783c81",
+    "scripts/service-discovery/tsconfig.json": "0f6203bdde7398184716dbae3f08fb1420771560d59a7d31ae364a0b0686aeb3",
+    "scripts/service/acceptance.mjs": "abc02dac38881d77db80091f5f4a929cf55ddc2104df0f6a0af8ff8e498dca61",
+    "scripts/service/src/acceptance.mts": "9cda11fdc96a4b50b73a724a5c8b5728f3163bd71ee941d9c05d61cb64359105",
+    "tests/service/discovery-browser.test.mjs": "c5023225354ba2107dd34166dcb969a8645516743b4534ecbcede2861b070a57",
+    "tests/service/discovery.test.mjs": "a441fc750ebc861df33e78c7d759da8a3d5740df9571d0af32df6c4f9535a8d5",
+    "tests/team-bundle/installer.test.mjs": "3b40f5f59be09f3345533a24e2f88bd0329d7edb549f693f2323c2c4dacc70d9"
+  },
+  "scenarios": [
+    {
+      "id": "AX-01",
+      "status": "PASS",
+      "attempted": "Real authenticated Axum/HTTP MCP, canonical Store and concrete reqwest clients against local synthetic contract peers",
+      "observed": "Exact approved upload bytes and bearer/workspace headers; pending/indexed restart; dropped response and unexpected success stay uncertain with one POST.",
+      "evidence": ".kbd-orchestrator/phases/adapter-execution-discovery/verification.md; .kbd-orchestrator/phases/adapter-execution-discovery/verification/logs/receipts.ndjson; .kbd-orchestrator/phases/adapter-execution-discovery/review/implementation/acceptance-confirmation.md"
+    },
+    {
+      "id": "AX-02",
+      "status": "PASS",
+      "attempted": "Real authenticated Axum/HTTP MCP, canonical Store and concrete reqwest clients against local synthetic contract peers",
+      "observed": "Scoped KB context, task revisions/reservation, held-out/revoked rejection, malformed output rejection, persisted member/run, unknown provider/model and visible accounting.",
+      "evidence": ".kbd-orchestrator/phases/adapter-execution-discovery/verification.md; .kbd-orchestrator/phases/adapter-execution-discovery/verification/logs/receipts.ndjson; .kbd-orchestrator/phases/adapter-execution-discovery/review/implementation/acceptance-confirmation.md"
+    },
+    {
+      "id": "AX-03",
+      "status": "PASS",
+      "attempted": "Real authenticated Axum/HTTP MCP, canonical Store and concrete reqwest clients against local synthetic contract peers",
+      "observed": "Foreign execution sends zero requests; delayed mappings and repeated cleanup are accurate; async cancellation reconciles; revocation/restart removes all private artifact bytes.",
+      "evidence": ".kbd-orchestrator/phases/adapter-execution-discovery/verification.md; .kbd-orchestrator/phases/adapter-execution-discovery/verification/logs/receipts.ndjson; .kbd-orchestrator/phases/adapter-execution-discovery/review/implementation/acceptance-confirmation.md"
+    },
+    {
+      "id": "AX-04",
+      "status": "PASS",
+      "attempted": "Real authenticated Axum/HTTP MCP, canonical Store and concrete reqwest clients against local synthetic contract peers",
+      "observed": "Host observes exact database3.3.0, creates/reconciles entities and filters graph identities/content; wrong version or scope prevents writes.",
+      "evidence": ".kbd-orchestrator/phases/adapter-execution-discovery/verification.md; .kbd-orchestrator/phases/adapter-execution-discovery/verification/logs/receipts.ndjson; .kbd-orchestrator/phases/adapter-execution-discovery/review/implementation/acceptance-confirmation.md"
+    },
+    {
+      "id": "AX-05",
+      "status": "PASS",
+      "attempted": "Real authenticated Axum/HTTP MCP, canonical Store and concrete reqwest clients against local synthetic contract peers",
+      "observed": "Durable command hashes; no write replay, redirect or proxy forwarding; bounded/sanitized bodies; decoded-byte-array and transport scans after restart.",
+      "evidence": ".kbd-orchestrator/phases/adapter-execution-discovery/verification.md; .kbd-orchestrator/phases/adapter-execution-discovery/verification/logs/receipts.ndjson; .kbd-orchestrator/phases/adapter-execution-discovery/review/implementation/acceptance-confirmation.md"
+    },
+    {
+      "id": "AX-06",
+      "status": "PASS",
+      "attempted": "Actual compiled discovery CLI with synthetic plist/state fixtures",
+      "observed": "Compiled discovery CLI enforces explicit precedence, fresh scoped proposals, ambiguity/conflicts/staleness/unsupported cases and redaction.",
+      "evidence": ".kbd-orchestrator/phases/adapter-execution-discovery/verification.md; .kbd-orchestrator/phases/adapter-execution-discovery/verification/logs/receipts.ndjson; .kbd-orchestrator/phases/adapter-execution-discovery/review/implementation/acceptance-confirmation.md"
+    },
+    {
+      "id": "AX-07",
+      "status": "PASS",
+      "attempted": "Built React admin and real Axum in Chrome",
+      "observed": "Actual Axum/React/Chrome/helper proves explicit operator inspection, unknown readiness states, keyboard focus, narrow view and prior administration flow.",
+      "evidence": ".kbd-orchestrator/phases/adapter-execution-discovery/verification.md; .kbd-orchestrator/phases/adapter-execution-discovery/verification/logs/receipts.ndjson; .kbd-orchestrator/phases/adapter-execution-discovery/review/implementation/acceptance-confirmation.md"
+    },
+    {
+      "id": "AX-08",
+      "status": "PASS",
+      "attempted": "Real authenticated Axum/HTTP MCP, canonical Store and concrete reqwest clients against local synthetic contract peers",
+      "observed": "Disabled integrations send no requests; local operation and portable package installation pass; live compatibility is explicitly NOT RUN.",
+      "evidence": ".kbd-orchestrator/phases/adapter-execution-discovery/verification.md; .kbd-orchestrator/phases/adapter-execution-discovery/verification/logs/receipts.ndjson; .kbd-orchestrator/phases/adapter-execution-discovery/review/implementation/acceptance-confirmation.md"
+    }
+  ],
+  "externalGates": [
+    {
+      "name": "Live UAR1.3.0, provider inference, remote SurrealDB3.3.0/gateway isolation, optional EdgeQuake, semantic quality and complete erasure",
+      "status": "NOT_RUN",
+      "reason": "No live credentials, private uploads, runtime mutation or deployment authorized in this phase."
+    },
+    {
+      "name": "Automatic verified native discovery activation, Windows/Linux, minimum toolchains, human voice acceptance",
+      "status": "NOT_RUN",
+      "reason": "Native inventory has no live verifier; explicit verified configuration is required."
+    }
+  ],
+  "budgetConsumption": {
+    "source": "Elapsed-time estimate from phase timestamps; six production/test/document correction groups. Cache permission, rejected redundant transition and stale global lock are separately documented process events. Tool/token telemetry unavailable.",
+    "values": {
+      "timeMinutes": {
+        "value": 85,
+        "class": "estimate"
+      },
+      "toolCalls": {
+        "value": null,
+        "class": "unknown"
+      },
+      "repairAttempts": {
+        "value": 6,
+        "class": "estimate"
+      },
+      "noProgress": {
+        "value": 0,
+        "class": "estimate"
+      },
+      "tokens": {
+        "value": null,
+        "class": "unknown"
+      }
+    }
+  }
+}

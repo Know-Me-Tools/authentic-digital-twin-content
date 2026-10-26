@@ -2,24 +2,24 @@
   "schemaVersion": "5",
   "generatedBy": "kbd-runtime",
   "projectionContractVersion": 2,
-  "sourceRevision": 63,
-  "derivedRevision": 63,
+  "sourceRevision": 119,
+  "derivedRevision": 119,
   "frontier": {
-    "464b5e51-b329-43fd-93b7-ba899d827cd0": 59,
+    "464b5e51-b329-43fd-93b7-ba899d827cd0": 115,
     "f480dc0e-b72c-4dda-88fc-06aeedbfa3f8": 4
   },
   "conflictCount": 0,
   "projectId": "fc7e5931-e8c0-49de-9cd6-5a491afe5fe7",
   "runId": "phase-3b-substrate-hardening-20261026T085321Z",
   "path": [
-    "multi-profile-service"
+    "adapter-execution-discovery"
   ],
   "phaseIds": [
-    "multi-profile-service"
+    "adapter-execution-discovery"
   ],
-  "activePhaseId": "multi-profile-service",
-  "activePhase": "multi-profile-service",
-  "phase": "multi-profile-service",
+  "activePhaseId": "adapter-execution-discovery",
+  "activePhase": "adapter-execution-discovery",
+  "phase": "adapter-execution-discovery",
   "parentPhase": null,
   "childPointer": null,
   "change": null,
@@ -29,12 +29,12 @@
   "stageId": "reflect",
   "stageStatus": "COMPLETE",
   "completionMetric": "implementation",
-  "implementationCompleted": 21,
-  "implementationTotal": 22,
+  "implementationCompleted": 22,
+  "implementationTotal": 23,
   "planRevision": 1,
-  "revision": 63,
-  "exactNextCommand": "Assess multi-profile HTTP service and onboarding against source APIs",
+  "revision": 119,
+  "exactNextCommand": "Assess and plan concrete UAR/memory execution and safe installed-service discovery",
   "nextChange": null,
   "nextTask": null,
-  "updatedAt": "2026-10-26T12:50:44.427876Z"
+  "updatedAt": "2026-10-26T14:23:22.609083Z"
 }

@@ -74,3 +74,64 @@ filesystem storage, scoped principals, restarts, revocation and mixed provenance
 The integrator runs it at the completed workspace boundary. Windows directory
 power-loss durability and native Windows/Linux execution remain unverified until
 those systems run the acceptance suite.
+
+## External-operation host boundary
+
+`admit_external` records a scoped operation and captures only reviewed
+human-original training spans, with original/projected hashes and byte offsets.
+UAR upload and memory projection require both `remote_projection` and
+`remote_embedding`; generation requires `generation`, `remote_projection` and
+`remote_retention`. Any active held-out duplicate hash blocks projection. The
+host supplies the non-secret `HostBinding` from trusted configuration; request
+JSON cannot select destinations. Shared team/KB or namespace/database identities
+across profiles are rejected, including previously invalidated mappings.
+
+`external_work` exposes current source-bearing work only to the authenticated
+host. Retrieved context must be an exact excerpt of a selected projection and
+must reference a completed, current, same-profile upload document mapping.
+Unknown mappings and quoted/AI text fail. `cache_external_context` freezes that
+context before task admission. `prepare_external_command` allocates an immutable
+command ID, invokes the host's pure body builder with that ID, and records exact
+request bytes plus a digest. The body builder must not make network calls, read
+credentials or embed authorization headers. `claim_external_command` durably
+marks dispatch before returning the bytes once. A repeated claim fails.
+
+After process interruption, dispatching commands become uncertain. Neither the
+core nor the host may blindly replay them. A verified scoped remote observation
+can reconcile the original command; new metadata-only reads may inspect known
+correlations. An uncertain operation cannot create a replacement write command
+under another key. UAR task creation uses an existing team; this API does not
+install teams or orchestrators.
+
+Every corpus version change atomically clears affected private projections,
+instruction, retrieved context, command bodies and generated result. Metadata
+retains source/command/result digests and cleanup correlations. Late replies may
+add verified remote IDs needed for cleanup, but cannot restore stale results or
+permit source-bearing replay. Metadata-only cleanup remains possible after
+revocation: reconciliation bodies accept bound IDs/revisions, empty bytes, or
+the fixed cancellation reason `Evidence authorization revoked`; arbitrary
+source-bearing reasons and fields are rejected.
+
+`observe_external` accepts typed outcomes, never arbitrary upstream error text.
+Per-target deletion/cancellation receipts do not certify global erasure. UAR
+task history remains explicitly retained or potentially retained once a task
+write is dispatched. `external_result` returns only a current completed output,
+labeled AI-generated with unknown provider/model preserved as unknown. Its
+operation ID links to the selected source hashes and projection offsets.
+Cleanup confirmation is derived on every lifecycle event and reconciled on
+restart. It remains false while any potentially accepted source write is
+dispatching, uncertain or lacks its remote cleanup identity. A late mapping
+requires its own deletion/cancellation receipt. Repeating cleanup preserves
+confirmed receipts and recomputes the same answer rather than resetting it.
+Attempt correlations retain immutable observed member/run identities and an
+allowlisted accounting state (`reserved-unknown`, `settled`, or `unknown`).
+Successful content does not imply settled accounting. Missing legacy identity
+fields remain unknown; the host must not publish results from unchecked attempts.
+
+External operations share the one private snapshot and its atomic replacement
+boundary. The additive snapshot field defaults empty for existing schema-1
+stores. `tests/external_flow.rs` exercises real files, restart uncertainty,
+immutable command claims, scope/consent checks, mapped retrieval, generated
+results and revocation scans that also decode stored byte arrays. These are core
+acceptance scenarios; outbound-client and deployed-runtime compatibility require
+the host's separate integration receipts.

@@ -123,6 +123,26 @@ fn profiles_cannot_reuse_one_database_or_memory_service() {
 }
 
 #[test]
+fn distinct_profile_knowledge_bases_cannot_share_a_team_execution_history() {
+    let config: AdapterConfig = serde_json::from_value(serde_json::json!({
+        "uar": {
+            "endpoint": "https://uar.example.invalid",
+            "bearer_token_env": "ADT_UAR_TOKEN",
+            "bindings": [
+                {"tenant_id":"tenant","profile_id":"first","owner_key":"owner","workspace_id":"workspace","team_instance_id":"shared-team","knowledge_base_id":"first-kb"},
+                {"tenant_id":"tenant","profile_id":"second","owner_key":"owner","workspace_id":"workspace","team_instance_id":"shared-team","knowledge_base_id":"second-kb"}
+            ]
+        }
+    })).expect("synthetic config");
+    assert!(matches!(
+        config.validate(),
+        Err(AdapterError::InvalidConfig(
+            "profiles must not share a UAR team instance"
+        ))
+    ));
+}
+
+#[test]
 fn deletion_outbox_is_scoped_and_pending_not_erasure() {
     let adapters = memory_config().validate().expect("config");
     let operation = adapters

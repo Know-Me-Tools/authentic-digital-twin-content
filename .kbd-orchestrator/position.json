@@ -2,16 +2,16 @@
   "schemaVersion": "1",
   "generatedBy": "kbd-runtime",
   "projectionContractVersion": 2,
-  "sourceRevision": 63,
-  "derivedRevision": 63,
+  "sourceRevision": 119,
+  "derivedRevision": 119,
   "frontier": {
-    "464b5e51-b329-43fd-93b7-ba899d827cd0": 59,
+    "464b5e51-b329-43fd-93b7-ba899d827cd0": 115,
     "f480dc0e-b72c-4dda-88fc-06aeedbfa3f8": 4
   },
   "conflictCount": 0,
-  "updatedAt": "2026-10-26T12:50:44.427876Z",
+  "updatedAt": "2026-10-26T14:23:22.609083Z",
   "cursor": [
-    "multi-profile-service",
+    "adapter-execution-discovery",
     "reflect"
   ],
   "root": {
@@ -19,15 +19,37 @@
     "id": "fc7e5931-e8c0-49de-9cd6-5a491afe5fe7",
     "status": "ready",
     "progress": {
-      "done": 21,
-      "total": 22
+      "done": 22,
+      "total": 23
     },
     "children": [
       {
         "type": "phase",
+        "id": "adapter-execution-discovery",
+        "canonicalId": "adapter-execution-discovery",
+        "status": "COMPLETE",
+        "progress": {
+          "done": 1,
+          "total": 1
+        },
+        "children": [
+          {
+            "type": "change",
+            "id": "adapter-execution-discovery",
+            "status": "COMPLETE",
+            "progress": {
+              "done": 7,
+              "total": 7
+            }
+          }
+        ],
+        "annotations": []
+      },
+      {
+        "type": "phase",
         "id": "multi-profile-service",
         "canonicalId": "multi-profile-service",
-        "status": "PENDING",
+        "status": "BLOCKED",
         "progress": {
           "done": 1,
           "total": 1

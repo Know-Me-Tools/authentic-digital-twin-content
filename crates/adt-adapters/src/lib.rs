@@ -1,12 +1,20 @@
-//! Pure configuration and operation boundaries for optional remote projections.
+//! Scoped configuration, operation boundaries and explicit remote HTTP clients.
 //!
-//! This crate does not read environment variables, open connections, execute
-//! requests, migrate databases or certify external compatibility.
+//! Configuration validation stays side-effect free. Concrete clients require
+//! host-supplied credentials and explicit calls; no constructor migrates a database.
 
 mod config;
+pub mod http;
+pub mod memory;
 mod operations;
+pub mod uar;
 
 pub use config::*;
+pub use http::{BoundedHttpClient, EndpointMode, HttpError, HttpPolicy, RequestEffect};
+pub use memory::{
+    MemoryClient, MemoryDeleteReceipt, MemoryEntity, MemoryEntityInput, MemoryGraph,
+    MemoryRelation, MemoryVersionReceipt,
+};
 pub use operations::*;
 
 /// A bounded error whose message never echoes input URLs, secrets or evidence.

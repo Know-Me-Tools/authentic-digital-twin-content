@@ -59,3 +59,7 @@ Append-only. Dated entries. Mark superseded entries; do not delete them.
 ## 2026-10-26 — Multi-profile local boundary
 
 - Held-out duplicate hashes must exclude all matching active training contributions. Capacity rejection must not poison a shared store. Keep source bytes out of MCP replay. External reflection review requires explicit destination authorization; do not retry a denied transmission.
+
+## 2026-10-26 — Adapter execution boundary
+
+Late remote mappings must invalidate aggregate cleanup until every potentially accepted write is resolved. Persist UAR run/member identity across restart; do not accept model-generated provider claims. Root-only verification attributes do not belong in the distributed skill policy.

@@ -5,7 +5,7 @@ use axum::{
     extract::{Path, Query, State, rejection::JsonRejection},
     http::{StatusCode, header},
     response::{IntoResponse, Response},
-    routing::{delete, get},
+    routing::{delete, get, post},
 };
 use serde::Deserialize;
 use serde_json::{Value, json};
@@ -14,6 +14,39 @@ use crate::{AppState, core_call, error, start_rebuild};
 
 pub(crate) fn routes() -> Router<AppState> {
     Router::new()
+        .route("/api/service-discovery", get(crate::discovery::inspect))
+        .route(
+            "/api/v1/profiles/{profile}/external-operations",
+            get(external_list).post(external_admit),
+        )
+        .route(
+            "/api/v1/profiles/{profile}/external-operations/{operation}",
+            get(external_get),
+        )
+        .route(
+            "/api/v1/profiles/{profile}/external-operations/{operation}/events",
+            get(external_events),
+        )
+        .route(
+            "/api/v1/profiles/{profile}/external-operations/{operation}/execute",
+            post(external_execute),
+        )
+        .route(
+            "/api/v1/profiles/{profile}/external-operations/{operation}/reconcile",
+            post(external_reconcile),
+        )
+        .route(
+            "/api/v1/profiles/{profile}/external-operations/{operation}/cleanup",
+            post(external_cleanup),
+        )
+        .route(
+            "/api/v1/profiles/{profile}/external-operations/{operation}/result",
+            get(external_result),
+        )
+        .route(
+            "/api/v1/profiles/{profile}/external-operations/{operation}/graph",
+            get(external_graph),
+        )
         .route("/api/v1/capabilities", get(capabilities))
         .route("/api/v1/profiles", get(profiles).post(create_profile))
         .route("/api/v1/profiles/{profile}", get(profile))
@@ -274,4 +307,93 @@ async fn serve_asset(state: &AppState, path: &str) -> Response {
         Ok(bytes) => ([(header::CONTENT_TYPE, content_type), (header::CONTENT_SECURITY_POLICY, "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'")], Body::from(bytes)).into_response(),
         Err(_) => error(StatusCode::NOT_FOUND, "not_found", "Asset is unavailable"),
     }
+}
+
+async fn external_list(
+    State(state): State<AppState>,
+    Extension(p): Extension<Principal>,
+    Path(profile): Path<String>,
+) -> Response {
+    result(
+        core_call(move || {
+            state
+                .0
+                .store
+                .list_external(&p, &profile)
+                .map(|operations| json!({"operations":operations}))
+        })
+        .await,
+    )
+}
+async fn external_get(
+    State(state): State<AppState>,
+    Extension(p): Extension<Principal>,
+    Path((profile, id)): Path<(String, String)>,
+) -> Response {
+    result(core_call(move || state.0.store.get_external(&p, &profile, &id)).await)
+}
+async fn external_admit(
+    State(state): State<AppState>,
+    Extension(p): Extension<Principal>,
+    Path(profile): Path<String>,
+    input: Result<Json<adt_core::ExternalRequest>, JsonRejection>,
+) -> Response {
+    let input = match body(input) {
+        Ok(v) => v,
+        Err(r) => return *r,
+    };
+    result(core_call(move || state.0.external.admit(&p, &profile, &input)).await)
+}
+async fn external_events(
+    State(state): State<AppState>,
+    Extension(p): Extension<Principal>,
+    Path((profile, id)): Path<(String, String)>,
+    cursor: Result<Query<Cursor>, axum::extract::rejection::QueryRejection>,
+) -> Response {
+    let after = match cursor {
+        Ok(Query(c)) => c.after,
+        Err(_) => {
+            return error(
+                StatusCode::BAD_REQUEST,
+                "validation",
+                "Invalid event cursor",
+            );
+        }
+    };
+    result(core_call(move || state.0.store.external_events(&p, &profile, &id, after)).await)
+}
+async fn external_execute(
+    State(state): State<AppState>,
+    Extension(p): Extension<Principal>,
+    Path((profile, id)): Path<(String, String)>,
+) -> Response {
+    result(state.0.external.execute(&p, &profile, &id).await)
+}
+async fn external_reconcile(
+    State(state): State<AppState>,
+    Extension(p): Extension<Principal>,
+    Path((profile, id)): Path<(String, String)>,
+) -> Response {
+    result(state.0.external.reconcile(&p, &profile, &id).await)
+}
+async fn external_cleanup(
+    State(state): State<AppState>,
+    Extension(p): Extension<Principal>,
+    Path((profile, id)): Path<(String, String)>,
+) -> Response {
+    result(state.0.external.cleanup(&p, &profile, &id).await)
+}
+async fn external_result(
+    State(state): State<AppState>,
+    Extension(p): Extension<Principal>,
+    Path((profile, id)): Path<(String, String)>,
+) -> Response {
+    result(core_call(move || state.0.store.external_result(&p, &profile, &id)).await)
+}
+async fn external_graph(
+    State(state): State<AppState>,
+    Extension(p): Extension<Principal>,
+    Path((profile, id)): Path<(String, String)>,
+) -> Response {
+    result(state.0.external.graph(&p, &profile, &id).await)
 }

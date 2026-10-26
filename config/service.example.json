@@ -15,5 +15,6 @@
       }
     }
   ],
-  "adapters": {}
+  "adapters": {},
+  "execution": { "enabled": false, "grants": [] }
 }

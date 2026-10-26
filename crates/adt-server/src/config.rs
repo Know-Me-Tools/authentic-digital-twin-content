@@ -23,10 +23,18 @@ pub struct ServerConfig {
     pub principals: Vec<TokenPrincipal>,
     #[serde(default)]
     pub adapters: AdapterConfig,
+    #[serde(default)]
+    pub execution: crate::execution::ExecutionConfig,
+    #[serde(default)]
+    pub discovery: Option<crate::discovery::DiscoveryConfig>,
 }
 
 impl ServerConfig {
     pub fn validate(&self) -> Result<(), &'static str> {
+        self.execution.validate()?;
+        if let Some(discovery) = &self.discovery {
+            discovery.validate()?;
+        }
         if !self.data_root.is_absolute()
             || self.admin_root.as_ref().is_some_and(|p| !p.is_absolute())
         {

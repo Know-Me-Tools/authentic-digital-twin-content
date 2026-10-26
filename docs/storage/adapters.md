@@ -1,90 +1,82 @@
-# Optional remote adapter contracts
+# Explicit remote execution
 
-Implemented locally: pure configuration validation, server-owned profile bindings, explicit operation authorization, metadata-only prepared operation records and pending projection receipts. This slice contains **no remote executor**, credential lookup, client connection, automatic schema migration or external upload. A prepared record has not yet been persisted unless the application host commits it to its durable outbox.
+The application host now executes concrete UAR and surreal-memory HTTP clients. Configuration remains side-effect free. All remote execution is disabled by default and must be enabled with exact tenant/profile grants, destination bindings and current evidence permissions. No constructor resolves credentials, connects, creates a service or migrates a database.
 
-The source-backed choice is UAR-only orchestration, using UAR's existing liter-llm inference layer. Surreal-memory and EdgeQuake are separate projection adapters. Canonical evidence and substrates remain profile-scoped files. See [UAR assessment](../architecture/source-assessments/uar.md) and [storage assessment](../architecture/source-assessments/storage.md) for inspected commits, source lines and limitations.
+The uncomfortable limit is retention: deleting a KB document or graph entity does not erase UAR task history, provider logs or backups. Generation therefore requires explicit remote-retention consent. Receipts never certify erased-everywhere.
 
-The uncomfortable failure is reporting erasure because a remote delete returned success while another history table, graph or model context still contains the source. This implementation can only issue a pending receipt; it cannot certify erased-everywhere or remote success.
+## Architecture and source authority
 
-## Public Rust API and status
+UAR is the sole orchestrator; inference remains behind its liter-llm integration. The inspected UAR 1.3.0 source commit is 774469746fee4de99be41dc1cd231857067e4487. Its used capabilities, KB and collaboration contracts match the earlier source inspection. This is source compatibility, not a live runtime test. [The source report](../../.kbd-orchestrator/phases/adapter-execution-discovery/sources/uar-1.3-source-confirmation.md) records paths and limitations.
 
-`AdapterConfig::default()` disables all remote adapters. `AdapterConfig::validate()` returns `ValidatedAdapters` without reading any environment variables. Unknown JSON fields are rejected, including accidental literal credential fields. Environment references must be uppercase variable names; their values are not resolved.
+Canonical evidence stays in profile-scoped files. Remote UAR KBs and memory entities are derived projections. Each profile needs a unique owner/KB and owner/workspace/team binding; shared team history across profiles is rejected. Memory bindings need unique service endpoints and namespace/database pairs backed by actual authenticated gateway isolation. Scope fields alone are not access control.
 
-`ValidatedAdapters::capabilities()` returns `AdapterCapabilities` with `adapters` and `generation`. Status is `disabled`, `configured_unverified`, or `unavailable`. The public response excludes endpoints, credentials, environment-variable names and tenant/profile bindings. Valid syntax never changes a remote adapter to connected, available or compatible. Agent extraction/generation remains unavailable pending a real explicitly authorized executor.
+The memory client uses entity creation, exact reconciliation, bounded mapped neighborhoods and entity/relation deletion. It deliberately avoids raw-memory and v2-operation APIs that retain source payload history. It checks an actual database /version response for exactly 3.3.0 before writes. See [memory executor details](memory-executor.md). Database endpoints accept root or /rpc forms; reverse-proxy prefixes require an explicit supported mapping and are currently rejected. No database username/password reference is resolved by this executor; it sends no database credential and performs no migration.
 
-`check_observed_surreal_version()` requires the exact string `3.3.0` and an enabled memory adapter. It does not probe a server and does not change capability status. An executor must obtain the version from a real response and separately verify identity, permissions, migration state and durability before operations. SDK pins or a configured expected version are not observed compatibility.
+EdgeQuake remains optional, disabled by default and configuration-only. No executable EdgeQuake contract is certified in this phase. Core operation does not depend on it.
 
-## Configuration shape
+## Configuration and authorization
 
-The following is synthetic documentation, not a working deployment. Omit any unneeded adapter. Configured adapters require a nonempty binding list. The host owns the mapping; callers cannot submit a target endpoint/namespace/workspace to redirect an operation.
+[The service example](../../config/service.example.json) leaves adapters empty and execution disabled. Adapter mappings use the existing typed AdapterConfig shape: UAR endpoint, bearer_token_env and bindings containing tenant_id, profile_id, owner_key, workspace_id, team_instance_id, knowledge_base_id. Memory mappings contain database_endpoint, expected_server_version and profile bindings containing memory_endpoint, bearer_token_env, namespace, database and database credential references. Credentials are references, never literal values. Unknown fields and secret-bearing URLs are rejected.
+
+The following is a separate execution section for a synthetic deployment example. Every placeholder must be replaced from an authorized, verified installation; leave enabled false until that verification and destination permission exist.
 
 ```json
 {
-  "uar": {
-    "endpoint": "https://uar.example.invalid",
-    "bearer_token_env": "ADT_UAR_TOKEN",
-    "bindings": [{
-      "tenant_id": "synthetic-tenant",
-      "profile_id": "synthetic-profile",
-      "owner_key": "synthetic-owner",
-      "workspace_id": "synthetic-workspace",
-      "team_instance_id": "synthetic-team",
-      "knowledge_base_id": "synthetic-kb"
-    }]
+  "enabled": false,
+  "http": {
+    "mode": "https_only",
+    "timeout_ms": 30000,
+    "max_request_bytes": 8388608,
+    "max_response_bytes": 4194304
   },
-  "surreal_memory": {
-    "database_endpoint": "wss://database.example.invalid/rpc",
-    "expected_server_version": "3.3.0",
-    "bindings": [{
-      "tenant_id": "synthetic-tenant",
-      "profile_id": "synthetic-profile",
-      "memory_endpoint": "https://memory.example.invalid",
-      "bearer_token_env": "ADT_MEMORY_TOKEN",
-      "namespace": "synthetic_tenant",
-      "database": "synthetic_profile",
-      "database_username_env": "ADT_DB_USERNAME",
-      "database_password_env": "ADT_DB_PASSWORD"
-    }]
-  },
-  "edgequake": {
-    "mcp_endpoint": "https://edgequake.example.invalid/mcp",
-    "bearer_token_env": "ADT_EDGEQUAKE_TOKEN",
-    "bindings": [{
-      "tenant_id": "synthetic-tenant",
-      "profile_id": "synthetic-profile",
-      "workspace_id": "synthetic-edge-workspace"
-    }]
-  }
+  "grants": [{
+    "tenant_id": "synthetic-tenant",
+    "profile_id": "synthetic-profile",
+    "allow_uar_upload": true,
+    "allow_generation": true,
+    "allow_memory_projection": false,
+    "memory_gateway_isolation_confirmed": false,
+    "uar_expected_version": "1.3.0",
+    "uar_instance_id": "operator-verified-instance",
+    "uar_member_id": "operator-verified-team-member",
+    "uar_role": "operator-verified-role",
+    "reservation": { "tokens": 4096, "costMicrounits": 100000, "elapsedSeconds": 120 }
+  }]
 }
 ```
 
-HTTP(S) endpoints are accepted for UAR, memory service and internal EdgeQuake Streamable HTTP MCP. The database endpoint additionally accepts WS(S); embedded, memory, RocksDB and file schemes are rejected. URLs with userinfo, query credentials, fragments, missing hosts or control characters are rejected. TLS/access policy and endpoint reachability remain deployment checks; parsing performs no DNS or network work.
+Production HTTP policy requires HTTPS. SyntheticLoopback is an explicit test mode restricted to numeric loopback addresses; it must not be used to relabel the existing live HTTP service as a synthetic peer. A verified TLS gateway or separately designed authorized local transport policy is required before production reuse of such an endpoint. Redirects, ambient proxies and automatic retries are disabled. Request/response sizes and deadlines are bounded at the outbound data/credential boundary; errors omit peer bodies, URLs and secrets.
 
-Memory bindings require unique `(namespace,database)` and memory-service endpoint per profile. The inspected memory server holds one database-backed storage instance, and entity/name operations can be database-wide. Its service endpoint must actually be isolated to that database and guarded by authentication; unique configuration alone does not prove that deployment. UAR bindings must not share the same owner/KB; EdgeQuake workspaces must not be shared between profiles. Actual binding IDs come from authorized existing installations, never synthetic naming conventions in production.
+Host authorization and profile ACLs precede any credential lookup. Matching grants are required even when adapters are configured. Callers cannot supply target endpoints, tenants, teams, KBs, namespaces, credentials or remote IDs. Upload/projection requires remote_projection and remote_embedding permission. Generation additionally requires generation and remote_retention. Only reviewed human-original training spans are projected; held-out duplicate hashes are excluded. Original and projected hashes remain separate.
 
-Database credentials are scoped database-user references; the ADT contract does not expose an embedded or root-auth option. No migration switch is provided. The existing memory-server constructor performs migration/index work, so calling it is outside this pure preparation path and needs separately approved schema operation controls.
+## Durable operation flow
 
-## Host authorization and prepared outbox
+REST base: /api/v1/profiles/{profile}/external-operations.
 
-The service verifies bearer identity and profile ACLs, then constructs `OperationAuthorization::from_verified_principal`. This type is not deserializable; it cannot be supplied as a trusted JSON request claim. `RemotePermission::ExplicitlyAuthorized` is additional host authority for that operation, not inferred from a configured integration. Tenant comes from this verified context, and the requested profile must be explicitly granted. The adapter must find an exact tenant/profile binding.
-
-`ProjectionRequest` contains only source metadata and correlation IDs. The host loads its current canonical source state, approved uses and remote-object mapping; it must not trust arbitrary caller-supplied remote IDs or consent booleans. `prepare_operation` rejects stale source versions, invalid hashes, wrong scopes, absent bindings, disabled adapters and unapproved remote projection. Upload/agent work requires current consent, `remote_projection` permission and an unrevoked source. Delete preparation requires a prior canonical revocation and a recorded backend object ID; it does not require continuing upload consent after withdrawal.
-
-The returned `PreparedOperation` contains source/profile/version/hash and the resolved target, with a `PendingProjectionReceipt`. It has no source body or credentials. The host must durably commit this metadata record before any future admission. Reauthorize and recheck corpus version immediately before execution; preparation is not a perpetual grant. Never reuse an operation ID for a different payload/version; retain correlation state and reconcile an uncertain remote outcome before retry.
-
-| Prepared intent | Source-backed future remote surface | Limits |
+| Action | Endpoint relative to base | Behavior |
 |---|---|---|
-| UAR ingest | Multipart `file` upload under `/api/uar/knowledge-bases/{kb}/documents` | ADT must dedupe and record returned document/job IDs; `202` is admitted, not indexed. Source content is loaded only at an explicitly authorized execution boundary. |
-| UAR delete | Owner/KB-scoped document delete in the same API family | Confirmed document deletion still does not certify ADT summaries, memory or EdgeQuake erasure. |
-| UAR agent run | Team task admission under `/api/v1/collaboration` | Prepared metadata requires a real task ID and expected task revision; operation ID becomes the command correlation. Runtime capability and principal/workspace ownership remain unverified. No team auto-installation. |
-| Memory ingest/delete | Existing memory REST/MCP and `/api/v2/operations` contracts | Existing delete preserves history. Do not report privacy purge without a separately implemented complete cleanup contract. |
-| EdgeQuake ingest/delete | Internal MCP `eq_ingest`, `eq_document_delete`, `eq_task_get` | Delete uses `confirm: true`; both operations are asynchronous. Pending/accepted is not `indexed` or erased-everywhere. |
-| Rebuild | No universal backend rebuild API was established | `Rebuild` is rejected by prepared remote contracts. Local eligibility rebuild is a separate implemented core operation. |
+| Admit | POST base | Persist current source/version selection and host binding; does not send remote data. |
+| Inspect | GET base or /{operation}; GET /{operation}/events | Scoped metadata and durable progress only. |
+| Execute | POST /{operation}/execute | Explicitly execute approved commands after durable intent and consent/version checks. |
+| Reconcile | POST /{operation}/reconcile | Read remote state without automatically repeating writes. |
+| Cleanup | POST /{operation}/cleanup | Invalidate locally; cancel/delete mapped remote work, retaining narrower receipts. |
+| Result | GET /{operation}/result | Authenticated no-store current generated output, labeled AI-generated. |
+| Graph | GET /{operation}/graph | Current mapped memory neighborhood, authenticated and no-store. |
 
-No executable HTTP request is generated from this table in this slice. The typed target/correlation contracts prevent an inferred API from becoming an accidental side effect. An external executor must be implemented and accepted against the pinned real service contracts before enabling remote execution.
+Request kinds are uar_upload, uar_generate and memory_project, with evidence_ids, expected_version and optional instruction. MCP exposes the same host operation admission/execution/reconciliation metadata; it never returns source bodies or generated output into transport replay.
 
-## Verification and remaining gate
+UAR upload uses multipart approved text. A 202 receipt means admitted, not indexed. Lost upload responses remain uncertain with no blind repost. Generation explicitly searches the bound KB and accepts only current locally mapped excerpts before creating/admitting a task on the existing configured team. It requires matching owner/workspace/team/task/attempt, confirmed execution effects and valid cited output. Provider/model provenance is unknown unless actually observed; model-generated claims do not establish runtime identity.
 
-Synthetic Rust contract tests exercise disabled status, safe public capabilities, exact version checks, embedded/secret-bearing URL rejection, unknown credential fields, duplicate profile targets, cross-tenant preparation, current consent, stale versions and pending deletion receipts. They do not connect to example endpoints or resolve credentials. The parent integrator runs them at the consolidated production boundary; contract tests alone do not certify remote behavior.
+Command IDs, exact bodies, source version and correlations persist before dispatch. Restart performs no write automatically. Reconciliation is read-only. Source invalidation atomically clears retained request bodies, instructions, context and results; only metadata and cleanup mappings survive. No obsolete source snapshot or body-bearing event history is retained. Late receipts may add cleanup correlation but cannot publish stale output. Unknown write admission requires operator reconciliation, never automatic replay.
 
-Required external acceptance remains **NOT RUN**: actual shared remote SurrealDB 3.3.0, database/service isolation, current memory migrations and purge behavior, UAR installed-team/KB ownership and durable ingestion, optional EdgeQuake deletion/graph invalidation, and Windows/Linux execution. The core must remain usable with all adapters disabled.
+The earlier prepare_operation metadata API remains available for portable planning. A prepared record is not a completed remote operation. Public adapter capability status remains configured_unverified until separate actual execution receipts exist; syntax validation never means connected.
+
+## Existing service reuse
+
+[Discovery](../../scripts/service-discovery/README.md) inventories existing launch agents and applies explicit configuration before candidate resolution. It never installs or restarts services. The admin uses an explicit action and requires a separate allowed tenant/subject list. Native inspection reports unknown health/compatibility/authorization. The pure resolver accepts fresh scoped verification receipts, but the native HTTP inventory route does not yet produce those receipts or auto-update adapter configuration. Until an authorized verifier is connected, reuse uses explicit operator configuration after verification; ambiguity remains manual.
+
+## Verification and live prerequisites
+
+The consolidated phase gate runs the real Axum process, canonical Store and HTTP clients against synthetic protocol peers, alongside prior REST/MCP, browser and portability checks. Read actual [phase receipts](../../.kbd-orchestrator/phases/adapter-execution-discovery/) before claiming a pass.
+
+Live verification is NOT RUN. It requires the runtime owner's verified UAR 1.3.0 build/instance, authenticated TLS endpoint, scoped owner/workspace/team/member/KB identities, explicit token references and approved reservation; a shared SurrealDB 3.3.0 version endpoint and authenticated per-profile isolated memory gateways; and owner permission for the exact source uses/destinations. No private corpus, credentials or provider request was sent by this phase. Windows/Linux execution, semantic graph quality and human voice acceptance remain unverified.

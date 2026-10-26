@@ -85,3 +85,7 @@ Append-only. Dated entries. Mark superseded entries; do not delete them.
 ## 2026-10-26 — Multi-profile local boundary
 
 - Local multi-profile slice: eight tasks and eight adopted scenarios passed, 36 tests total; two independent confirmation reviews. External execution and external reflection analysis remain NOT RUN. Worktree /tmp/adt-multi-profile-service; no commit/push/deployment.
+
+## 2026-10-26 — Adapter execution boundary
+
+Concrete adapter/discovery local boundary passed81tests, strictlint and2independent confirmations. No live runtime/DB or private upload. Source hash manifest and failure receipts retained; local preservation follows.

@@ -3,6 +3,7 @@ import type { FormEvent } from 'react';
 import { createApi, dateLabel, readable } from './api.mts';
 import type { Api, Capabilities, Evidence, EvidenceInput, Job, JobEvent, Profile } from './api.mts';
 import { EvidenceForm } from './EvidenceForm';
+import { ServiceDiscovery } from './ServiceDiscovery';
 
 const activeStatuses = new Set(['queued', 'running']);
 const errorMessage = (error: unknown) => error instanceof Error ? error.message : 'The request failed. Try again.';
@@ -89,14 +90,14 @@ function Workspace({ token, onSignOut }: { token: string; onSignOut: () => void 
         : loading ? <div className="empty-state" role="status"><span className="loading-bar" /><h2>Loading your workspace…</h2><p>Retrieving the profiles your access allows.</p></div>
         : profile ? <ProfileWorkspace key={profile.id} api={api} initialProfile={profile} onProfile={updateProfile} />
         : <section className="empty-state"><div className="empty-symbol" aria-hidden="true">◇</div><p className="eyebrow">Start with an author</p><h1>A voice needs its own evidence.</h1><p>Create a profile to collect authorized sources, preserve their provenance, and review what can support voice analysis.</p><button className="primary" onClick={() => setCreating(true)}>Create your first profile</button></section>}
-      <CapabilitiesPanel capabilities={capabilities} />
+      <CapabilitiesPanel capabilities={capabilities} api={api} />
     </main>
   </div>;
 }
 
-function CapabilitiesPanel({ capabilities }: { capabilities: Capabilities | null }) {
+function CapabilitiesPanel({ capabilities, api }: { capabilities: Capabilities | null; api: Api }) {
   if (!capabilities) return null;
-  return <details className="capabilities"><summary><span>Integration status</span><span className="muted">Configuration does not establish compatibility</span></summary><div className="capability-grid">{[...capabilities.adapters, capabilities.generation].filter(Boolean).map(item => <div className="capability" key={item.name}><div className="section-heading"><h3>{readable(item.name)}</h3><span className="status">{readable(item.status)}</span></div><p>{item.reason}</p></div>)}</div><p className="field-help">Remote operations require an authorized and verified binding. A local inventory is not a semantic graph or an approved voice model.</p></details>;
+  return <details className="capabilities"><summary><span>Integration status</span><span className="muted">Configuration does not establish compatibility</span></summary><div className="capability-grid">{[...capabilities.adapters, capabilities.generation].filter(Boolean).map(item => <div className="capability" key={item.name}><div className="section-heading"><h3>{readable(item.name)}</h3><span className="status">{readable(item.status)}</span></div><p>{item.reason}</p></div>)}</div><p className="field-help">Remote operations require an authorized and verified binding. A local inventory is not a semantic graph or an approved voice model.</p><ServiceDiscovery api={api} /></details>;
 }
 
 function ProfileWorkspace({ api, initialProfile, onProfile }: { api: Api; initialProfile: Profile; onProfile: (profile: Profile) => void }) {

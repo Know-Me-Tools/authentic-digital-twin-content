@@ -1,0 +1,27 @@
+{
+  "phaseId": "multi-profile-service",
+  "changeId": "multi-profile-service",
+  "contractDigest": "4b2d1beb27c447ed2e81e782bf016630076f4c9c01839fc09308fc8a64939ff2",
+  "integrator": "/root",
+  "workspace": "/tmp/adt-multi-profile-service",
+  "branch": "codex/adt-multi-profile-service",
+  "route": "native-collaboration",
+  "model": "inherited; exact runtime identifier unknown",
+  "tasks": [
+    { "id": "1", "owner": "/root", "scope": "reviewed contracts and canonical readiness" },
+    { "id": "2", "owner": "/root/core_implementation", "scope": "crates/adt-core" },
+    { "id": "3", "owner": "/root/mcp_contract_research", "scope": "crates/adt-server and docs/mcp" },
+    { "id": "4", "owner": "/root/admin_implementation", "scope": "apps/admin and tests/service/admin-browser.test.mjs" },
+    { "id": "5", "owner": "/root/storage_architecture_research", "scope": "crates/adt-adapters and docs/storage" },
+    { "id": "6", "owner": "/root/skill_implementation", "scope": "portable skill source and content workflow guide" },
+    { "id": "7", "owner": "/root", "scope": "manifests, assets, configuration, integration docs and build" },
+    { "id": "8", "owner": "/root plus fresh-context reviewers", "scope": "completed-phase acceptance and reflection" }
+  ],
+  "restrictions": [
+    "Only integrator runs Cargo and writes canonical KBD state",
+    "No remote database, provider, private-account or credential operations",
+    "No commit, push, PR, merge, service installation or deployment",
+    "Private import stays untouched in original checkout",
+    "Optional KBD remote-memory hooks omitted to honor no remote writes; canonical task guards remain active"
+  ]
+}

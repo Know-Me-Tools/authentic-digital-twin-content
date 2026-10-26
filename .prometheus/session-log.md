@@ -81,3 +81,7 @@ Append-only. Dated entries. Mark superseded entries; do not delete them.
 - OpenSpec refresh verified latest 1.15.0 without authored changes. Pack1.13.1,
   init1.1.0, orchestrator2.0.0 and runtime1.11.3 are separate versions. No historical
   work was resumed or human approval fabricated. See .kbd-orchestrator/migration-report.md.
+
+## 2026-10-26 — Multi-profile local boundary
+
+- Local multi-profile slice: eight tasks and eight adopted scenarios passed, 36 tests total; two independent confirmation reviews. External execution and external reflection analysis remain NOT RUN. Worktree /tmp/adt-multi-profile-service; no commit/push/deployment.

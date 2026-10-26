@@ -2,26 +2,49 @@
   "schemaVersion": "1",
   "generatedBy": "kbd-runtime",
   "projectionContractVersion": 2,
-  "sourceRevision": 4,
-  "derivedRevision": 4,
+  "sourceRevision": 63,
+  "derivedRevision": 63,
   "frontier": {
+    "464b5e51-b329-43fd-93b7-ba899d827cd0": 59,
     "f480dc0e-b72c-4dda-88fc-06aeedbfa3f8": 4
   },
   "conflictCount": 0,
-  "updatedAt": "2026-10-26T09:00:30.035627Z",
+  "updatedAt": "2026-10-26T12:50:44.427876Z",
   "cursor": [
-    "phase-3b-substrate-hardening",
-    "change-Q-worked-example-review-and-corrections"
+    "multi-profile-service",
+    "reflect"
   ],
   "root": {
     "type": "phase",
     "id": "fc7e5931-e8c0-49de-9cd6-5a491afe5fe7",
     "status": "ready",
     "progress": {
-      "done": 20,
-      "total": 21
+      "done": 21,
+      "total": 22
     },
     "children": [
+      {
+        "type": "phase",
+        "id": "multi-profile-service",
+        "canonicalId": "multi-profile-service",
+        "status": "PENDING",
+        "progress": {
+          "done": 1,
+          "total": 1
+        },
+        "children": [
+          {
+            "type": "change",
+            "id": "multi-profile-service",
+            "status": "COMPLETE",
+            "progress": {
+              "done": 8,
+              "total": 8
+            }
+          }
+        ],
+        "annotations": []
+      },
       {
         "type": "phase",
         "id": "phase-1-distribution-compliance",

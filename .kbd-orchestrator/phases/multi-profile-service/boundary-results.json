@@ -1,0 +1,183 @@
+{
+  "phase": "multi-profile-service",
+  "runId": "phase-3b-substrate-hardening-20261026T085321Z",
+  "contractDigest": "7870d11ccc242ecd34614f59d1f572731deba779a82951ffb2b3f561203da8ee",
+  "sourceDigests": {
+    ".claude/rules/rust.md": "20be20bbebba60175a3cff39c3e75ba0f86714d1b736fda29b99b3dc36d0affa",
+    ".gitignore": "dd914b6c0666719c97e3823c9e9d67429e99c2143d667ad7180ce9c48ac55759",
+    "AGENTS.md": "57a4946e5b471a10f815bff223db183254ad6ceb79d138b3101b2597a93e90d6",
+    "Cargo.lock": "88f6f84b550be01bc630b1edb10eff4f5a151e137f5a820a26d929c500b445a6",
+    "Cargo.toml": "52f64381b45df6aacfbc6e79e9d4c532f1e1481fc07c3f9c2ed4ac54a80e7da9",
+    "README.md": "79e9ede0efad546704a23b4781ba332c5d04019917bf3543112fd2b6a0af1823",
+    "apps/admin/SURFACE.md": "68edb1c75e43ae9618170083b57e96d7388bb4aefd202959c6b25bf27359d315",
+    "apps/admin/build.mjs": "f3b3b20cf957b4dce9d2aa5c9bfd0455acb973af309680cab45282f899480642",
+    "apps/admin/dist/assets/index-BKfwJ1rX.css": "fe873f3d048aac48be78a5c2826570e3c550f0d12997f7043c1dc94af336a30b",
+    "apps/admin/dist/assets/index-CaDQiVLJ.js": "dfda3245e514c982deeaf02b338517427786a986552369fd43a32894b2675d35",
+    "apps/admin/dist/index.html": "b1bd55fcb3c2c61460ca5eb13273af450199316e1a7258772940782f92ffc139",
+    "apps/admin/index.html": "43a29633774baa662a4403b90d979f39528de756f0fc72b5e7e92e30e83deb16",
+    "apps/admin/package-lock.json": "3f5697556efa9196ca5ec323a70a0e1d0952118769d109bc234be6351d119c7a",
+    "apps/admin/package.json": "74e83b41daaf5d4f29607b453cd4c67050d63ae47c3ca1c2cd123e6641fa65b6",
+    "apps/admin/src/App.tsx": "58f0ee141e4543d9b8e78d8fd4512c24dedc5dc8698bf2f67844325cc06a544e",
+    "apps/admin/src/EvidenceForm.tsx": "7e988f5ddcb2cc459c4aa2aa959bedf486c0e0ec13508faa373bc4c0cae3d281",
+    "apps/admin/src/api.mts": "4fe260ea38c1b66783ea78ccf1ca2ee6a7bb3b309faa4f7833d689ef82908771",
+    "apps/admin/src/main.tsx": "c8c75a239f27b0fbfcfc5470b646bc2abe9aebcd06fa9b267b18599126a82087",
+    "apps/admin/src/style.css": "0b1e8754033583c2f763f20d4f958d60190cc7da0a7eb0f8aba42cf7b81b2fda",
+    "apps/admin/src/vite-env.d.ts": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5",
+    "apps/admin/tsconfig.json": "6bf253a93ead2da1c61636d971bcbeb974372040ffdc9d8df493ac48cfadf510",
+    "apps/admin/vite.config.mts": "cf0cece0911557f0825013696b436b7e886e4fbb09784099ad11d9834e176707",
+    "config/service.example.json": "d27f1617e5d42768bf91b25a6534fdccc4e47ac030eb7fe268a5c7386ab57d24",
+    "crates/adt-adapters/Cargo.toml": "0c6b7daca779e66f9c04d03ba03c0e643ba87c8837a96ad4bb4ed65f78c35783",
+    "crates/adt-adapters/src/config.rs": "fb690b3fdacb3dc4086f86cd8a1a8324df95cf311703ad2fe0774f60dbfc7ec0",
+    "crates/adt-adapters/src/lib.rs": "832a08ca24e85986154283f7410dd7c571420280b995bb3cdec6b5d21fe3c4e4",
+    "crates/adt-adapters/src/operations.rs": "da8519b42632760650371c11466cdbb1c2b293dee2aeddcb3f679e7e7b2959f9",
+    "crates/adt-adapters/tests/contracts.rs": "684fee839ca9d613277fd43fcfca856d52f11c8719085d971f9cc29a566c20cc",
+    "crates/adt-core/Cargo.toml": "52b1f24a3c4b81244c6e598f825f8346029c54ed52f1006101ae98517577e6ba",
+    "crates/adt-core/README.md": "725a64853ba221317afe1bdda3086f18142242c5982c82ab1bc58e2799351cb4",
+    "crates/adt-core/src/lib.rs": "7c025d290ded8e994dff49b237db14f08d280a652748a7195fda43159e4ace27",
+    "crates/adt-core/src/models.rs": "416937ad8dac37f532cfb098a6b91af5ca51eb20d2b814c055eceadf57a9fe48",
+    "crates/adt-core/src/store.rs": "073f5c7735dd67d3199270592f363f2336558303f989b1e20e7447c34ed4141f",
+    "crates/adt-core/tests/store_flow.rs": "8da53a9dd506e8f610a100554eddc7ebd88ee8affde40e8160ab25bb55715eb5",
+    "crates/adt-server/Cargo.toml": "66765a9daeef280e393bcf2d8bbdee0fcafccedc8a38a0466f58441612a4a36f",
+    "crates/adt-server/src/config.rs": "00b05c6e35c764926ec716ef7d426e967550f017b116725a06810bf574fff288",
+    "crates/adt-server/src/lib.rs": "f98b718b661095f1fc85773fd070678a9497d95637d3c341ed60f86a1f4fa0d1",
+    "crates/adt-server/src/main.rs": "4098841936e29b2fc6570900857d9d2e95fc364f94dec747d2c266092f21319b",
+    "crates/adt-server/src/mcp.rs": "4c024ca139cf829f8d7ebbaa14989c6358f97b32c5b02668860e5b9214c447cf",
+    "crates/adt-server/src/persistence.rs": "ece71e1f11d015cb86ba231c19565aac352b94699037c2100bf28df30d4bfb28",
+    "crates/adt-server/src/rest.rs": "f2749c61c254fe942247d54aa45ec9b70d1aa8f1a73c5fcd01d76f4648ddc539",
+    "crates/adt-server/tests/service.rs": "27c704d04349d293be117e44d2ec7bcb0f318dbbeb303360a4a563bffda173e2",
+    "docs/agent-content-workflows.md": "bb1460aaebd89e23d19f4b61cf667e682e6aeb65f1d88fed8ba6c29fd4a19ba3",
+    "docs/agent-tooling-workflows.md": "8cd4a4c1dfa7f6ebfb85e6fb8893720d783997be8469da0b3c133a1f194004b6",
+    "docs/architecture/decision-multi-profile-service.md": "b2a8f1e527f847ea91670b2cc1541948bbf72c3b61ebf7fe1e3c2077f9caba44",
+    "docs/architecture/service-contract.md": "1084be52f9c4d0b7aa0de081e0a1bce1f22ca8c79a35f62c35d1fa49be948959",
+    "docs/architecture/source-assessments/mcp.md": "e350002f5e56cdbf035a52c6faf195ad8db54ca8f93e2d991d2c14af90ee9232",
+    "docs/architecture/source-assessments/storage.md": "c6743bceedcf46cc4d17efcef2a4f536c5a053de633ccc3202dca82ebd988e56",
+    "docs/architecture/source-assessments/uar.md": "1a687ec075a48adc95c2430635399a887408b2f7c25362a012ba5bcd351bc85b",
+    "docs/mcp/service.md": "f9a95b023b1ca63eb114ecc08b9e1f763ea0ddb9bacf4ee47de7bfa531f52fbe",
+    "docs/service.md": "53ed351023c21313a994b6b4ace41d2e61b50308cb76683374367aef8ff31d89",
+    "docs/storage/adapters.md": "6e4c62815d28c66017c6b26abe458ecfe5a15fdd365d7910e0147acf4d4f185e",
+    "openspec/changes/archive/2026-10-26-multi-profile-service/.openspec.yaml": "63c33196de2338bdf6e21f3250c142e14ca5861ffa1e6f6d57f9775f783b11ac",
+    "openspec/changes/archive/2026-10-26-multi-profile-service/design.md": "2ee64362748ecf0128c6ae81871106cc95ff3ecb147cbf667beb19a8d8334943",
+    "openspec/changes/archive/2026-10-26-multi-profile-service/proposal.md": "56e4092ea85d3eabb09ba82d84820a73cfb7e34b3a28fa279370ad7469222014",
+    "openspec/changes/archive/2026-10-26-multi-profile-service/specs/author-evidence/spec.md": "7e37f8eb8e5b290191026e77e5dffadc54e55fdb4c670cbc59120e501519e880",
+    "openspec/changes/archive/2026-10-26-multi-profile-service/specs/digital-twin-service/spec.md": "7f49e6499622c91d88f1a3a278d2a06dfe026bae96512f30fd860cf2de0412e3",
+    "openspec/changes/archive/2026-10-26-multi-profile-service/specs/knowledge-projections/spec.md": "13669ccc26194fe1f7b150141a938eadec394d75ec44b77b3d9f01c7772d4f2f",
+    "openspec/changes/archive/2026-10-26-multi-profile-service/tasks.md": "47e76a8603eb7d33fa9b50f5024bb0196bf9ef186bbb2fe4b128abb85bfc1c29",
+    "openspec/specs/author-evidence/spec.md": "fe0503efb07cbcfb1938895cc9f6ccdd1f6fa2b9643a972a505a78a1072bbc48",
+    "openspec/specs/digital-twin-service/spec.md": "2a909f68c7be0c50c67da474c1765caff607b84a36644004f780121a6f37f33c",
+    "openspec/specs/knowledge-projections/spec.md": "a4c467afd3dd280ab414f2cb7cb54aa71cee120e52af15ebd87281b58551d298",
+    "scripts/service/acceptance.mjs": "18c10402192f6f2e4c87284b4118824576b95064ee4ecfbc93ff0f15fa61a6d9",
+    "scripts/service/build.mjs": "fa28ef313a8a00688627bcb202d554e63dbc1abe348cea43f29f8d106efa9c8b",
+    "scripts/service/src/acceptance.mts": "309b7597591a61c37a5a90b8a8f8b6a43e8ec36c9033c6eedd89b17af9db2017",
+    "scripts/service/tsconfig.json": "0f6203bdde7398184716dbae3f08fb1420771560d59a7d31ae364a0b0686aeb3",
+    "skills/authentic-digital-twin-content/SKILL.md": "b025db5888b6b68d2bb00ba8fb9ed0068cb26c37a3de2e14d658dba21eb5c517",
+    "skills/authentic-digital-twin-content/references/annotation-scheme.md": "3ef15dc6cb2a882eecffc697959dae9845e89d826a32360700ce706f20b56973",
+    "skills/authentic-digital-twin-content/references/profile-onboarding.md": "bfcc1fec80cd3035b7f82dd4fde26766b127b51e16c1d91ad51539345688a3e6",
+    "skills/authentic-digital-twin-content/references/substrate-template.md": "3461256e07e95bf621b0076a8b1c6303868b045d114113b308d1cd91134a9298",
+    "skills/authentic-digital-twin-content/references/surreal-memory-schema.md": "a119d9bd334829abaee05ed1eab5ff20b66744f17cb654176d7f52ddc56c738a",
+    "skills/authentic-digital-twin-content/references/voice-extraction-process.md": "d48630b0d006b933d658e8439e8745893215b5838815b990d259f56cd765bf0b",
+    "skills/authentic-digital-twin-content/templates/00-INDEX.template.md": "ca56cce226950ee175709dc633cbc0072da2332af9ebc76bd6c4a2acfa3be1ac",
+    "skills/authentic-digital-twin-content/templates/STATE.template.md": "54a1a7c09a9a01657c4c0a5f534e45e0839c2cc3cfb485d79bd566aa7509b54a",
+    "skills/authentic-digital-twin-content/templates/evidence-handoff.template.md": "1ab72b31df1db5e75e23946d59b0aea4a482ec0328f1749fb3e79ed555f79cdf",
+    "skills/authentic-digital-twin-content/tooling/bundle-manifest.json": "e9e429703f19e5ec33e727adc86c155e873f842897fe75c9b760bc38c2b8711d",
+    "tests/service/admin-browser.test.mjs": "49f9744444714fb6b3b054c724d4490f3a4665065e3106ca1c2e4bf177557b51"
+  },
+  "scenarios": [
+    {
+      "id": "ADT-01",
+      "status": "PASS",
+      "attempted": "Real HTTP profile create/list",
+      "observed": "Authenticated tenant/profile isolation and forbidden mutations passed through real HTTP and official MCP client.",
+      "evidence": ".kbd-orchestrator/phases/multi-profile-service/verification.md; .kbd-orchestrator/phases/multi-profile-service/verification/command-receipts.json"
+    },
+    {
+      "id": "ADT-02",
+      "status": "PASS",
+      "attempted": "Real HTTP evidence create/list",
+      "observed": "Exact hashes, consent, reviewed UTF-8 span validation and rejection without partial writes passed.",
+      "evidence": ".kbd-orchestrator/phases/multi-profile-service/verification.md; .kbd-orchestrator/phases/multi-profile-service/verification/command-receipts.json"
+    },
+    {
+      "id": "ADT-03",
+      "status": "PASS",
+      "attempted": "Real service restart and job event API",
+      "observed": "Committed job/event restart, separate process crash recovery and production stale-claim completion fencing passed.",
+      "evidence": ".kbd-orchestrator/phases/multi-profile-service/verification.md; .kbd-orchestrator/phases/multi-profile-service/verification/command-receipts.json"
+    },
+    {
+      "id": "ADT-04",
+      "status": "PASS",
+      "attempted": "Real HTTP delete plus MCP replay after restart",
+      "observed": "Revoked payload absent after deletion/restart/replay; transport events retain metadata only; downstream cleanup remains pending.",
+      "evidence": ".kbd-orchestrator/phases/multi-profile-service/verification.md; .kbd-orchestrator/phases/multi-profile-service/verification/command-receipts.json"
+    },
+    {
+      "id": "ADT-05",
+      "status": "PASS",
+      "attempted": "Real official MCP client against Axum",
+      "observed": "Official rmcp client Discover 2026-07-28 and Initialize 2025-11-25 flows passed over Streamable HTTP; foreign scopes rejected.",
+      "evidence": ".kbd-orchestrator/phases/multi-profile-service/verification.md; .kbd-orchestrator/phases/multi-profile-service/verification/command-receipts.json"
+    },
+    {
+      "id": "ADT-06",
+      "status": "PASS",
+      "attempted": "Browser against served built admin and real Axum",
+      "observed": "Built React admin against real Axum in Chrome passed create/select/add/review/rebuild/remove, denied mutation, narrow and empty states; no browser token persistence.",
+      "evidence": ".kbd-orchestrator/phases/multi-profile-service/verification.md; .kbd-orchestrator/phases/multi-profile-service/verification/command-receipts.json"
+    },
+    {
+      "id": "ADT-07",
+      "status": "PASS",
+      "attempted": "Service capability/config APIs with real local app",
+      "observed": "Real service configuration/capability tests passed disabled/configured-unverified behavior and rejection of embedded configuration before storage.",
+      "evidence": ".kbd-orchestrator/phases/multi-profile-service/verification.md; .kbd-orchestrator/phases/multi-profile-service/verification/command-receipts.json"
+    },
+    {
+      "id": "ADT-08",
+      "status": "PASS",
+      "attempted": "Standalone synthetic onboarding and service inventory",
+      "observed": "Original-only reviewed eligibility, duplicate held-out exclusion in both orders and separate synthetic 13-file scaffold with blocked generation passed.",
+      "evidence": ".kbd-orchestrator/phases/multi-profile-service/verification.md; .kbd-orchestrator/phases/multi-profile-service/verification/command-receipts.json"
+    }
+  ],
+  "externalGates": [
+    {
+      "name": "UAR, remote SurrealDB 3.3.0, EdgeQuake, generation/extraction, semantic graphs and remote erasure",
+      "status": "NOT_RUN",
+      "reason": "No remote execution or credentials authorized; executors not implemented in this slice."
+    },
+    {
+      "name": "External reflection analysis",
+      "status": "DENIED_NOT_EXECUTED",
+      "reason": "Destination authorization required for nonpublic report transmission."
+    },
+    {
+      "name": "Windows/Linux, minimum toolchains, comprehensive accessibility and human voice acceptance",
+      "status": "NOT_RUN"
+    }
+  ],
+  "budgetConsumption": {
+    "source": "Integrator estimates from timestamps and diagnostic groups; tool/token counts not independently metered.",
+    "values": {
+      "timeMinutes": {
+        "value": 100,
+        "class": "estimate"
+      },
+      "toolCalls": {
+        "value": null,
+        "class": "unknown"
+      },
+      "repairAttempts": {
+        "value": 6,
+        "class": "estimate"
+      },
+      "noProgress": {
+        "value": 0,
+        "class": "estimate"
+      },
+      "tokens": {
+        "value": null,
+        "class": "unknown"
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+✖ ADT-06: real Axum / React profile, evidence, jobs and revocation flow (33955.181084ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 34200.53175
+
+✖ failing tests:
+
+test at tests/service/admin-browser.test.mjs:25:1
+✖ ADT-06: real Axum / React profile, evidence, jobs and revocation flow (33955.181084ms)
+  locator.selectOption: Timeout 30000ms exceeded.
+  Call log:
+  [2m  - waiting for getByLabel('Authorship', { exact: true })[22m
+  
+      at TestContext.<anonymous> (/private/tmp/adt-multi-profile-service/tests/service/admin-browser.test.mjs:108:56) {
+    name: 'TimeoutError',
+    log: [ "  - waiting for getByLabel('Authorship', { exact: true })" ]
+  }

@@ -1,0 +1,19 @@
+{
+  "bind": "127.0.0.1:39101",
+  "data_root": "REPLACE_WITH_ABSOLUTE_PRIVATE_DATA_DIRECTORY",
+  "admin_root": "REPLACE_WITH_ABSOLUTE_CHECKOUT_PATH/apps/admin/dist",
+  "allowed_hosts": ["127.0.0.1:39101", "localhost:39101"],
+  "allowed_origins": ["http://127.0.0.1:39101", "http://localhost:39101"],
+  "principals": [
+    {
+      "token_sha256": "REPLACE_WITH_SHA256_OF_YOUR_OPERATOR_TOKEN",
+      "principal": {
+        "tenant_id": "your-tenant",
+        "subject": "your-operator",
+        "profile_ids": ["*"],
+        "can_create_profiles": true
+      }
+    }
+  ],
+  "adapters": {}
+}

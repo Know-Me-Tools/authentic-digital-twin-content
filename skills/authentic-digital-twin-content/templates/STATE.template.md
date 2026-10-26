@@ -2,6 +2,10 @@
 ## {{AUTHOR_SLUG}}
 
 **Last updated:** {{ISO_DATE}}
+**Profile ID / corpus version:** {{PROFILE_ID}} / {{CORPUS_VERSION}}
+**Author authorization receipt:** {{PRIVATE_RECEIPT_REFERENCE}}
+**Extraction inputs:** {{ACTIVE_SOURCE_IDS_AND_HASHES}}
+**Human voice verdict:** {{PENDING_OR_ACTUAL_AUTHOR_VERDICT_WITH_RECEIPT}}
 
 ---
 
@@ -29,7 +33,8 @@
 | 10 | `10-collaboration-style.md` | {{✅ or pending}} |
 | 11 | `11-decision-heuristics.md` | {{✅ or pending}} |
 
-**Total substrate:** ~{{WORD_COUNT}} words across 11 documents.
+**Total substrate:** {{WORD_COUNT}} words across 11 numbered documents (descriptive
+size only; this is not the Gate 1 eligible-original-word count).
 
 ---
 
@@ -37,10 +42,33 @@
 
 | Gate | Threshold | Status |
 |---|---|---|
-| Sample volume (docs 02 + 03) | ≥ 2,000 words | {{PASS | FAIL}} |
-| Register coverage | ≥ 2 registers | {{PASS | FAIL}} |
+| Sample volume (docs 02 + 03) | ≥ 2,000 eligible reviewed human-original training words | {{PASS / FAIL / NOT_REVIEWED}} |
+| Register coverage | ≥ 2 registers | {{PASS / FAIL}} |
+| Target surface/register | Coverage checked for {{SURFACE}} | {{COVERED / WARNING_WITH_APPROXIMATION}} |
 
-Both gates must pass before Generate mode can run.
+The volume and register-coverage gates must pass before Generate mode can run.
+Missing target-register coverage produces the standard's Gate 3 warning.
+
+**Eligible word count:** {{COUNT}}. Count whitespace-separated words only in
+confirmed, valid UTF-8 `human_original` spans of active training sources permitted
+for `voice_analysis`. Anchor offsets to source hashes. Exclude AI, quoted, edited-AI,
+unreviewed/uncovered, duplicate, held-out and annotation text. Record the reviewed
+span receipts and counting method: {{PRIVATE_RECEIPTS_AND_METHOD}}.
+
+## Evidence lifecycle and evaluation
+
+| Item | State / receipt |
+|---|---|
+| Allowed uses and approved source/destination scope | {{AUTHORIZATION_REFERENCES}} |
+| Held-out selection (IDs/hashes only; exclude raw text from generation) | {{PRIVATE_EVALUATION_SET_REFERENCE_OR_UNAVAILABLE_REASON}} |
+| Frozen version evaluated / evaluation outcome | {{VERSION_AND_ACTUAL_RECEIPT_OR_NOT_RUN}} |
+| Revoked sources / permitted tombstones | {{METADATA_ONLY_RECEIPTS_OR_NONE}} |
+| Invalidated rules, drafts, graphs and jobs | {{IDS_VERSIONS_AND_REBUILD_STATUS_OR_NONE}} |
+| Remote projections / deletion receipts | {{DISABLED_UNVERIFIED_PENDING_FAILED_OR_COMPLETED_WITH_EVIDENCE}} |
+
+A completed inventory or structural check is not human voice acceptance. The
+uncomfortable result is a passing count based on generated or revoked evidence;
+recompute the gates after source or permission changes and retain unresolved states.
 
 ---
 

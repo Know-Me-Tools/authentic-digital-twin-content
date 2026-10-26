@@ -1,0 +1,44 @@
+ M .claude/rules/rust.md
+ M .gitignore
+ M .kbd-orchestrator/current-waypoint.json
+ M .kbd-orchestrator/phases/phase-1-distribution-compliance/progress.json
+ M .kbd-orchestrator/phases/phase-2-substrate-enrichment/progress.json
+ M .kbd-orchestrator/phases/phase-3-voice-validation/progress.json
+ M .kbd-orchestrator/phases/phase-3b-substrate-hardening/progress.json
+ M .kbd-orchestrator/phases/phase-4/progress.json
+ M .kbd-orchestrator/phases/phase-5/progress.json
+ M .kbd-orchestrator/position-reminder.txt
+ M .kbd-orchestrator/position.json
+ M .prometheus/decisions.md
+ M .prometheus/gotchas.md
+ M .prometheus/session-log.md
+ M AGENTS.md
+ M README.md
+ M docs/agent-content-workflows.md
+ M docs/agent-tooling-workflows.md
+ M skills/authentic-digital-twin-content/SKILL.md
+ M skills/authentic-digital-twin-content/references/annotation-scheme.md
+ M skills/authentic-digital-twin-content/references/substrate-template.md
+ M skills/authentic-digital-twin-content/references/surreal-memory-schema.md
+ M skills/authentic-digital-twin-content/references/voice-extraction-process.md
+ M skills/authentic-digital-twin-content/templates/00-INDEX.template.md
+ M skills/authentic-digital-twin-content/templates/STATE.template.md
+ M skills/authentic-digital-twin-content/tooling/bundle-manifest.json
+?? .kbd-orchestrator/phases/multi-profile-service/
+?? Cargo.lock
+?? Cargo.toml
+?? apps/
+?? config/
+?? crates/
+?? docs/architecture/
+?? docs/mcp/
+?? docs/service.md
+?? docs/storage/
+?? openspec/changes/archive/2026-10-26-multi-profile-service/
+?? openspec/specs/author-evidence/
+?? openspec/specs/digital-twin-service/
+?? openspec/specs/knowledge-projections/
+?? scripts/service/
+?? skills/authentic-digital-twin-content/references/profile-onboarding.md
+?? skills/authentic-digital-twin-content/templates/evidence-handoff.template.md
+?? tests/service/

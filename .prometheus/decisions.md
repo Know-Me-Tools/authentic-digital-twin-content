@@ -53,3 +53,7 @@ Append-only. Dated entries. Mark superseded entries; do not delete them.
 - Historical unchecked task boxes do not reopen changes whose phase ledgers record
   implementation complete. Preserve exact task snapshots/provenance and the existing
   Change Q author-review blocker; no human acceptance can be inferred by migration.
+
+## 2026-10-26 — Multi-profile local boundary
+
+- Use UAR orchestration with its existing liter-llm inference layer based on actual source inspection. ADT retains canonical consent/provenance and profile authorization; remote knowledge bases are scoped projections. Configuration validation is not connection evidence.

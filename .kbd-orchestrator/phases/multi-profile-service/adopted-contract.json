@@ -1,0 +1,264 @@
+{
+  "contractVersion": "1",
+  "kind": "kbd.adopted-contract",
+  "identity": {
+    "projectId": "fc7e5931-e8c0-49de-9cd6-5a491afe5fe7",
+    "runId": "phase-3b-substrate-hardening-20261026T085321Z",
+    "phaseId": "multi-profile-service",
+    "planRevision": 1,
+    "contractDigest": "7870d11ccc242ecd34614f59d1f572731deba779a82951ffb2b3f561203da8ee"
+  },
+  "digestNormalization": {
+    "algorithm": "sha256",
+    "command": "jq -S -c 'del(.identity.contractDigest) | del(.identity.planRevision)'",
+    "stalenessRule": "Reject any digest different from the latest non-superseded canonical adoption decision."
+  },
+  "adoptionSource": "Owner explicitly requested KBD planning followed by agent-team execution for multi-profile Axum HTTP MCP, React 19, remote SurrealDB 3.3.0 and optional integrations in delegated transcript 2026-10-26.",
+  "decisionOwner": "Owner scope; Codex integrator for bounded local implementation",
+  "amendmentPolicy": "Material scope/acceptance changes require explicit owner instruction and a superseding canonical adoption decision; suggestions never auto-expand tasks.",
+  "releaseClaim": {
+    "userOperation": "Create isolated synthetic profiles, add permissioned evidence, rebuild local eligibility, inspect durable progress and revoke evidence through authenticated HTTP/MCP and React admin.",
+    "supportedEnvironments": [
+      "Local macOS acceptance; source targets Windows/macOS/Linux"
+    ],
+    "currentCapabilities": "Baseline portable skill and native team tooling; service is planned, not implemented at adoption.",
+    "explicitUnknowns": [
+      "Exact current shared remote SurrealDB 3.3.0 compatibility NOT RUN",
+      "Real UAR installed-team/KB orchestration NOT RUN",
+      "Optional EdgeQuake runtime compatibility NOT RUN",
+      "Windows/Linux execution NOT RUN",
+      "Human voice acceptance pending"
+    ]
+  },
+  "statusVocabulary": [
+    "PASS",
+    "FAIL",
+    "BLOCKED",
+    "UNKNOWN"
+  ],
+  "scenarioMatrix": [
+    {
+      "id": "ADT-01",
+      "name": "Scoped profile administration",
+      "ownerTask": "2+3",
+      "productionEntry": "Real HTTP profile create/list",
+      "oracle": "Authenticated principal sees only authorized tenant/profiles; unauthorized lookup discloses no contents",
+      "negativeControl": "Wrong tenant/profile bearer fails",
+      "realCollaborators": [
+        "Axum application",
+        "canonical temporary filesystem",
+        "official MCP SDK",
+        "built React admin where applicable"
+      ],
+      "fixtures": "Synthetic authors/tenants only in isolated temporary data roots; fixture hashes recorded with evidence; no imported private corpus.",
+      "evidence": "Exact command argv, exit codes, observed response/status/event assertions, source/fixture digest and test receipt."
+    },
+    {
+      "id": "ADT-02",
+      "name": "Permissioned exact evidence",
+      "ownerTask": "2+3",
+      "productionEntry": "Real HTTP evidence create/list",
+      "oracle": "Exact UTF-8 hash/provenance preserved; profile-local repeat dedupes",
+      "negativeControl": "Missing consent and malformed spans fail without partial storage",
+      "realCollaborators": [
+        "Axum application",
+        "canonical temporary filesystem",
+        "official MCP SDK",
+        "built React admin where applicable"
+      ],
+      "fixtures": "Synthetic authors/tenants only in isolated temporary data roots; fixture hashes recorded with evidence; no imported private corpus.",
+      "evidence": "Exact command argv, exit codes, observed response/status/event assertions, source/fixture digest and test receipt."
+    },
+    {
+      "id": "ADT-03",
+      "name": "Durable job restart",
+      "ownerTask": "2+3",
+      "productionEntry": "Real service restart and job event API",
+      "oracle": "Accepted job and committed event sequence survive restart; stale worker cannot publish",
+      "negativeControl": "Interrupted/stale job must not become a fabricated completed result",
+      "realCollaborators": [
+        "Axum application",
+        "canonical temporary filesystem",
+        "official MCP SDK",
+        "built React admin where applicable"
+      ],
+      "fixtures": "Synthetic authors/tenants only in isolated temporary data roots; fixture hashes recorded with evidence; no imported private corpus.",
+      "evidence": "Exact command argv, exit codes, observed response/status/event assertions, source/fixture digest and test receipt."
+    },
+    {
+      "id": "ADT-04",
+      "name": "Revocation and source-free replay",
+      "ownerTask": "2+3",
+      "productionEntry": "Real HTTP delete plus MCP replay after restart",
+      "oracle": "Revoked text absent from source responses and persisted transport events; derivatives invalidated",
+      "negativeControl": "Original cursor cannot recover deleted distinctive text",
+      "realCollaborators": [
+        "Axum application",
+        "canonical temporary filesystem",
+        "official MCP SDK",
+        "built React admin where applicable"
+      ],
+      "fixtures": "Synthetic authors/tenants only in isolated temporary data roots; fixture hashes recorded with evidence; no imported private corpus.",
+      "evidence": "Exact command argv, exit codes, observed response/status/event assertions, source/fixture digest and test receipt."
+    },
+    {
+      "id": "ADT-05",
+      "name": "Streamable HTTP MCP interoperability",
+      "ownerTask": "3",
+      "productionEntry": "Real official MCP client against Axum",
+      "oracle": "Supported modern and legacy revisions perform discovery/tool calls; authenticated session/replay recovery",
+      "negativeControl": "Foreign principal/session/cursor and unsupported transports fail",
+      "realCollaborators": [
+        "Axum application",
+        "canonical temporary filesystem",
+        "official MCP SDK",
+        "built React admin where applicable"
+      ],
+      "fixtures": "Synthetic authors/tenants only in isolated temporary data roots; fixture hashes recorded with evidence; no imported private corpus.",
+      "evidence": "Exact command argv, exit codes, observed response/status/event assertions, source/fixture digest and test receipt."
+    },
+    {
+      "id": "ADT-06",
+      "name": "React administration",
+      "ownerTask": "4+7",
+      "productionEntry": "Browser against served built admin and real Axum",
+      "oracle": "Create/select/add/rebuild/delete reflects real state with keyboard and empty/error/loading behavior",
+      "negativeControl": "Forbidden scope and failed mutation never display success; token absent from browser storage",
+      "realCollaborators": [
+        "Axum application",
+        "canonical temporary filesystem",
+        "official MCP SDK",
+        "built React admin where applicable"
+      ],
+      "fixtures": "Synthetic authors/tenants only in isolated temporary data roots; fixture hashes recorded with evidence; no imported private corpus.",
+      "evidence": "Exact command argv, exit codes, observed response/status/event assertions, source/fixture digest and test receipt."
+    },
+    {
+      "id": "ADT-07",
+      "name": "Explicit adapter boundary",
+      "ownerTask": "5+7",
+      "productionEntry": "Service capability/config APIs with real local app",
+      "oracle": "Disabled core works; remote-only expected version 3.3.0 enforced; external verification stays unknown",
+      "negativeControl": "Embedded endpoints and implicit remote side effects rejected",
+      "realCollaborators": [
+        "Axum application",
+        "canonical temporary filesystem",
+        "official MCP SDK",
+        "built React admin where applicable"
+      ],
+      "fixtures": "Synthetic authors/tenants only in isolated temporary data roots; fixture hashes recorded with evidence; no imported private corpus.",
+      "evidence": "Exact command argv, exit codes, observed response/status/event assertions, source/fixture digest and test receipt."
+    },
+    {
+      "id": "ADT-08",
+      "name": "Portable author onboarding and spans",
+      "ownerTask": "2+6",
+      "productionEntry": "Standalone synthetic onboarding and service inventory",
+      "oracle": "Only reviewed permitted human-original non-held-out spans count; own profile identity used",
+      "negativeControl": "Mixed quotes/AI/held-out/unreviewed content adds zero eligible words",
+      "realCollaborators": [
+        "Axum application",
+        "canonical temporary filesystem",
+        "official MCP SDK",
+        "built React admin where applicable"
+      ],
+      "fixtures": "Synthetic authors/tenants only in isolated temporary data roots; fixture hashes recorded with evidence; no imported private corpus.",
+      "evidence": "Exact command argv, exit codes, observed response/status/event assertions, source/fixture digest and test receipt."
+    }
+  ],
+  "functionalScope": [
+    "Authorized multi-profile evidence/version/reviewed-span administration",
+    "Durable local jobs and metadata-only replay with auth isolation",
+    "React 19 admin served by Axum; Streamable HTTP MCP only",
+    "Explicit optional external adapters and honest capability status",
+    "Portable standalone multi-author skill onboarding"
+  ],
+  "resilienceScope": {
+    "policy": "Adopted requirements never defer on budget exhaustion; checkpoint BLOCKED. External side effects are not authorized and their evidence remains NOT RUN.",
+    "deferredOptional": [
+      "Production deployment and federated identity provider",
+      "Automatic external connector collection and team installation"
+    ]
+  },
+  "exclusions": [
+    "Private corpus ingestion or external uploads",
+    "Remote DB migration, credential loading or transmission, deployment",
+    "UAR changes/restart, standalone inference gateway installation",
+    "Push, PR, merge, publication, human voice certification"
+  ],
+  "requiredSafetyChecks": [
+    "Profile/tenant/session/cursor isolation",
+    "Consent and source attribution validation",
+    "No raw content in durable transport/job events",
+    "Deletion payload removal and stale-version rejection",
+    "No embedded Surreal fallback or auto migration",
+    "No private tracked fixtures"
+  ],
+  "budgets": {
+    "timeMinutes": 240,
+    "toolCalls": 400,
+    "repairAttempts": 2,
+    "noProgressLimit": 3,
+    "tokenBudget": "UNKNOWN",
+    "tokenFallback": "Use elapsed time, tool count and no-progress limit; checkpoint when exhausted.",
+    "exhaustion": "Checkpoint + BLOCKED; preserve evidence and never silently PASS.",
+    "extensions": [
+      {
+        "repairAttempts": 6,
+        "reason": "Integrator revises the initial implementation estimate after observed compiler, SDK-client and browser accessibility diagnostics. Existing owner authorization to continue bounded local implementation; no scope, acceptance, safety, time or tool ceiling is changed. Consumed attempts/history retained.",
+        "resultingCeilings": {
+          "timeMinutes": 240,
+          "toolCalls": 400,
+          "repairAttempts": 8,
+          "noProgressLimit": 3
+        }
+      }
+    ]
+  },
+  "evidenceInvalidation": "Changed contract, relevant production source/lock/config, fixture content or protocol revision invalidates affected scenario receipts. Preserve prior receipts; rerun only affected completed-path gates.",
+  "workerRoutes": {
+    "agent": "Native Codex specialist subagents with disjoint ownership; integrator owns KBD and builds",
+    "model": "Inherited authorized OpenAI Codex model; exact identifier/effort UNKNOWN, no overrides",
+    "billing": "Existing session only; no new inference endpoint/spending",
+    "subagents": "ingestion, MCP, admin, adapters, skill; fresh-context final reviewers",
+    "reviewRoundsMax": 2
+  },
+  "boundaryPacket": {
+    "postImplementationOnly": true,
+    "singleRun": true,
+    "commands": [
+      "cargo test --workspace",
+      "cargo fmt --all -- --check",
+      "cargo clippy --workspace --all-targets -- -D warnings",
+      "npm --prefix apps/admin run build",
+      "node --test tests/service/admin-browser.test.mjs",
+      "node scripts/portability/build.mjs --check",
+      "node scripts/team-bundle/compile.mjs --check",
+      "node scripts/team-bundle/build.mjs --check",
+      "node --test tests/portability/hooks.test.mjs tests/portability/line-endings.test.mjs tests/team-bundle/installer.test.mjs",
+      "git diff --check"
+    ],
+    "expectedEffects": [
+      "Only local build outputs and isolated synthetic test data",
+      "Real HTTP/MCP/browser behavior and independent final review receipts"
+    ],
+    "requiredApprovals": "Local implementation/tests authorized. No live remote DB/provider/secret calls; those require separate authorization.",
+    "receipts": [
+      ".kbd-orchestrator/phases/multi-profile-service/verification.md",
+      "Independent review findings with affected source digest"
+    ],
+    "cleanup": [
+      "Stop local test servers",
+      "Remove only test-created scratch data",
+      "Retain source, receipts and private import untouched"
+    ],
+    "stopConditions": [
+      "Required isolation/revocation failure",
+      "Unexpected remote side effect or credential need",
+      "Budget exhausted or independent blocking finding unresolved"
+    ]
+  },
+  "status": {
+    "implementationComplete": false
+  }
+}

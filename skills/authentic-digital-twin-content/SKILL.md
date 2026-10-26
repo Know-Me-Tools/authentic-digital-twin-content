@@ -3,7 +3,7 @@ name: authentic-digital-twin-content
 description: >-
   Generate content in a specific human author's voice — articles, emails, social posts, proposals, or voice prep — and annotate provenance so readers can audit which blocks are human-authored, AI-drafted-then-edited, or AI verbatim. Use when the user asks to write, rewrite, or refine content that must read as authored by them. Triggers include write in my voice, rewrite this as me, make this sound like me, apply my brand voice, this reads too AI, make this authentic, annotate authorship, content provenance, digital twin content, build my digital twin, draft this email for me, write a LinkedIn post, help me prepare talking points, or any uploaded substrate of writing samples and personality assessments. Also triggers when the user wants to bootstrap a new digital twin substrate from scratch. Supports Standard v2 — full manifest for long-form, compact disclosure for short-form, channel-level disclosure for voice/video.
 license: Apache-2.0
-compatibility: Works with any agent that supports the Agent Skills format. Optionally integrates with a surreal-memory MCP server for substrate persistence; falls back to filesystem-only state when unavailable.
+compatibility: Works with any agent that supports the Agent Skills format. Canonical author substrates remain local files; service and graph integrations are optional, explicitly authorized projections.
 metadata:
   author: Prometheus AGS
   version: "2.0.0"
@@ -17,7 +17,23 @@ A skill for generating long-form content in a named human author's voice, with e
 
 This skill produces content under the **Authentic Digital Twin Content Standard v2** — every block, post, email, or piece of voice prep declares whether it was authored by the human, drafted by AI and edited by the human, or kept verbatim from AI. v2 introduces three annotation tiers matched to surface type: full per-block manifest for long-form articles; compact inline disclosure for email and social; channel-level disclosure for voice and real-time chat. The model provider, model name, and authoring tool are reported for every AI-involved block (Tier 1) or in the disclosure tag (Tier 2).
 
-The skill is generic — it works for any author once their substrate is in place. The bundled `docs/digital-twin-travis/` directory is the reference implementation for Travis James and serves as a worked example of what good substrate looks like.
+The skill supports separately authorized author profiles. The bundled `docs/digital-twin-travis/` directory is a historical worked example for Travis James with separate source-data rights. It is never the default profile, another author's evidence, or a completeness verdict for a new profile.
+
+## Select a profile before every mode
+
+Resolve the requested author to one explicit profile ID, authorized substrate path,
+and corpus version. Read its `00-INDEX.md` and `STATE.md`; do not select a profile
+from a display name alone or reuse the previous task's author implicitly. If the
+selection is ambiguous, obtain the missing selection before reading private sources.
+Keep each author's evidence, permissions, derived rules and evaluation results
+separate. Missing profile data stays missing; never fill it from the bundled example.
+
+For a new or enriched profile, follow [Profile onboarding](references/profile-onboarding.md)
+and use the [evidence handoff template](templates/evidence-handoff.template.md).
+An installed connector or team does not authorize collection or remote transfer.
+The uncomfortable failure is a fluent draft that copies another person's patterns
+or assigns human authorship to AI text. Profile selection and provenance are gates,
+even when the draft sounds convincing.
 
 ---
 
@@ -49,33 +65,24 @@ The skill runs in three modes. Pick the mode based on what's available.
 
 ### Mode A — Generate (substrate is in place)
 
-The author's substrate directory is populated (12 documents — index plus 11 numbered substrate files; see `references/substrate-template.md`). The user wants new content produced.
+The selected profile's substrate directory is populated (13 files: index, state ledger,
+and eleven numbered documents; see `references/substrate-template.md`). Gate 1 and
+Gate 2 have recorded passing evidence for its current corpus version. The user wants new content produced.
 
 Steps:
 
 1. **Identify the surface.** What is the user producing? If not stated, ask. Surface determines the annotation tier (see `references/communication-surface-taxonomy.md`) and the register to draw from the substrate.
 2. **Read the substrate.** Load all eleven numbered files. The personality profile and rejection filters in the corrections document are non-negotiable inputs. For Tier 2 / Tier 3 surfaces, pay particular attention to documents 07 (humor and emphasis), 10 (collaboration style), and the register-specific patterns.
 3. **Check Gate 3 (surface-register match).** If the substrate does not cover the target surface's primary register, warn the user before generating.
-4. **Classify content type** against the table in `references/annotation-scheme.md`. Code samples, JSON output, and mechanical tables default to `AI verbatim`. Strategic, narrative, rhetorical, and editorial content defaults to `<Author>` (or `<Author> ← AI`).
-4b. **Apply effortful heuristics.** Before generating, identify which of the five effortful heuristics apply to this surface and task. Apply them explicitly during generation — do not rely on implicit substrate reading. These heuristics are counter-default in the author; the twin must enforce them consciously:
-
-   | Heuristic | When to apply |
-   |---|---|
-   | 4 — Phase Discipline | Always: Mode A generates content only — never produce assessment or plan-level output in a generate task |
-   | 7 — Don't Pivot Silently | When a Gate 3 warning fired or a substrate gap was found: surface the gap before generating; do not paper over it |
-   | 9 — Champion Over Cold Outreach | When the surface is GTM, sales, or relationship content: recommend named champion paths, not outreach-system optimization |
-   | 11 — Cedar Governance | When the surface is in a regulated domain (healthcare, banking, policy): include governance framing in the generated content |
-   | 16 — Acknowledge Before Analyzing | When the content is in a conflict, repair, or feedback context: open with acknowledgment before structural analysis |
-
-   The 11 natural heuristics (1, 2, 3, 5, 6, 8, 10, 12, 13, 14, 15) are applied implicitly via substrate reading — no explicit enforcement needed. For new author substrates, see the natural-vs-effortful classification guidance in `references/voice-extraction-process.md`.
-
-5. **Generate the content** using the voice substrate and the register appropriate to the surface. Apply the rejection filters (no "leverage" as a verb, no "harness", no "delve", no "revolutionary"; em-dashes over commas at clause boundaries; specific numbers over rounded; named alternatives in comparisons; trade-offs surfaced; closes that land on stakes, not invitations).
+4. **Classify actual contribution** using `references/annotation-scheme.md`. New agent prose is AI-generated regardless of content type or voice fidelity. Preserve verified human passages and attributed quotations separately. Use the human-edited category only when substantive human edits are evidenced; unknown model/provider/tool values remain unknown.
+4b. **Apply the selected profile's supported heuristics.** Use document 11's source-backed rules for this task and register. Do not import another author's numbered heuristics or infer behavior from absent personality assessments. Unsupported classifications remain unresolved.
+5. **Generate the content** from the selected profile's current, permissioned training substrate and register-specific rejection filters. Keep held-out evidence out of generation and rule extraction. Record the profile/corpus version and source references used.
 6. **Apply annotations** per `references/annotation-scheme.md` at the correct tier:
    - Tier 1: per-block italic eyebrow line + footer manifest
    - Tier 2: single compact disclosure tag at top or end
    - Tier 3: channel-level disclosure statement
 7. **Run the rejection check** before returning. If any sentence matches the rejection-filter patterns, rewrite that sentence and re-check.
-8. **Shadow-pattern check (Tier 1 long-form only).** After the rejection filter passes, and only when the surface tier is Tier 1, scan the generated content for the four Operator shadow patterns. If any is detected, append a shadow-pattern annotation block to the output. Output proceeds regardless — this is a soft warn, not a hard gate. Skip this step for Tier 2 and Tier 3 surfaces.
+8. **Profile-specific shadow-pattern check (Tier 1 long-form only).** Use only patterns supported by the selected profile. The four Operator patterns below belong to the Travis reference profile; do not assign them to other authors. If an applicable pattern is detected, append a soft warning. Skip this step when that profile has no supported pattern, or for Tier 2 and Tier 3 surfaces.
 
    | Shadow | Detection signal |
    |---|---|
@@ -105,9 +112,9 @@ An article exists, written in AI-default voice or in a voice that does not match
 Steps:
 
 1. **Read the existing article and the substrate.**
-2. **Classify every block** of the existing article. Code, JSON, and mechanical tables stay as `AI verbatim`. Strategic and narrative prose gets rewritten as `Travis James`. Hybrid technical-explanatory prose where the AI draft is structurally correct but tonally off becomes `Travis ← AI`.
-3. **Rewrite the human-voice blocks** following Mode A step 3.
-4. **Preserve the AI-verbatim blocks unchanged.**
+2. **Classify every block by actual contribution**, preserving author/source identity, quotations and known AI provenance. Content type does not establish human authorship.
+3. **Rewrite the requested blocks** using Mode A's selected-profile and annotation rules. An agent rewrite remains AI output until an actual substantive human edit is evidenced; matching the author's voice is not that evidence.
+4. **Preserve blocks designated verbatim unchanged**, including source attribution. Keep the input and rewrite identities distinct; a generated example is not an authentic owner sample.
 5. **Apply annotations and produce the manifest** as in Mode A.
 
 ### Mode C — Bootstrap (no substrate yet)
@@ -116,12 +123,13 @@ The user wants to establish a digital twin from scratch.
 
 Steps:
 
-1. **Confirm the directory** the substrate will live in. Default: `<workspace>/docs/digital-twin-<author-name>/`.
-2. **Scaffold the substrate** using the templates in `templates/`. Twelve files: `00-INDEX.md`, `STATE.md`, and `01` through `11` per the substrate spec.
-3. **Collect raw inputs.** Ask the user for: (a) any formal personality assessments (MBTI, Enneagram, CliftonStrengths, SoulTrace, Big Five, or similar), (b) at least 2,000 words of writing samples spanning two or more registers (casual-directive and stakeholder-facing minimum), (c) any prior content the user has flagged as on-voice or off-voice.
-4. **Run the extraction pipeline** described in `references/voice-extraction-process.md` against the raw inputs. Populate the eleven substrate files.
-5. **Persist to surreal-memory** per the schema in `references/surreal-memory-schema.md` if the surreal-memory MCP server is available. Fall back to filesystem-only state if it is not.
-6. **Hand off to Mode A** once the substrate is complete.
+1. **Establish the profile and scope** using `references/profile-onboarding.md`: author authorization, stable profile identity, private local destination, intended uses, source connectors/items, collection limits and retention/deletion requirements. Scaffold no author identity from the reference profile.
+2. **Scaffold 13 substrate files**: use `templates/00-INDEX.template.md` and `templates/STATE.template.md` for the index and ledger, and the numbered filenames/common structure in `references/substrate-template.md` for `01` through `11`. The selected directory must be outside the distributable skill and excluded from publication/version control before private evidence enters it. A scaffold is not completed evidence.
+3. **Collect only authorized inputs** with the available evidence-team roles or the same sequential handoffs. Preserve raw bytes and origin labels. Request writing across at least two registers and optional assessments/corrections; log missing sources instead of expanding account access. Record original, edited-AI, generated, quoted and uncertain spans separately.
+4. **Review evidence and reserve held-out samples** before extraction. Use the evidence handoff template, confirm UTF-8 span boundaries against the content hash, and count only eligible reviewed human-original training words. AI examples, summaries, quotations and held-out text cannot satisfy the 2,000-word gate.
+5. **Extract and version the substrate** using `references/voice-extraction-process.md`. Link each inferred pattern to active sources. Record gaps, gate results, held-out evaluation and pending author verdict in `STATE.md`.
+6. **Project only with destination-specific authorization.** Files remain canonical. An available memory/graph service is not permission to upload. Record disabled, unverified, pending, failed or completed receipts accurately; do not claim remote erasure or synchronization without evidence.
+7. **Hand off to Mode A** after the required evidence gates pass at the current corpus version. A local rebuild is an eligibility inventory, not semantic graph construction or human voice acceptance.
 
 ---
 
@@ -173,9 +181,12 @@ Tier selection uses the surface taxonomy in `references/communication-surface-ta
 
 ---
 
-## Critical voice patterns (default-on for Travis James)
+## Reference voice patterns (only for an explicitly selected Travis profile)
 
-These patterns are the default when generating in Travis James's voice. For other authors, the substrate's documents 04–07 govern the equivalent patterns. The pattern *categories* are universal; the specific instantiations are author-specific.
+These examples apply only when Travis James is the explicitly selected authorized
+profile and its current substrate supports them. For every other profile, its own
+documents 04–07 govern. Absence of supported rules is a source gap, not permission
+to adopt these patterns.
 
 **Rejection filters (Travis):**
 
@@ -210,6 +221,8 @@ For other authors, the equivalent positive patterns and rejection filters live i
 | Communication surface taxonomy | `references/communication-surface-taxonomy.md` |
 | Annotation scheme and tier playbook | `references/annotation-scheme.md` |
 | Voice extraction process (bootstrap mode) | `references/voice-extraction-process.md` |
+| Profile onboarding and source-team handoffs | `references/profile-onboarding.md` |
+| Permission, provenance and span review handoff | `templates/evidence-handoff.template.md` |
 | Surreal-memory graph schema | `references/surreal-memory-schema.md` |
 | Substrate file templates | `templates/` |
 | Worked example: rewritten article | `zed-workspace-article.md` |
@@ -223,7 +236,7 @@ For other authors, the equivalent positive patterns and rejection filters live i
 The skill enforces three rules that exist because they were violated in earlier drafts and the failures were diagnostic:
 
 1. **Read the substrate before writing.** Skipping the substrate produces voice-flat output. The substrate documents are not optional context.
-2. **Apply the rejection filter before returning.** Sentences that match the rejection-filter patterns must be rewritten. There is no acceptable use of the listed buzzwords inside `Travis James` or `Travis ← AI` blocks.
+2. **Apply the selected profile's rejection filter before returning.** Use supported author-specific rules, not another author's examples. Generated prose retains AI attribution after this check.
 3. **Never silently omit the provenance manifest.** The reader-facing audit is the point of the skill. An article without the manifest is non-compliant with the standard, regardless of how well the prose reads.
 
 ---
@@ -258,6 +271,10 @@ must be verified in the actual client. Maintained hooks use TypeScript 7 sources
 and shipped Node.js `.mjs`, without shell-script dependencies.
 
 The evidence collector operates only within authorized source and author scope,
-preserving actual authorship and source receipts. EdgeQuake and Surreal-memory are
-optional configured destinations; direct SurrealDB and the Rust MCP service remain
-future implementation work. See [NOTICE.md](NOTICE.md) for source-data restrictions.
+preserving actual authorship and source receipts. A separately installed service
+may administer profiles, evidence and durable local rebuild jobs. Inspect its actual
+capabilities before use; this standalone package neither starts it nor requires it.
+UAR orchestration, remote SurrealDB 3.3.0/memory and optional EdgeQuake bindings need
+separate configuration, transfer authorization and live verification. Configuration
+alone does not establish connectivity, graph completion or deletion. See
+[NOTICE.md](NOTICE.md) for source-data restrictions.

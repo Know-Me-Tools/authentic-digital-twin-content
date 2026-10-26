@@ -6,6 +6,18 @@ This directory contains the raw substrate for the **{{AUTHOR_NAME}} digital twin
 
 **Source:** {{SOURCE_DESCRIPTION — where the substrate came from}}.
 
+**Profile ID / corpus version:** {{STABLE_PROFILE_ID}} / {{CORPUS_VERSION}}.
+**Author authorization:** {{PRIVATE_AUTHORIZATION_RECEIPT_REFERENCE}}.
+**Private canonical location:** {{AUTHORIZED_LOCAL_SUBSTRATE_PATH}}.
+**Allowed uses / approved destinations:** {{PURPOSES_AND_DESTINATION_SCOPE}}.
+**Review status:** {{ACTUAL_GATE_RESULTS_AND_PENDING_HUMAN_VERDICT}}.
+
+Select this profile explicitly before use. A matching display name is not an access
+grant. No bundled author's identity or rules apply here. Preserve source IDs,
+authorship labels and exact-byte hashes in private handoffs; separate training from
+held-out evidence. The uncomfortable failure is calling generated text an authentic
+owner sample because it sounds plausible.
+
 **Purpose:** Input to the `authentic-digital-twin-content` skill's Generate phase. These documents are the source-of-truth substrate that downstream content generation reads to produce content in {{AUTHOR_NAME}}'s voice.
 
 ## File Roles
@@ -26,7 +38,13 @@ This directory contains the raw substrate for the **{{AUTHOR_NAME}} digital twin
 | `10-collaboration-style.md` | Working patterns | How author directs agents, what they tolerate and reject |
 | `11-decision-heuristics.md` | Judgment patterns | Trade-offs surfaced, risk evaluations, hard rules |
 
-Each file is structured for downstream ingestion by either (a) a stylometric extractor reading raw text, or (b) a graph database creating entities and relations per `references/surreal-memory-schema.md`.
+The 13 files form the canonical substrate. Raw evidence and reviewed-span receipts
+are private supporting records. Only active, authorized training sources may feed
+extraction/generation; held-out sources remain in a separate evaluation view. A graph
+is an optional profile-scoped projection requiring explicit destination permission.
+See the skill package's `references/profile-onboarding.md` and
+`references/surreal-memory-schema.md`; these references are relative to the package,
+not a promise that the files exist in this author's directory.
 
 ## Research grounding
 

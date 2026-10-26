@@ -2,12 +2,20 @@
 
 The recommended structure for a new author's digital twin substrate directory. Use this when bootstrapping a new twin (Mode C). The worked example for Travis James lives in `docs/digital-twin-travis/`.
 
+Complete [profile onboarding](profile-onboarding.md) before collecting sources.
+Use the current [index](../templates/00-INDEX.template.md),
+[state](../templates/STATE.template.md) and
+[evidence handoff](../templates/evidence-handoff.template.md) templates for new
+profiles; the abbreviated examples below show structure only. Record stable profile
+identity, version, consent and private storage separately from display name. Never
+copy the historical example's identity, assessments or rules into a new author.
+
 ---
 
 ## Directory layout
 
 ```
-docs/digital-twin-<author-slug>/
+<authorized-private-root>/digital-twin-<author-slug>/
 ├── 00-INDEX.md
 ├── STATE.md
 ├── 01-personality-profile.md
@@ -118,10 +126,11 @@ The Travis substrate is roughly 22,000 words across the eleven documents. New tw
 
 ## Required inputs to begin
 
-Before scaffolding the directory, collect from the author:
+An empty scaffold may record these inputs as pending. Before treating it as a usable
+generation substrate, collect from the author:
 
 1. **At least 2,000 words of writing samples** across at least two registers (e.g., casual-directive + stakeholder-facing). These populate documents 02 and seed documents 04, 05, 06, 07.
-2. **At least one personality assessment** (MBTI, Enneagram, CliftonStrengths, SoulTrace, Big Five, or similar). This anchors document 01. Multiple assessments enable cross-validation, which produces a more durable profile.
+2. **Optional supplied personality assessments** (MBTI, Enneagram, CliftonStrengths, SoulTrace, Big Five, or similar). Record absent assessments as unknown; do not infer or require them to scaffold a profile.
 3. **Editorial-correction examples** if available (where the author corrected AI output). These populate document 03 — the highest-signal source of voice gaps.
 4. **Domain context** — a list of topics the author writes about with depth. Populates document 08.
 5. **Brand guide or aesthetic examples** if available. Populates document 09. Without this input, document 09 captures whatever surfaces in the writing samples.
@@ -132,11 +141,13 @@ Before scaffolding the directory, collect from the author:
 
 The substrate is ready for Generate mode when:
 
-- All twelve files exist
-- Both reliability gates pass (2,000+ words of samples, two+ registers)
+- All 13 files exist and accurately record supported content or remaining gaps
+- Both reliability gates pass (2,000+ eligible reviewed human-original training words, two+ registers); see the reviewed-span counting procedure in `profile-onboarding.md`
 - Documents cross-reference each other (patterns named in one appear as evidence in another)
 - Documents include both positive patterns (what the author does) and negative patterns (what the author rejects)
 - The personality framework results in document 01 are referenced from documents 04, 07, 10, and 11 where applicable
 - A worked example of the author's voice exists (a piece they would point to and say "this sounds like me")
 
-The worked-example check is the most reliable. If the substrate cannot be used to identify, sentence by sentence, why the worked example reads as the author and not as AI, the substrate is incomplete.
+Record the author's actual worked-example verdict separately from structural
+readiness. Generated examples stay AI-generated; they cannot become authentic
+training evidence by sounding convincing. A missing human verdict stays pending.

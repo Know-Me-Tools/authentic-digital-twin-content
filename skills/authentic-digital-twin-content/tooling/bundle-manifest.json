@@ -28,7 +28,7 @@
     },
     {
       "path": "SKILL.md",
-      "sha256": "caae045977e5c408074989362e889af6ffc81afa9de373b9ebc32c67bf8347da",
+      "sha256": "b025db5888b6b68d2bb00ba8fb9ed0068cb26c37a3de2e14d658dba21eb5c517",
       "source": "skills/authentic-digital-twin-content/SKILL.md"
     },
     {
@@ -183,7 +183,7 @@
     },
     {
       "path": "references/annotation-scheme.md",
-      "sha256": "7d6df18b980d9f7bb19e9ff3d7530fec7bc2485902c0e80405d061bda9c11e4a",
+      "sha256": "3ef15dc6cb2a882eecffc697959dae9845e89d826a32360700ce706f20b56973",
       "source": "skills/authentic-digital-twin-content/references/annotation-scheme.md"
     },
     {
@@ -197,34 +197,44 @@
       "source": "skills/authentic-digital-twin-content/references/communication-surface-taxonomy.md"
     },
     {
+      "path": "references/profile-onboarding.md",
+      "sha256": "bfcc1fec80cd3035b7f82dd4fde26766b127b51e16c1d91ad51539345688a3e6",
+      "source": "skills/authentic-digital-twin-content/references/profile-onboarding.md"
+    },
+    {
       "path": "references/shadow-pattern-detector.md",
       "sha256": "c84d9b4ef1d3c2fa3a6c55914e290fb56add769ec2a30e3faa62cf9b39f502db",
       "source": "skills/authentic-digital-twin-content/references/shadow-pattern-detector.md"
     },
     {
       "path": "references/substrate-template.md",
-      "sha256": "dab1fd02d3ccaf0d3fa7f80f0d788b23ded087326144483e062d51cb4fddf1dd",
+      "sha256": "3461256e07e95bf621b0076a8b1c6303868b045d114113b308d1cd91134a9298",
       "source": "skills/authentic-digital-twin-content/references/substrate-template.md"
     },
     {
       "path": "references/surreal-memory-schema.md",
-      "sha256": "a1216a3f1c55c4ddf7aa201f6ac46537ac9f1c490fec87e5fae5e3e74980a262",
+      "sha256": "a119d9bd334829abaee05ed1eab5ff20b66744f17cb654176d7f52ddc56c738a",
       "source": "skills/authentic-digital-twin-content/references/surreal-memory-schema.md"
     },
     {
       "path": "references/voice-extraction-process.md",
-      "sha256": "9a84c5e0c57c5ec99e6bc4137c49800d6b5692a2f92222449092a865c26735ac",
+      "sha256": "d48630b0d006b933d658e8439e8745893215b5838815b990d259f56cd765bf0b",
       "source": "skills/authentic-digital-twin-content/references/voice-extraction-process.md"
     },
     {
       "path": "templates/00-INDEX.template.md",
-      "sha256": "17951e3c9f65bfc9bb820a59f21ab0c5d353cd56974d180ea13dc8e805f86ea2",
+      "sha256": "ca56cce226950ee175709dc633cbc0072da2332af9ebc76bd6c4a2acfa3be1ac",
       "source": "skills/authentic-digital-twin-content/templates/00-INDEX.template.md"
     },
     {
       "path": "templates/STATE.template.md",
-      "sha256": "343d017cba585313f366408567972864bd73faf6e9f89a9693708218141c7183",
+      "sha256": "54a1a7c09a9a01657c4c0a5f534e45e0839c2cc3cfb485d79bd566aa7509b54a",
       "source": "skills/authentic-digital-twin-content/templates/STATE.template.md"
+    },
+    {
+      "path": "templates/evidence-handoff.template.md",
+      "sha256": "1ab72b31df1db5e75e23946d59b0aea4a482ec0328f1749fb3e79ed555f79cdf",
+      "source": "skills/authentic-digital-twin-content/templates/evidence-handoff.template.md"
     },
     {
       "path": "tj-workspace-identity-article.html",

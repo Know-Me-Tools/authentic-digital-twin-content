@@ -1,6 +1,27 @@
 # Surreal-Memory Graph Schema
 
-The schema for ingesting an author's substrate into the surreal-memory MCP server. Persistence is recommended but not required — the skill operates correctly with filesystem-only substrate. When the surreal-memory server is available, ingestion unlocks graph queries that pure filesystem substrate cannot answer ("which patterns reinforce each other?", "which heuristics are natural and which are effortful?", "which vocabulary signatures are register-conditional?").
+This is a conceptual projection schema, not an executable tool contract or permission
+to upload. The skill works with filesystem-only substrate. Verify actual tool schemas,
+capabilities and destination authorization before creating any remote entities.
+
+## Profile and revocation preconditions
+
+Follow [profile onboarding](profile-onboarding.md). Bind every projected source and
+derivative to trusted tenant/profile identity, corpus version and source hashes.
+Names and query filters alone do not enforce isolation. Use explicit server-owned
+namespace/database/profile mappings; never search all authors and filter afterward.
+Only authorized active training evidence can contribute generation rules; held-out
+sources need a separate evaluation scope. Carry consent/use and authorship/span
+provenance alongside any permitted projection instead of asserting `AUTHORED` from
+voice similarity. The tables below are incomplete without that envelope.
+
+A configured remote SurrealDB 3.3.0 endpoint is unverified until a live compatibility
+receipt exists. Do not substitute embedded storage or run automatic migrations.
+Evidence collection and remote transfer need separate authority. A queued rebuild
+or delete is not completion. On revocation, invalidate dependent rules/jobs and
+track destination-specific terminal purge receipts, including retained history.
+The uncomfortable failure is reporting erasure while a graph's history still holds
+the original text. Unknown or partial deletion must remain visible.
 
 ---
 

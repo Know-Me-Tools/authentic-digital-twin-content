@@ -1,0 +1,107 @@
+{
+  "review": "Independent security correction confirmation",
+  "workspace": "/tmp/adt-multi-profile-service",
+  "prior_report": "/tmp/adt-security-review.json",
+  "independence": "Separate artifact review context. Same model family is possible; no distinct-model claim.",
+  "phase": "Completed implementation boundary; confirmation of corrections and supplied integration evidence",
+  "verdict": "SEC-01 resolved; no additional concrete finding identified in this confirmation scope",
+  "resolved_findings": [
+    {
+      "id": "SEC-01",
+      "previous_severity": "high",
+      "status": "resolved",
+      "path": "crates/adt-core/src/store.rs",
+      "lines": [
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186
+      ],
+      "mechanism": "transact now sets healthy=false only for Error::Storage. persist returns capacity Error::Validation at lines 820-821 before opening the pending file; the committed in-memory state therefore remains usable after this rejection. Post-write I/O failures still map to Storage and retain the fail-closed fence.",
+      "integration_test": "crates/adt-core/tests/store_flow.rs:313 capacity_rejection_keeps_existing_tenants_readable_and_deletable",
+      "test_quality": "Uses the public Store and actual temporary filesystem with the production 64 MiB serialized cap. Valid one-MiB NUL-containing sources expand in JSON until capacity is rejected. Checks that committed version/evidence counts remain unchanged, another tenant remains readable, no pending file remains, deletion shrinks state, another tenant can write, and both tenants' surviving records persist after reopening. No lowered test-only capacity limit or mocked storage.",
+      "observed_receipt": "In /tmp/adt-workspace-final.log: test capacity_rejection_keeps_existing_tenants_readable_and_deletable ... ok; core result: 8 passed, 0 failed, 1 ignored. The ignored helper is explicitly invoked by the subprocess recovery test, which also reports ok.",
+      "evidence_limit": "The reviewer inspected source and the integrator's output log; the reviewer did not rerun the test. Capacity recovery is directly exercised at the shared production Store/filesystem boundary, not through a separate capacity-specific HTTP scenario."
+    }
+  ],
+  "additional_review": [
+    "Inspected the new private-field RebuildWork, start_rebuild and complete_rebuild flow. Claim captures scoped evidence within the transaction; completion reauthorizes and checks Running status and captured corpus version before publication.",
+    "Inspected held-out hash exclusion and retained review/authorship eligibility checks.",
+    "Rechecked changed HTTP origin/auth/session checks, MCP tool identity validation, persistence/replay loop and bounded REST error conversion. No new concrete security failure identified in those changes."
+  ],
+  "receipts": {
+    "/tmp/adt-workspace-final.log": {
+      "observed": "adapter contract integration: 7 passed, 0 failed; core filesystem integration: 8 passed, 0 failed, 1 ignored subprocess helper; server HTTP integration: 2 passed, 0 failed; doc test groups: 0 failures",
+      "relevant_cases": [
+        "capacity_rejection_keeps_existing_tenants_readable_and_deletable ... ok",
+        "interrupted_worker_process_recovers_as_blocked_without_published_inventory ... ok",
+        "claimed_work_is_blocked_after_restart_and_stale_workers_cannot_publish ... ok",
+        "held_out_duplicate_blocks_training_credit_until_conflicting_copy_is_removed ... ok",
+        "real_http_mcp_restart_isolation_and_revocation ... ok"
+      ]
+    },
+    "/tmp/adt-clippy-final.log": {
+      "observed": "Checking adt-server; Finished dev profile in 3.80s; no warning/error text in supplied log",
+      "limit": "Original command invocation and process exit code are not embedded in this log. Parent reports the Clippy gate clean."
+    },
+    "/tmp/adt-fmt-final.log": {
+      "observed": "Empty file",
+      "limit": "An empty log alone does not prove command completion or exit code. Final formatting process status remains the integrator's receipt responsibility."
+    }
+  },
+  "verification": {
+    "reviewer_commands": "Read-only source/log inspection using sed, rg, cat and git diff; Node filesystem/crypto reads compared previous artifact hashes and generated fresh SHA-256 values. No Cargo, build, server, exploit or test command run by reviewer.",
+    "changed_files": [
+      "/tmp/adt-security-confirmation.json"
+    ],
+    "prior_report_preserved": true,
+    "production_edits": "None",
+    "unrequested_additions": "None",
+    "guards_added_by_reviewer": "None. The reviewed fix narrows an existing persistence guard to its actual uncertain-storage failure scenario.",
+    "remaining_limitations": [
+      "Supplied integration logs are supporting evidence, not an independent rerun.",
+      "No remote database/provider, credential access, upload, external adapter compatibility or human voice acceptance claim.",
+      "Native Windows/Linux behavior and physical-media/backup erasure are not established by these receipts.",
+      "This resolves the identified defect; it is not a comprehensive security certification."
+    ]
+  },
+  "remaining_findings": [],
+  "blockers": [],
+  "source_digests": {
+    "Cargo.toml": "52f64381b45df6aacfbc6e79e9d4c532f1e1481fc07c3f9c2ed4ac54a80e7da9",
+    "crates/adt-adapters/Cargo.toml": "0c6b7daca779e66f9c04d03ba03c0e643ba87c8837a96ad4bb4ed65f78c35783",
+    "crates/adt-adapters/src/config.rs": "fb690b3fdacb3dc4086f86cd8a1a8324df95cf311703ad2fe0774f60dbfc7ec0",
+    "crates/adt-adapters/src/lib.rs": "832a08ca24e85986154283f7410dd7c571420280b995bb3cdec6b5d21fe3c4e4",
+    "crates/adt-adapters/src/operations.rs": "da8519b42632760650371c11466cdbb1c2b293dee2aeddcb3f679e7e7b2959f9",
+    "crates/adt-adapters/tests/contracts.rs": "684fee839ca9d613277fd43fcfca856d52f11c8719085d971f9cc29a566c20cc",
+    "crates/adt-core/Cargo.toml": "52b1f24a3c4b81244c6e598f825f8346029c54ed52f1006101ae98517577e6ba",
+    "crates/adt-core/README.md": "725a64853ba221317afe1bdda3086f18142242c5982c82ab1bc58e2799351cb4",
+    "crates/adt-core/src/lib.rs": "7c025d290ded8e994dff49b237db14f08d280a652748a7195fda43159e4ace27",
+    "crates/adt-core/src/models.rs": "416937ad8dac37f532cfb098a6b91af5ca51eb20d2b814c055eceadf57a9fe48",
+    "crates/adt-core/src/store.rs": "073f5c7735dd67d3199270592f363f2336558303f989b1e20e7447c34ed4141f",
+    "crates/adt-core/tests/store_flow.rs": "8da53a9dd506e8f610a100554eddc7ebd88ee8affde40e8160ab25bb55715eb5",
+    "crates/adt-server/Cargo.toml": "66765a9daeef280e393bcf2d8bbdee0fcafccedc8a38a0466f58441612a4a36f",
+    "crates/adt-server/src/config.rs": "00b05c6e35c764926ec716ef7d426e967550f017b116725a06810bf574fff288",
+    "crates/adt-server/src/lib.rs": "f98b718b661095f1fc85773fd070678a9497d95637d3c341ed60f86a1f4fa0d1",
+    "crates/adt-server/src/main.rs": "4098841936e29b2fc6570900857d9d2e95fc364f94dec747d2c266092f21319b",
+    "crates/adt-server/src/mcp.rs": "4c024ca139cf829f8d7ebbaa14989c6358f97b32c5b02668860e5b9214c447cf",
+    "crates/adt-server/src/persistence.rs": "ece71e1f11d015cb86ba231c19565aac352b94699037c2100bf28df30d4bfb28",
+    "crates/adt-server/src/rest.rs": "f2749c61c254fe942247d54aa45ec9b70d1aa8f1a73c5fcd01d76f4648ddc539",
+    "crates/adt-server/tests/service.rs": "27c704d04349d293be117e44d2ec7bcb0f318dbbeb303360a4a563bffda173e2",
+    "docs/architecture/service-contract.md": "1084be52f9c4d0b7aa0de081e0a1bce1f22ca8c79a35f62c35d1fa49be948959",
+    "openspec/changes/multi-profile-service/specs/author-evidence/spec.md": "7e37f8eb8e5b290191026e77e5dffadc54e55fdb4c670cbc59120e501519e880",
+    "openspec/changes/multi-profile-service/specs/digital-twin-service/spec.md": "7f49e6499622c91d88f1a3a278d2a06dfe026bae96512f30fd860cf2de0412e3",
+    "openspec/changes/multi-profile-service/specs/knowledge-projections/spec.md": "13669ccc26194fe1f7b150141a938eadec394d75ec44b77b3d9f01c7772d4f2f"
+  },
+  "evidence_digests": {
+    "/tmp/adt-security-review.json": "fe9ea2fdc03ea32cb6abc147588d3a169e1cac35a6fb7a18a9dddb71234ffcab",
+    "/tmp/adt-workspace-final.log": "0a6dfee33a17ca69aa2d0767c200db3f0cb26e4ae2ead143052a3410cecb76d8",
+    "/tmp/adt-clippy-final.log": "eded4641816362728b7cef2132871028cba33abd3c6e30f570bfae22a0d2ac0e",
+    "/tmp/adt-fmt-final.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "digest_captured_at": "2026-10-26T12:25:09.558Z",
+  "reviewed_source_set_sha256": "3841e54b29594fc255cba6008e0e079c2e0e70b01e51e9dfc48793250ac3741a"
+}

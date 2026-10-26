@@ -55,3 +55,7 @@ Append-only. Dated entries. Mark superseded entries; do not delete them.
 - To refresh all already-owned phase projections after a typed mutation, supported
   migrate --apply regenerates them without reimport once canonical phases exist.
   migrate --projections only adopts unmarked views; it does not refresh owned views.
+
+## 2026-10-26 — Multi-profile local boundary
+
+- Held-out duplicate hashes must exclude all matching active training contributions. Capacity rejection must not poison a shared store. Keep source bytes out of MCP replay. External reflection review requires explicit destination authorization; do not retry a denied transmission.

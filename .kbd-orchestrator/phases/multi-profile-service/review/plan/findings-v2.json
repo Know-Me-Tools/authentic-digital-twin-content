@@ -1,0 +1,10 @@
+{
+  "findings": [],
+  "checked_classes": [
+    "Ordering errors — Task 1 freezes shared contracts before parallel implementation; tasks 2–6 precede integration, and acceptance and independent implementation review follow the completed production artifact.",
+    "Missing dependencies — Tasks cover author onboarding, scoped durable evidence and jobs, HTTP MCP, React administration, remote adapter boundaries and standalone skill preservation. The contract explicitly supplies reviewed-span handoff and transport retention rules.",
+    "Untestable or ambiguous acceptance criteria — ADT-01 through ADT-08 specify observable production-path outcomes, including restart recovery, cross-scope denial, stale-job invalidation, deletion replay checks and mixed-source eligibility counts. Concrete commands must be frozen before production edits.",
+    "Scope smuggling — Planned changes map to the service, onboarding, provenance, adapter and administration goals; remote deployment, private ingestion, publication and unrelated authentication changes are excluded.",
+    "Constraint violations — The plan uses canonical workflow writers, preserves historical author obligations, confines fixtures to synthetic evidence, serializes dependency operations and places verification at the completed implementation boundary. Remote compatibility, Windows execution and distinct-model review remain explicitly unverified."
+  ]
+}

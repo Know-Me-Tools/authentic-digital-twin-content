@@ -1,0 +1,14 @@
+   Compiling adt-server v0.1.0 (/private/tmp/adt-multi-profile-service/crates/adt-server)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.83s
+     Running tests/service.rs (/Volumes/T7/rust/cargo-build/6a/db8ed46a10f941/debug/deps/service-1438d4ae08032832)
+
+running 2 tests
+ADT listening on ADT listening on 127.0.0.1:49566
+127.0.0.1:49565
+ADT listening on 127.0.0.1:49566
+test real_service_adapter_capabilities_and_invalid_startup ... ok
+ADT listening on 127.0.0.1:49565
+test real_http_mcp_restart_isolation_and_revocation ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.23s
+

@@ -8,26 +8,23 @@ How to apply the Authentic Digital Twin Content Standard at content-generation t
 
 ## The block classification decision
 
-Before generating or rewriting any content, classify each block into one of the three categories. The default classifications are these.
+Before generating or rewriting, classify each block from evidence of the actual
+contribution. Content type, requested voice and approval to publish do not establish
+human authorship. The uncomfortable failure is labeling a convincing AI opening as
+human-authored merely because it sounds right.
 
-| Content type | Default category | Notes |
+| Observed contribution | Category / handling | Required evidence |
 |---|---|---|
-| Strategic narrative | `<Author>` | The author's voice is the whole point |
-| Opening scenes | `<Author>` | High-signal voice surface |
-| Rhetorical reframes | `<Author>` | These are signature moves |
-| Thesis statements | `<Author>` | The author's argument, by definition |
-| Closing paragraphs | `<Author>` | Always author-certified |
-| Author bio | `<Author>` | Self-evidently |
-| Explanatory prose with technical content | `<Author> ← AI` | AI can structure; human edits for voice |
-| Architecture descriptions with diagrams | `<Author> ← AI` | Same — structure from AI, voice from human |
-| Vibe-coding / context-engineering arc passages | `<Author> ← AI` | Research-anchored content benefits from AI draft |
-| Code blocks (any language) | `AI verbatim` | Machine-default register is correct |
-| JSON / YAML / TOML output | `AI verbatim` | Mechanical data |
-| Tool reference tables | `AI verbatim` | Mechanical reference |
-| Shell command listings | `AI verbatim` | Mechanical |
-| Specification quotes (direct quotes from external specs) | `AI verbatim` if reproduced verbatim | Not authored; attribute to source |
+| Named author wrote the original passage | `Human-authored` / `<Author>` | Original source and author certification under the declared standard |
+| AI drafted; named human then made substantive edits | `AI-drafted, human-edited` / `<Author> ← AI` | AI draft provenance and actual human edit record |
+| Agent generated or rewrote the passage; no substantive human edit recorded | `AI verbatim` | Actual known provider/model/tool; unknown values explicitly unknown |
+| Another source is quoted | Preserve quotation and source attribution separately | Source identity and quotation boundaries; never assign the quote to the selected author |
+| Contribution cannot be resolved | Mark provenance unresolved; obtain source evidence before a human claim | Do not invent a category or certify editing from voice similarity |
 
-These are defaults, not laws. The author overrides when warranted — for instance, an author who wrote their own code samples blocks `Travis James` instead of `AI verbatim`.
+These rules apply equally to narrative, code, tables, bios and closing paragraphs.
+Evidence labels (`human_original`, `human_edited_ai`, `ai_generated`, `quoted`,
+`uncertain`) support ingestion; they are not five new published standard categories.
+For mixed passages, preserve span-level attribution instead of flattening the source.
 
 ---
 
@@ -46,6 +43,9 @@ See `docs/standards/authentic-digital-twin-content-standard-v2.md` for the full 
 ---
 
 ## Tier 1 annotation — eyebrow line format
+
+The named author and model below are format examples only. Substitute the selected
+profile and observed provenance; never inherit these identities or invent a model.
 
 The eyebrow appears on its own line, immediately before the block it annotates, separated from the preceding content by a blank line.
 
@@ -125,7 +125,7 @@ Tier 3 disclosure covers the entire session or document. No per-block annotation
 
 Avoid annotation clutter by skipping Tier 1 eyebrows in these positions:
 
-- **Article title and subtitle.** The author owns the title by default. If the title was AI-generated, declare it in the manifest only.
+- **Article title and subtitle.** Record actual title provenance in the manifest, including AI generation; title placement does not establish authorship.
 - **Inline `code` formatting** within a prose block. Inherits the prose block's category.
 - **Inline links and references** within a prose block. Inherits the prose block's category.
 - **Block quotes** that are quoted material from a third-party source. Attribute the source inline; the block inherits the surrounding prose's category for the surrounding commentary.
@@ -159,7 +159,8 @@ _— Travis James._
 Human-authored commentary on the code. Surfaces the trade-off.
 ```
 
-The pattern of returning to human voice after a verbatim code block is common — the code anchors the technical example; the prose around it carries the argument.
+This example assumes evidenced human authorship of both prose passages. If an agent
+writes them, their matching voice does not make the illustrated human labels valid.
 
 ---
 
@@ -167,8 +168,8 @@ The pattern of returning to human voice after a verbatim code block is common �
 
 The standard requires honest attribution. When the model or tool is genuinely uncertain:
 
-- Use the form `_— Travis James ← AI: model unknown via <tool>._` if the tool is known but the model is not.
-- Use the form `_— Travis James ← AI: model and tool unknown._` if neither is known.
+- For evidenced human edits, use `_— <Author> ← AI: model unknown via <tool>._` if the tool is known but the model is not.
+- For evidenced human edits, use `_— <Author> ← AI: model and tool unknown._` if neither is known. Without those edits, use the corresponding `AI verbatim` label.
 - In the manifest, mark the model and tool columns with `unknown` and add a footnote explaining when the draft was produced.
 
 Marking provenance as unknown is preferable to fabricating a model name. The integrity of the standard depends on the manifest being auditable.
@@ -202,13 +203,14 @@ The manifest is built incrementally as blocks are generated. At the end of the a
 
 ## Workflow: applying annotations during rewrite (Mode B)
 
-1. Read the existing article.
-2. For each existing block, classify it.
-3. For `AI verbatim` blocks: leave the content unchanged, add the eyebrow.
-4. For `<Author> ← AI` blocks: leave the content unchanged if it's already voice-correct; rewrite if not. Add the eyebrow.
-5. For `<Author>` blocks: rewrite if the existing content is in AI default voice, leave unchanged if it's already in author voice. Add the eyebrow.
-6. Insert the manifest at the article footer.
-7. Insert the "How to read this article" section near the top.
+1. Read the existing article and its source/contribution records under the selected profile.
+2. Classify each existing block from those records; preserve quotation attribution.
+3. Preserve blocks designated verbatim unchanged and retain their actual provenance.
+4. Rewrite only the requested blocks. Record that the rewrite was AI-generated;
+   do not inherit the input's human label or claim a later human edit that has not happened.
+5. Apply Tier 1 eyebrows and the footer manifest to the resulting contributions,
+   retaining the original and rewrite provenance separately.
+6. Insert the "How to read this article" section near the top.
 
 ---
 
@@ -218,13 +220,14 @@ The manifest is built incrementally as blocks are generated. At the end of the a
 
 - [ ] Every prose block has an eyebrow
 - [ ] Every code, JSON, table, and command block has an eyebrow
-- [ ] Every AI-involved eyebrow names provider, model, and tool
+- [ ] Every AI-involved eyebrow names known provider, model and tool, or explicitly records unknown values
 - [ ] The "How to read this article" section appears in the article top matter
 - [ ] The provenance manifest appears at the article footer
 - [ ] Definitions of the three categories are reproduced in the manifest
 - [ ] Every `<Author>` block has been passed through the rejection filter
 - [ ] No buzzword from the rejection list survives in a `<Author>` or `<Author> ← AI` block
 - [ ] The article declares the standard version (`v2`) in the top matter
+- [ ] Human-authored and human-edited claims have actual contribution evidence; profile voice matching is not that evidence
 
 **Tier 2 checklist (short-form posts and correspondence):**
 

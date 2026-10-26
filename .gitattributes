@@ -7,3 +7,6 @@
 *.gif binary
 *.webp binary
 *.pdf binary
+
+# Verification transcripts preserve exact command-output bytes and receipt hashes.
+.kbd-orchestrator/phases/*/verification/**/*.log -whitespace

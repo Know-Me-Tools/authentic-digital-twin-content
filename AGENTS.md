@@ -223,9 +223,10 @@ Project identity: `authentic-digital-twin-content`.
 
 Maintain the portable `authentic-digital-twin-content` skill: authorized author
 substrates, voice extraction, Generate/Rewrite/Bootstrap workflows, and auditable
-authorship disclosure. Future Rust CLI and MCP tools may automate ingestion,
-validation, and retrieval alongside the skill. No Cargo application exists yet;
-do not claim proposed commands or tools are implemented.
+authorship disclosure. The Rust workspace provides local multi-profile evidence
+administration and HTTP-only MCP alongside the skill, with a React 19 admin.
+Remote orchestration and graph capabilities require their own implementation and
+verification receipts; do not claim proposed integrations are operational.
 
 `CLAUDE.md` imports this file. These project-specific rules specialize the generic
 bootstrap above. Use them in Codex, Claude Code, OpenCode, Kimi Code, DeepSeek

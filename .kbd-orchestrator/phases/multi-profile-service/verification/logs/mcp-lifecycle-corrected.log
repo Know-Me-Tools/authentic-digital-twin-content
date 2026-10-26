@@ -1,0 +1,29 @@
+   Compiling adt-server v0.1.0 (/private/tmp/adt-multi-profile-service/crates/adt-server)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.83s
+     Running tests/service.rs (/Volumes/T7/rust/cargo-build/6a/db8ed46a10f941/debug/deps/service-1438d4ae08032832)
+
+running 2 tests
+ADT listening on 127.0.0.1:64824
+ADT listening on 127.0.0.1:64825
+ADT listening on 127.0.0.1:64825
+test real_service_adapter_capabilities_and_invalid_startup ... ok
+ADT listening on 127.0.0.1:64824
+test real_http_mcp_restart_isolation_and_revocation ... FAILED
+
+failures:
+
+---- real_http_mcp_restart_isolation_and_revocation stdout ----
+
+thread 'real_http_mcp_restart_isolation_and_revocation' (146612942) panicked at crates/adt-server/tests/service.rs:1017:9:
+assertion `left == right` failed
+  left: 401
+ right: 404
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    real_http_mcp_restart_isolation_and_revocation
+
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.19s
+
+error: test failed, to rerun pass `-p adt-server --test service`

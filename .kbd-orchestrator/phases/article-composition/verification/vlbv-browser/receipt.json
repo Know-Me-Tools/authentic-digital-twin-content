@@ -1,0 +1,13 @@
+{
+  "command": [
+    "/Users/gqadonis/.the-boss/commands/node",
+    "--test",
+    "tests/service/composition-browser.test.mjs"
+  ],
+  "started_at": "2026-10-27T09:58:49.190Z",
+  "finished_at": "2026-10-27T09:58:55.144Z",
+  "exit_code": 0,
+  "real_provider_calls": 0,
+  "production_changes": false,
+  "scenario": "P1 explicit grant and denied states, selected composition, evaluation/export, uncertainty and profile clearing"
+}

@@ -1,0 +1,43 @@
+{
+  "recorded_at": "2026-10-27T09:39:59.820Z",
+  "revision": 201,
+  "activePath": {
+    "phasePath": [
+      "article-composition"
+    ],
+    "phaseId": "article-composition",
+    "stageId": "execute",
+    "changeId": "article-composition",
+    "taskId": "2",
+    "commit": "dad77da6613959112997968c0959027f1b8c5940"
+  },
+  "task5": {
+    "id": "5",
+    "title": "5.1 Run the complete local boundary, independent review and bounded repairs; record verified limitations and preserve the deliverable.",
+    "sequence": 4,
+    "status": "in_progress",
+    "summary": null
+  },
+  "receipt": {
+    "id": "25f3fb1407b7c8d68faf8b3d413e3fa4635b4c60402cae4480e375024432addf",
+    "boundary": "task",
+    "edge": "before",
+    "subject": "article-composition/5",
+    "phaseId": "article-composition",
+    "changeId": "article-composition",
+    "taskId": "5",
+    "sourceRevision": 200,
+    "position": "article-composition › article-composition › 5",
+    "exactSignal": "Starting task 5 out of 5: 5.1 Run the complete local boundary, independent review and bounded repairs; record verified limitations and preserve the deliverable.",
+    "outcome": "pass",
+    "findings": [],
+    "repairedProjections": [],
+    "observedAt": "2026-10-27T09:39:57.911953Z"
+  },
+  "implementation_tasks": {
+    "2": "in_progress",
+    "3": "in_progress",
+    "4": "in_progress"
+  },
+  "verification_ran": false
+}

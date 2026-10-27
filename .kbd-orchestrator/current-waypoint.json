@@ -2,39 +2,39 @@
   "schemaVersion": "5",
   "generatedBy": "kbd-runtime",
   "projectionContractVersion": 2,
-  "sourceRevision": 170,
-  "derivedRevision": 170,
+  "sourceRevision": 202,
+  "derivedRevision": 202,
   "frontier": {
-    "464b5e51-b329-43fd-93b7-ba899d827cd0": 166,
+    "464b5e51-b329-43fd-93b7-ba899d827cd0": 198,
     "f480dc0e-b72c-4dda-88fc-06aeedbfa3f8": 4
   },
   "conflictCount": 0,
   "projectId": "fc7e5931-e8c0-49de-9cd6-5a491afe5fe7",
   "runId": "phase-3b-substrate-hardening-20261026T085321Z",
   "path": [
-    "article-workflow"
+    "article-composition"
   ],
   "phaseIds": [
-    "article-workflow"
+    "article-composition"
   ],
-  "activePhaseId": "article-workflow",
-  "activePhase": "article-workflow",
-  "phase": "article-workflow",
+  "activePhaseId": "article-composition",
+  "activePhase": "article-composition",
+  "phase": "article-composition",
   "parentPhase": null,
   "childPointer": null,
-  "change": null,
-  "currentTask": null,
+  "change": "article-composition",
+  "currentTask": "2",
   "status": "ready",
   "lifecycle": "ready",
-  "stageId": "reflect",
-  "stageStatus": "COMPLETE",
+  "stageId": "execute",
+  "stageStatus": "IN_PROGRESS",
   "completionMetric": "implementation",
   "implementationCompleted": 23,
-  "implementationTotal": 24,
+  "implementationTotal": 25,
   "planRevision": 1,
-  "revision": 170,
-  "exactNextCommand": "Prepare, import, evaluate and export attributable article drafts without live UAR",
-  "nextChange": null,
-  "nextTask": null,
-  "updatedAt": "2026-10-26T23:36:20.479901Z"
+  "revision": 202,
+  "exactNextCommand": "Implement bounded selected-evidence-only composition locally; live private inference remains gated",
+  "nextChange": "article-composition",
+  "nextTask": "2",
+  "updatedAt": "2026-10-27T10:05:14.035660Z"
 }

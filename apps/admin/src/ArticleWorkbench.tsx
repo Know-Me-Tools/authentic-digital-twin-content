@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { ApiError, dateLabel, readable } from './api.mts';
 import type { Api, Evidence, Profile } from './api.mts';
-import type { ArticleBrief, ArticleCitation, ArticleDraftInput, ArticleEvaluation, ArticleMetadata, ArticlePacket, ArticlePrepareInput } from './article-types.mts';
+import type { ArticleBrief, ArticleCitation, ArticleDraftInput, ArticleEvaluation, ArticleMetadata, ArticlePacket, ArticlePrepareInput, ArticleCompositionPreview } from './article-types.mts';
 
 type Props = { api: Api; profile: Profile; evidence: Evidence[]; onCorpusChange: () => void };
 const message = (error: unknown) => error instanceof Error ? error.message : 'The article request failed.';
@@ -16,7 +16,15 @@ export function ArticleWorkbench({ api, profile, evidence, onCorpusChange }: Pro
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [formVersion, setFormVersion] = useState(0);
+  const [composition, setComposition] = useState<ArticleCompositionPreview | null>(null);
+  const [compositionLoading, setCompositionLoading] = useState(false);
+  const [compositionProblem, setCompositionProblem] = useState('');
+  const [compositionUnknown, setCompositionUnknown] = useState(false);
+  const compositionRequest = useRef<{ key: string; id: string } | null>(null);
+  const dispatching = useRef(false);
   const controllers = useRef(new Set<AbortController>());
+  const articleId = packet?.metadata.id;
+  const articleRevision = packet?.metadata.revision;
   useEffect(() => {
     const pending = controllers.current;
     const controller = new AbortController(); pending.add(controller);
@@ -27,7 +35,25 @@ export function ArticleWorkbench({ api, profile, evidence, onCorpusChange }: Pro
     return () => { for (const item of pending) item.abort(); pending.clear(); };
   }, [api, profile.id]);
 
-  function clearPrivate() { setPacket(null); setEvaluation(null); setFormVersion(value => value + 1); }
+  useEffect(() => {
+    if (!articleId) return;
+    const controller = new AbortController(); controllers.current.add(controller);
+    setComposition(null); setCompositionProblem(''); setCompositionLoading(true);
+    api.articleComposition(profile.id, articleId, controller.signal).then(next => {
+      if (!controller.signal.aborted) setComposition(next);
+    }).catch(cause => {
+      if (!controller.signal.aborted) {
+        if (cause instanceof ApiError && [401, 403, 404, 409].includes(cause.status)) clearPrivate();
+        setCompositionProblem('Generation availability could not be read. Check status before sending a request.');
+      }
+    }).finally(() => {
+      controllers.current.delete(controller);
+      if (!controller.signal.aborted) setCompositionLoading(false);
+    });
+    return () => controller.abort();
+  }, [api, profile.id, articleId, articleRevision]);
+
+  function clearPrivate() { setPacket(null); setEvaluation(null); setComposition(null); setCompositionProblem(''); setCompositionUnknown(false); compositionRequest.current = null; setFormVersion(value => value + 1); }
   async function act(operation: (signal: AbortSignal) => Promise<void>) {
     const controller = new AbortController(); controllers.current.add(controller);
     setBusy(true); setError(''); setNotice('');
@@ -52,7 +78,7 @@ export function ArticleWorkbench({ api, profile, evidence, onCorpusChange }: Pro
     }
   }
   function receive(next: ArticlePacket) {
-    setPacket(next); setEvaluation(null);
+    setPacket(next); setEvaluation(null); setComposition(null); setCompositionUnknown(false);
     setArticles(current => [...current.filter(item => item.id !== next.metadata.id), next.metadata]);
   }
   async function prepare(input: ArticlePrepareInput) {
@@ -71,6 +97,44 @@ export function ArticleWorkbench({ api, profile, evidence, onCorpusChange }: Pro
       const next = await api.submitArticleDraft(profile.id, packet.metadata.id, input, signal);
       if (!signal.aborted) { receive(next); setNotice('Draft imported. Its provenance remains caller-reported; view the evaluation before export.'); }
     });
+  }
+  async function checkComposition() {
+    if (!packet) return;
+    await act(async signal => {
+      const next = await api.articleComposition(profile.id, packet.metadata.id, signal);
+      if (signal.aborted) return;
+      setComposition(next); setCompositionProblem('');
+      if (next.attempt) setCompositionUnknown(false);
+      if (next.attempt?.status === 'succeeded') {
+        const current = await api.article(profile.id, packet.metadata.id, signal);
+        if (!signal.aborted && current.metadata.revision !== packet.metadata.revision) receive(current);
+      }
+    });
+  }
+  async function compose() {
+    if (!packet || !composition?.available || !composition.request_sha256 || busy || dispatching.current || compositionUnknown) return;
+    const preview = composition;
+    const key = `${preview.expected_version}:${preview.expected_revision}:${preview.request_sha256}`;
+    if (compositionRequest.current?.key !== key) compositionRequest.current = { key, id: crypto.randomUUID() };
+    const requestId = compositionRequest.current.id;
+    dispatching.current = true; setCompositionUnknown(true); setCompositionProblem('');
+    try {
+      await act(async signal => {
+        try {
+          const next = await api.composeArticle(profile.id, packet.metadata.id, { expected_version: preview.expected_version, expected_revision: preview.expected_revision, request_sha256: preview.request_sha256!, request_id: requestId }, signal);
+          if (!signal.aborted) { receive(next); setNotice('AI draft generated. Review its sources, artifact and evaluation before accepting its voice.'); }
+        } catch (cause) {
+          if (!signal.aborted) {
+            try {
+              const next = await api.articleComposition(profile.id, packet.metadata.id, signal);
+              if (!signal.aborted) { setComposition(next); if (next.attempt) setCompositionUnknown(false); }
+            } catch { /* Keep the request blocked until its durable outcome is known. */ }
+            if (!signal.aborted) setCompositionProblem('The generation response was not confirmed. Check its saved status before another request.');
+          }
+          throw cause;
+        }
+      });
+    } finally { dispatching.current = false; }
   }
   async function evaluate() {
     if (!packet) return;
@@ -95,16 +159,35 @@ export function ArticleWorkbench({ api, profile, evidence, onCorpusChange }: Pro
   }
   return <section className="panel article-workbench" aria-labelledby="article-title" aria-busy={busy || loading}>
     <div className="section-heading"><div><p className="eyebrow">From evidence to a usable article</p><h2 id="article-title">Article workbench</h2></div><button className="quiet" disabled={busy} onClick={onCorpusChange}>Refresh articles and corpus</button></div>
-    <p className="muted article-intro">Prepare a writing packet, bring in your draft, and review its sources and usable result. This local workflow does not call a generator or publish anything.</p>
+    <p className="muted article-intro">Prepare a writing packet, generate with an approved destination or bring in a draft, then review its sources and usable result. Nothing is published here.</p>
     {error && <p className="error" role="alert">{error}</p>}
     {notice && <p className="notice" role="status">{notice}</p>}
     <details className="article-step" open={!packet}><summary>1. Prepare a writing packet</summary><BriefForm key={formVersion} profile={profile} evidence={evidence} busy={busy || loading} onPrepare={prepare} /></details>
     {loading ? <p role="status" className="field-help">Loading article records…</p> : <div className="article-records"><h3>Saved articles</h3>{!articles.length ? <p className="field-help">No article packets yet.</p> : <ul>{articles.map(item => <li key={item.id}><button className="quiet" disabled={busy || item.status === 'invalidated'} onClick={() => void open(item.id)} aria-label={`Open article ${item.id}`}>Corpus v{item.profile_version} · revision {item.revision} · {readable(item.status)} · {dateLabel(item.updated_at)}</button>{item.status === 'invalidated' && <span className="field-help">Source corpus changed; prepare a new packet.</span>}</li>)}</ul>}</div>}
     {packet && <>
       <PacketView packet={packet} />
-      <details className="article-step" open><summary>2. Import or revise the draft</summary><DraftForm key={`${packet.metadata.id}:${packet.metadata.revision}`} packet={packet} busy={busy} onSubmit={submit} /></details>
+      <CompositionView packet={packet} preview={composition} loading={compositionLoading} busy={busy} unknown={compositionUnknown} problem={compositionProblem} onGenerate={compose} onCheck={checkComposition} />
+      <details className="article-step" open><summary>2. Import or revise the draft</summary><DraftForm key={`${packet.metadata.id}:${packet.metadata.revision}`} packet={packet} busy={busy || compositionUnknown || ['pending', 'uncertain'].includes((composition?.attempt || packet.composition_attempt)?.status || '')} onSubmit={submit} /></details>
       {packet.draft && <section className="article-step" aria-labelledby="article-review-title"><h3 id="article-review-title">3. Review and export</h3><p className="field-help">Checks describe this draft and corpus. They cannot establish factual truth, authentic voice, or production readiness.</p><div className="actions"><button className="secondary" onClick={() => void evaluate()} disabled={busy}>View draft evaluation</button><button className="secondary" onClick={() => void download('markdown')} disabled={busy}>Download Markdown</button><button className="quiet" onClick={() => void download('manifest')} disabled={busy}>Download provenance manifest</button></div>{evaluation && <EvaluationView evaluation={evaluation} />}</section>}
     </>}
+  </section>;
+}
+
+function CompositionView({ packet, preview, loading, busy, unknown, problem, onGenerate, onCheck }: { packet: ArticlePacket; preview: ArticleCompositionPreview | null; loading: boolean; busy: boolean; unknown: boolean; problem: string; onGenerate: () => Promise<void>; onCheck: () => Promise<void> }) {
+  const attempt = preview?.attempt || packet.composition_attempt;
+  const unresolved = unknown || attempt?.status === 'pending' || attempt?.status === 'uncertain';
+  return <section className="article-step article-composition" aria-labelledby="composition-title" aria-busy={loading || busy}>
+    <div className="section-heading"><h3 id="composition-title">Generate with selected evidence</h3><button className="quiet" disabled={busy || loading} onClick={() => void onCheck()}>Check generation status</button></div>
+    {loading ? <p role="status" className="field-help">Reading generation availability…</p> : preview && <p className="field-help">{preview.reason}</p>}
+    {problem && <p className="error" role="alert">{problem}</p>}
+    {preview?.destination && <>
+      <dl><dt>Destination</dt><dd>{preview.destination}</dd><dt>Provider / model</dt><dd>{preview.provider} / {preview.model}</dd><dt>Retention scope</dt><dd>{preview.retention_scope}</dd><dt>Selected evidence</dt><dd>{packet.excerpts.length} passages · {packet.coverage.selected_original_words} original words</dd><dt>Request hash</dt><dd><code>{preview.request_sha256}</code></dd></dl>
+      <p className="field-help">Generate once sends this brief and the selected passages to the destination above. Held-out samples and other profiles are excluded. The configured permission and retention scope must cover this request.</p>
+      {preview.request && <details><summary>Review the exact generation request</summary><pre>{JSON.stringify(preview.request, null, 2)}</pre></details>}
+    </>}
+    {attempt && <div className="composition-attempt"><p className="field-help">Saved attempt: <strong>{readable(attempt.status)}</strong> · {dateLabel(attempt.updated_at)}</p><p className="field-help">Request <code>{attempt.request_id}</code></p></div>}
+    {unresolved && <p className="notice" role="status">Generation is pending or its outcome is uncertain. Another request and draft replacement are blocked. Check the saved status; do not resend blindly.</p>}
+    <div className="actions"><button className="primary" disabled={busy || loading || !preview?.available || !preview.request_sha256 || unresolved} onClick={() => void onGenerate()}>{busy && unknown ? 'Generating…' : 'Generate once'}</button><span className="field-help">AI-generated output still needs artifact checks and your voice review.</span></div>
   </section>;
 }
 

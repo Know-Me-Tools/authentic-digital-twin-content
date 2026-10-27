@@ -89,9 +89,11 @@ export function EvidenceForm({ onSave, onCancel, busy }: { onSave: (input: Evide
         <div className="check-grid" role="group" aria-label="Permitted uses">
           <label className="check"><input type="checkbox" name="allowed_uses" aria-label="Voice analysis" value="voice_analysis" /><span>Voice analysis</span></label>
           <label className="check"><input type="checkbox" name="allowed_uses" aria-label="Content generation" value="generation" /><span>Content generation</span></label>
+          <label className="check"><input type="checkbox" name="allowed_uses" aria-label="External generation" value="external_generation" /><span>External generation</span></label>
+          <label className="check"><input type="checkbox" name="allowed_uses" aria-label="Remote retention" value="remote_retention" /><span>Remote retention</span></label>
           <label className="check"><input type="checkbox" name="allowed_uses" aria-label="Remote projection" value="remote_projection" /><span>Remote projection</span></label>
         </div>
-        <p className="field-help">Permission alone does not transfer evidence or enable an external service.</p>
+        <p className="field-help">Select external generation and remote retention only when the author authorized the destination and retention terms. Record that scope in Authorization basis. These choices do not transfer evidence or grant access to any destination; a matching operator grant is also required.</p>
         <label className="check"><input name="consent" type="checkbox" aria-label="I confirm that collection and the selected uses are authorized for this profile." required /><span>I confirm that collection and the selected uses are authorized for this profile.</span></label>
       </div>
       {error && <p className="error" role="alert">{error}</p>}

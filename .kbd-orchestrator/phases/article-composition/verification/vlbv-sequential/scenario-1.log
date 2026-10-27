@@ -1,0 +1,9 @@
+
+running 1 test
+test selected_composition_evaluation_export_and_exact_replay_survive_restart ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 1.16s
+
+ADT listening on 127.0.0.1:50157
+ADT listening on 127.0.0.1:50157
+ADT listening on 127.0.0.1:50157

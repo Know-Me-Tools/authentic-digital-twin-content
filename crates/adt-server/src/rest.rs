@@ -15,6 +15,7 @@ use crate::{AppState, core_call, error, start_rebuild};
 pub(crate) fn routes() -> Router<AppState> {
     Router::new()
         .merge(crate::article::routes())
+        .merge(crate::composition::routes())
         .route("/api/service-discovery", get(crate::discovery::inspect))
         .route(
             "/api/v1/profiles/{profile}/external-operations",

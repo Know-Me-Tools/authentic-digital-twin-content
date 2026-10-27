@@ -73,3 +73,21 @@ User needs the twin for articles while live UAR qualification remains pending. A
 ## 2026-10-26 — Article workflow boundary
 
 Article generation remains in an explicitly authorized writing context. Service stores attributable packets, imported drafts and separate descriptive evaluation. It never exposes held-out excerpts in article outputs or equates operator-entered artifact status with independent execution.
+
+## 2026-10-27 — Bounded article composition
+
+The operator explicitly authorized the article-composition phase and its local
+implementation after the initial lifecycle denial. Add an optional stateless
+composition call to the existing article workflow, disabled by default and bound
+to one principal/profile and qualified destination. This is a composition adapter,
+not another agent orchestrator: UAR team execution remains separate. Existing
+shared agents have unqualified tool/KB/memory access for this selected-evidence
+use case and are not changed or silently reused. Endpoint compatibility and live
+private transmission remain separate gates.
+
+Only the selected original excerpts and brief enter the outbound request. Host
+code executes no model tools, retrieval or generated artifact commands. Durable
+metadata-only attempt history survives payload invalidation to preserve unknown
+outcome receipts; all private derived content still clears on corpus mutation.
+Preview hashes and version checks bind the user's action to the reviewed request,
+while a returned model's text cannot certify human authorship or artifact success.

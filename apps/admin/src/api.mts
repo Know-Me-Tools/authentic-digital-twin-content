@@ -1,4 +1,4 @@
-import type { ArticlePrepareInput, ArticleDraftInput, ArticlePacket, ArticleMetadata, ArticleEvaluation, ArticleExport } from './article-types.mts';
+import type { ArticlePrepareInput, ArticleDraftInput, ArticlePacket, ArticleMetadata, ArticleEvaluation, ArticleExport, ArticleCompositionPreview, ArticleComposeInput } from './article-types.mts';
 
 export type Authorship = 'human_original' | 'human_edited_ai' | 'ai_generated' | 'quoted' | 'uncertain';
 export interface Profile { id: string; tenant_id: string; name: string; description: string; version: number; created_at: string }
@@ -70,6 +70,8 @@ export function createApi(token: string) {
     articles: (id: string, signal?: AbortSignal) => request<{ articles: ArticleMetadata[] }>(`${scoped(id)}/articles`, { signal }),
     prepareArticle: (id: string, input: ArticlePrepareInput, signal?: AbortSignal) => request<ArticlePacket>(`${scoped(id)}/articles`, { method: 'POST', body: JSON.stringify(input), signal }),
     article: (id: string, articleId: string, signal?: AbortSignal) => request<ArticlePacket>(`${scoped(id)}/articles/${encodeURIComponent(articleId)}`, { signal }),
+    articleComposition: (id: string, articleId: string, signal?: AbortSignal) => request<ArticleCompositionPreview>(`${scoped(id)}/articles/${encodeURIComponent(articleId)}/composition`, { signal }),
+    composeArticle: (id: string, articleId: string, input: ArticleComposeInput, signal?: AbortSignal) => request<ArticlePacket>(`${scoped(id)}/articles/${encodeURIComponent(articleId)}/compose`, { method: 'POST', body: JSON.stringify(input), signal }),
     submitArticleDraft: (id: string, articleId: string, input: ArticleDraftInput, signal?: AbortSignal) => request<ArticlePacket>(`${scoped(id)}/articles/${encodeURIComponent(articleId)}/draft`, { method: 'POST', body: JSON.stringify(input), signal }),
     articleEvaluation: (id: string, articleId: string, signal?: AbortSignal) => request<ArticleEvaluation>(`${scoped(id)}/articles/${encodeURIComponent(articleId)}/evaluation`, { signal }),
     exportArticle: (id: string, articleId: string, signal?: AbortSignal) => request<ArticleExport>(`${scoped(id)}/articles/${encodeURIComponent(articleId)}/export`, { signal }),

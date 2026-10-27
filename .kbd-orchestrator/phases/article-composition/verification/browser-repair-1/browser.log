@@ -1,0 +1,26 @@
+✖ AC-05: selected-evidence composition, export and uncertain outcome in real admin (4267.454291ms)
+ℹ Composition failure captures: /private/tmp/adt-multi-profile-service/.kbd-orchestrator/phases/article-composition/verification/browser-repair-1/captures
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4619.323542
+
+✖ failing tests:
+
+test at tests/service/composition-browser.test.mjs:26:1
+✖ AC-05: selected-evidence composition, export and uncertain outcome in real admin (4267.454291ms)
+  AssertionError [ERR_ASSERTION]: keyboard focus visible
+      at TestContext.<anonymous> (file:///private/tmp/adt-multi-profile-service/tests/service/composition-browser.test.mjs:160:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'none',
+    expected: 'none',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }

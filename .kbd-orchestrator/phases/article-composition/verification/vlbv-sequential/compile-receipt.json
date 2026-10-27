@@ -1,0 +1,17 @@
+{
+  "command": [
+    "cargo",
+    "test",
+    "-p",
+    "adt-server",
+    "--test",
+    "composition",
+    "--no-run",
+    "--message-format",
+    "json"
+  ],
+  "started_at": "2026-10-27T09:58:11.408Z",
+  "finished_at": "2026-10-27T09:58:16.335Z",
+  "exit_code": 0,
+  "binary": "/Volumes/T7/rust/cargo-build/6a/db8ed46a10f941/debug/deps/composition-5644450c49ec44f4"
+}

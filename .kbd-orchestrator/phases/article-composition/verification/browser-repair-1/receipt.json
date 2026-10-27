@@ -1,0 +1,13 @@
+{
+  "started_at": "2026-10-27T09:46:56.321Z",
+  "finished_at": "2026-10-27T09:47:00.991Z",
+  "command": [
+    "/Users/gqadonis/.the-boss/commands/node",
+    "--test",
+    "tests/service/composition-browser.test.mjs"
+  ],
+  "exit_code": 1,
+  "production_changes": false,
+  "repair": "Wait for refreshed source choice before filling brief",
+  "real_provider_calls": 0
+}

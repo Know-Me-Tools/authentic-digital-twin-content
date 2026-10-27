@@ -1,0 +1,40 @@
+# Frozen composition implementation contract
+
+Scope: host-owned, optional stateless Chat Completions composition, not a UAR agent or replacement orchestration architecture. No shared service mutation or live private dispatch in this phase. Existing UAR1.0 endpoints remain unqualified. Actual endpoint compatibility and operator destination authorization remain required for live use. Default disabled. No new dependencies.
+
+## Core
+
+Own crates/adt-core/src/article.rs plus core integration tests. Add bounded metadata-only composition attempt history on ArticleRecord, outside ArticlePayload, with serde(default); old stores remain readable. ArticlePacket gets optional composition_attempt and export manifest gets optional composition_attempt. Existing invalidate_articles clears private ArticlePayload; retained attempt metadata has no source, request, response or draft bodies. Invalidated articles cannot redispatch; retained history preserves audit and unresolved-outcome visibility without granting new execution authority. Store API names frozen below; agent may finalize exact types and report immediately before transport consumes.
+
+- ArticleCompositionStartInput { expected_version:u64, expected_revision:u64, request_id:String, request_sha256:String, destination_sha256:String }.
+- ArticleCompositionAttempt { request_id, request_sha256, destination_sha256, profile_version, article_revision, status: pending|succeeded|failed|uncertain, created_at, updated_at, response_sha256:Option<String>, draft_sha256:Option<String> }. No source/prompt/response body or upstream error text.
+- article_composition_packet(principal,profile,article) -> ArticlePacket: current scoped packet plus every selected source must still be active/eligible and permit generation, external_generation and remote_retention. Preparation itself still only needs existing local permissions.
+- begin_article_composition(principal,profile,article,&StartInput) -> (ArticleCompositionAttempt,bool): true only first dispatch; atomically checks current version/revision, permissions and same-ID hash identity. A pending/uncertain attempt blocks new requests. Same request ID never dispatches twice. Completed previous attempt may allow new request only after article revision advances. Exact details must preserve no replay after uncertain outcome and no lost retry identity when payload replaced.
+- finish_article_composition(principal,profile,article,request_id,&ArticleDraftInput,response_sha256) -> ArticlePacket: validates same live pending attempt/current revision/permissions and draft/citations; commits draft/evaluation and succeeded receipt atomically using existing behavior. Model-provided authorship/verification never trusted by host.
+- fail_article_composition(principal,profile,article,request_id,uncertain:bool) -> attempt: pending attempt terminal metadata only. If invalidated, cannot resurrect payload.
+- Manual draft submission while pending/uncertain composition must not clear attempt or permit redispatch. Ordinary existing import preserved outside outstanding attempt.
+
+If ambiguity about durable multiple request IDs exists, keep bounded attempt history of metadata on ArticleRecord rather than overwrite IDs. Reject reuse of a prior request ID with different hash. No automatic retry/reconcile inference, including restart.
+
+## Transport
+
+Own crates/adt-server and new adapter composition module plus adapter lib export. No shared edits to core or admin. ServerConfig optional composition with default disabled; explicit per tenant_id/subject/profile_id grant. Config includes endpoint, provider label, model, optional credential_env, qualification_receipt, retention_scope, explicit authorization receipt, max_completion_tokens and HttpPolicy. HTTPS production; SyntheticLoopback test fixtures only. Config validation does not read env or connect. Credentials resolved only after authorization, preview hash and eligibility checks. Expose only configured/request metadata to authenticated scoped REST.
+
+GET /api/v1/profiles/{profile}/articles/{article}/composition -> preview:
+{ available:boolean, reason:string, expected_version:number, expected_revision:number, provider:string|null, model:string|null, destination:string|null, retention_scope:string|null, request_sha256:string|null, request:object|null, attempt:ArticleCompositionAttempt|null }.
+
+POST same article /compose input {expected_version,expected_revision,request_sha256,request_id} -> ArticlePacket on success. Disabled/ungranted execution makes zero outbound calls. Recompute preview and hash binding (request + endpoint/provider/model/qualification/authorization/retention), fence before dispatch. No browser-supplied endpoint, model or prompt override.
+
+Build exact payload from brief and selected excerpts only (not entire ArticlePacket: draft, holdout, other sources and evaluation omitted), system composition directions and explicit incomplete-evidence warning. POST chat/completions relative to configured /v1 endpoint, n1, streamfalse, tool_choice none, no tools, response_format json_object, max_completion_tokens cap, storefalse. No automatic retries/redirects/proxies, bounded transport reused. Host never executes tools, retrieves KB or opens session/memory. This proves client behavior, not arbitrary provider compliance; operator qualification remains necessary.
+
+Decode response one choice, finish_reason stop, assistant text only; refuse tool_calls/function_call/refusal/incomplete output. JSON candidate fields only opening,mechanism,conclusion,citations,artifact:{description,content,use_instructions,expected_result}. Host supplies expected versions, AiGenerated provenance(provider configured, model actual bounded response model, tool adt-stateless-composer), artifact verification NotRun. No model ability to report a passed artifact check or human approval. Response hash and observed model provenance retained. Failed/timeout/disconnected response conservatively uncertain after dispatch, no retry. Successful response whose source changed is discarded and cannot save draft. Peer bodies excluded from errors/logs/replay.
+
+Preview exposes exact content and destination but is not permission itself. All transport remains REST; MCP still HTTP streaming metadata-only. No source text enters MCP. Existing generation adapter and discovery behavior unchanged.
+
+## Admin
+
+Own apps/admin and tests/service/composition-browser.test.mjs. Respect UI protocol. Add optional composition section to ArticleWorkbench between packet and import. Preview destination/model/retention and selected count, request hash; explicit Generate once button only available when grant/permissions allow. Capability unavailable is clear; no source permission auto-grant UI. The evidence form may expose explicit initially unchecked external_generation and remote_retention checkboxes; these are deliberate source-use assertions, not destination grants, and changing evidence follows existing version/invalidation behavior. After click await response, update packet then existing evaluation/export. Unknown outcome show persisted attempt and instruct inspect rather than blind retry. Keep request_id stable per attempted request, survive reload by using persisted status; no token localStorage. Profile change/corpus refresh clears private UI. Manual import remains supported. No unsolicited new service configuration UI.
+
+## Exit
+
+After entire production set complete, one bounded real Axum/filesystem HTTP synthetic provider flow: create synthetic profiles, separate training/holdout, preview exact packet, compose to captured request -> structured candidate, evaluate/export, restart and no duplicate dispatch, wrongtenant/profile/stalehash/revocation fences, disabled/no-grant/missing-permission zero requests, tool/length/refusal rejection, uncertain no retry. Built React browser exercises new workflow and existing paths. This is local integration proof, not real LLM composition/quality. No private evidence transmitted, no credentials loaded from existing services. Use current adopted article phase checks and narrow new checks; one integrator Cargo writer.

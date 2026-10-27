@@ -82,7 +82,46 @@ pub struct ArticlePacket {
     pub coverage: ArticleCoverage,
     pub warnings: Vec<String>,
     pub draft: Option<ArticleDraft>,
+    #[serde(default)]
+    pub composition_attempt: Option<ArticleCompositionAttempt>,
 }
+
+#[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+pub enum ArticleCompositionStatus {
+    Pending,
+    Succeeded,
+    Failed,
+    Uncertain,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+pub struct ArticleCompositionStartInput {
+    pub expected_version: u64,
+    pub expected_revision: u64,
+    pub request_id: String,
+    pub request_sha256: String,
+    pub destination_sha256: String,
+}
+
+/// Retained request identity and outcome only; never prompt or response bodies.
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+pub struct ArticleCompositionAttempt {
+    pub request_id: String,
+    pub request_sha256: String,
+    pub destination_sha256: String,
+    pub profile_version: u64,
+    pub article_revision: u64,
+    pub status: ArticleCompositionStatus,
+    pub created_at: String,
+    pub updated_at: String,
+    pub response_sha256: Option<String>,
+    pub draft_sha256: Option<String>,
+}
+
+const MAX_COMPOSITION_ATTEMPTS: usize = 16;
 
 #[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
@@ -222,6 +261,8 @@ pub struct ArticleExportManifest {
     pub evaluation_status: String,
     pub human_voice_verdict: String,
     pub limitations: Vec<String>,
+    #[serde(default)]
+    pub composition_attempt: Option<ArticleCompositionAttempt>,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
@@ -235,6 +276,8 @@ pub struct ArticleExport {
 pub(crate) struct ArticleRecord {
     metadata: ArticleMetadata,
     payload: Option<ArticlePayload>,
+    #[serde(default)]
+    composition_attempts: Vec<ArticleCompositionAttempt>,
 }
 
 #[derive(Clone, Serialize, Deserialize)]
@@ -329,6 +372,7 @@ impl Store {
                     draft: None,
                     evaluation: None,
                 }),
+                composition_attempts: Vec::new(),
             };
             let packet = packet(&record)?;
             state.articles.insert(record.metadata.id.clone(), record);
@@ -388,35 +432,189 @@ impl Store {
         validate_draft(input)?;
         self.transact(|state| {
             let record = current_article(state, principal, profile_id, article_id)?;
-            if input.expected_version != record.metadata.profile_version
-                || input.expected_revision != record.metadata.revision
+            if record
+                .composition_attempts
+                .iter()
+                .any(composition_outstanding)
             {
                 return Err(Error::Conflict);
             }
-            let payload = record.payload.as_ref().ok_or(Error::Conflict)?;
-            validate_citations(input, &payload.excerpts)?;
-            let revision = record
-                .metadata
-                .revision
-                .checked_add(1)
-                .ok_or(Error::Storage)?;
-            let draft = ArticleDraft {
-                revision,
-                sha256: json_hash(input)?,
-                imported_at: now(),
-                input: input.clone(),
+            commit_draft(state, principal, profile_id, article_id, input)
+        })
+    }
+
+    pub fn article_composition_packet(
+        &self,
+        principal: &Principal,
+        profile_id: &str,
+        article_id: &str,
+    ) -> Result<ArticlePacket> {
+        let state = self.state()?;
+        let record = current_article(&state, principal, profile_id, article_id)?;
+        composition_sources_allowed(&state, record)?;
+        packet(record)
+    }
+
+    /// Reserve the sole dispatch for a request before the host contacts a provider.
+    pub fn begin_article_composition(
+        &self,
+        principal: &Principal,
+        profile_id: &str,
+        article_id: &str,
+        input: &ArticleCompositionStartInput,
+    ) -> Result<(ArticleCompositionAttempt, bool)> {
+        validate_composition_input(input)?;
+        self.transact(|state| {
+            let record = current_article(state, principal, profile_id, article_id)?;
+            composition_sources_allowed(state, record)?;
+            if let Some(attempt) = record
+                .composition_attempts
+                .iter()
+                .find(|attempt| attempt.request_id == input.request_id)
+            {
+                if attempt.request_sha256 != input.request_sha256
+                    || attempt.destination_sha256 != input.destination_sha256
+                    || attempt.profile_version != input.expected_version
+                    || attempt.article_revision != input.expected_revision
+                {
+                    return Err(Error::Conflict);
+                }
+                return Ok((attempt.clone(), false));
+            }
+            if input.expected_version != record.metadata.profile_version
+                || input.expected_revision != record.metadata.revision
+                || record
+                    .composition_attempts
+                    .iter()
+                    .any(composition_outstanding)
+                || record
+                    .composition_attempts
+                    .last()
+                    .is_some_and(|attempt| attempt.article_revision >= record.metadata.revision)
+            {
+                return Err(Error::Conflict);
+            }
+            if record.composition_attempts.len() >= MAX_COMPOSITION_ATTEMPTS {
+                return Err(Error::Validation(
+                    "Article composition attempt limit reached",
+                ));
+            }
+            let timestamp = now();
+            let attempt = ArticleCompositionAttempt {
+                request_id: input.request_id.clone(),
+                request_sha256: input.request_sha256.clone(),
+                destination_sha256: input.destination_sha256.clone(),
+                profile_version: input.expected_version,
+                article_revision: input.expected_revision,
+                status: ArticleCompositionStatus::Pending,
+                created_at: timestamp.clone(),
+                updated_at: timestamp,
+                response_sha256: None,
+                draft_sha256: None,
             };
-            let evaluation = evaluate(state, record, &draft)?;
+            state
+                .articles
+                .get_mut(article_id)
+                .ok_or(Error::NotFound)?
+                .composition_attempts
+                .push(attempt.clone());
+            Ok((attempt, true))
+        })
+    }
+
+    /// Atomically bind a host-observed response to a current draft and evaluation.
+    pub fn finish_article_composition(
+        &self,
+        principal: &Principal,
+        profile_id: &str,
+        article_id: &str,
+        request_id: &str,
+        input: &ArticleDraftInput,
+        response_sha256: &str,
+    ) -> Result<ArticlePacket> {
+        validate_draft(input)?;
+        validate_digest(response_sha256)?;
+        if input.provenance.authorship != ArticleAuthorship::AiGenerated
+            || input.provenance.tool.as_deref() != Some("adt-stateless-composer")
+            || input.provenance.provider.is_none()
+            || input.provenance.model.is_none()
+            || input.artifact.verification.status != ArticleVerificationStatus::NotRun
+        {
+            return Err(Error::Validation(
+                "Composition requires observed AI provenance and unexecuted artifact status",
+            ));
+        }
+        self.transact(|state| {
+            let record = current_article(state, principal, profile_id, article_id)?;
+            composition_sources_allowed(state, record)?;
+            let attempt = record
+                .composition_attempts
+                .iter()
+                .find(|attempt| attempt.request_id == request_id)
+                .ok_or(Error::NotFound)?;
+            if attempt.profile_version != input.expected_version
+                || attempt.article_revision != input.expected_revision
+            {
+                return Err(Error::Conflict);
+            }
+            if attempt.status == ArticleCompositionStatus::Succeeded {
+                if attempt.response_sha256.as_deref() == Some(response_sha256)
+                    && attempt.draft_sha256.as_ref() == Some(&json_hash(input)?)
+                    && record.metadata.draft_sha256 == attempt.draft_sha256
+                {
+                    return packet(record);
+                }
+                return Err(Error::Conflict);
+            }
+            if attempt.status != ArticleCompositionStatus::Pending {
+                return Err(Error::Conflict);
+            }
+            commit_draft(state, principal, profile_id, article_id, input)?;
             let record = state.articles.get_mut(article_id).ok_or(Error::NotFound)?;
-            record.metadata.revision = revision;
-            record.metadata.status = ArticleStatus::Drafted;
-            record.metadata.updated_at = draft.imported_at.clone();
-            record.metadata.draft_sha256 = Some(draft.sha256.clone());
-            let payload = record.payload.as_mut().ok_or(Error::Conflict)?;
-            // A revision replaces the old draft and its evaluation together; no payload history.
-            payload.draft = Some(draft);
-            payload.evaluation = Some(evaluation);
+            let attempt = record
+                .composition_attempts
+                .iter_mut()
+                .find(|attempt| attempt.request_id == request_id)
+                .ok_or(Error::NotFound)?;
+            attempt.status = ArticleCompositionStatus::Succeeded;
+            attempt.updated_at = now();
+            attempt.response_sha256 = Some(response_sha256.into());
+            attempt.draft_sha256 = record.metadata.draft_sha256.clone();
             packet(record)
+        })
+    }
+
+    /// Record failure metadata even after invalidation without restoring payloads.
+    pub fn fail_article_composition(
+        &self,
+        principal: &Principal,
+        profile_id: &str,
+        article_id: &str,
+        request_id: &str,
+        uncertain: bool,
+    ) -> Result<ArticleCompositionAttempt> {
+        self.transact(|state| {
+            authorize_article(state, principal, profile_id, article_id)?;
+            let record = state.articles.get_mut(article_id).ok_or(Error::NotFound)?;
+            let attempt = record
+                .composition_attempts
+                .iter_mut()
+                .find(|attempt| attempt.request_id == request_id)
+                .ok_or(Error::NotFound)?;
+            let status = if uncertain {
+                ArticleCompositionStatus::Uncertain
+            } else {
+                ArticleCompositionStatus::Failed
+            };
+            if attempt.status == status {
+                return Ok(attempt.clone());
+            }
+            if attempt.status != ArticleCompositionStatus::Pending {
+                return Err(Error::Conflict);
+            }
+            attempt.status = status;
+            attempt.updated_at = now();
+            Ok(attempt.clone())
         })
     }
 
@@ -446,7 +644,14 @@ impl Store {
         let draft = payload.draft.as_ref().ok_or(Error::NotFound)?;
         let evaluation = payload.evaluation.as_ref().ok_or(Error::NotFound)?;
         let input = &draft.input;
+        let composition = record.composition_attempts.iter().rev().find(|attempt| {
+            attempt.status == ArticleCompositionStatus::Succeeded
+                && attempt.draft_sha256.as_ref() == Some(&draft.sha256)
+        });
         let disclosure = match input.provenance.authorship {
+            ArticleAuthorship::AiGenerated if composition.is_some() => {
+                "AI-generated draft composed through the configured host adapter; no human authorship or voice approval established."
+            }
             ArticleAuthorship::AiGenerated => {
                 "AI-generated draft imported by the operator; no human authorship or voice approval established."
             }
@@ -476,16 +681,126 @@ impl Store {
                 corpus_sha256: payload.corpus_sha256.clone(),
                 draft_sha256: draft.sha256.clone(),
                 provenance: input.provenance.clone(),
-                provenance_basis: "caller_reported".into(),
+                provenance_basis: if composition.is_some() {
+                    "host_observed_composition"
+                } else {
+                    "caller_reported"
+                }
+                .into(),
                 citations: input.citations.clone(),
                 artifact_verification: input.artifact.verification.clone(),
                 artifact_verification_basis: "operator_reported_not_executed".into(),
                 evaluation_status: evaluation.status.clone(),
                 human_voice_verdict: "pending".into(),
                 limitations: limitations(),
+                composition_attempt: record.composition_attempts.last().cloned(),
             },
         })
     }
+}
+
+fn commit_draft(
+    state: &mut State,
+    principal: &Principal,
+    profile_id: &str,
+    article_id: &str,
+    input: &ArticleDraftInput,
+) -> Result<ArticlePacket> {
+    let record = current_article(state, principal, profile_id, article_id)?;
+    if input.expected_version != record.metadata.profile_version
+        || input.expected_revision != record.metadata.revision
+    {
+        return Err(Error::Conflict);
+    }
+    let payload = record.payload.as_ref().ok_or(Error::Conflict)?;
+    validate_citations(input, &payload.excerpts)?;
+    let revision = record
+        .metadata
+        .revision
+        .checked_add(1)
+        .ok_or(Error::Storage)?;
+    let draft = ArticleDraft {
+        revision,
+        sha256: json_hash(input)?,
+        imported_at: now(),
+        input: input.clone(),
+    };
+    let evaluation = evaluate(state, record, &draft)?;
+    let record = state.articles.get_mut(article_id).ok_or(Error::NotFound)?;
+    record.metadata.revision = revision;
+    record.metadata.status = ArticleStatus::Drafted;
+    record.metadata.updated_at = draft.imported_at.clone();
+    record.metadata.draft_sha256 = Some(draft.sha256.clone());
+    let payload = record.payload.as_mut().ok_or(Error::Conflict)?;
+    // A revision replaces the old draft and its evaluation together; no payload history.
+    payload.draft = Some(draft);
+    payload.evaluation = Some(evaluation);
+    packet(record)
+}
+
+fn composition_outstanding(attempt: &ArticleCompositionAttempt) -> bool {
+    matches!(
+        attempt.status,
+        ArticleCompositionStatus::Pending | ArticleCompositionStatus::Uncertain
+    )
+}
+
+fn composition_sources_allowed(state: &State, record: &ArticleRecord) -> Result<()> {
+    let payload = record.payload.as_ref().ok_or(Error::Conflict)?;
+    let evidence = scoped_evidence(state, &record.metadata.profile_id);
+    let held_out_hashes = split_hashes(&evidence, EvidenceSplit::HeldOut);
+    if payload.excerpts.is_empty() {
+        return Err(Error::Forbidden);
+    }
+    for excerpt in &payload.excerpts {
+        let source = state
+            .evidence
+            .get(&excerpt.evidence_id)
+            .ok_or(Error::NotFound)?;
+        if source.profile_id != record.metadata.profile_id
+            || source.tenant_id != record.metadata.tenant_id
+            || source.content_sha256 != excerpt.content_sha256
+            || !training_eligible(source, &held_out_hashes)
+            || !reviewed_for(source, "external_generation")
+            || !reviewed_for(source, "remote_retention")
+        {
+            return Err(Error::Forbidden);
+        }
+    }
+    Ok(())
+}
+
+fn validate_digest(value: &str) -> Result<()> {
+    if value.len() != 64
+        || !value
+            .bytes()
+            .all(|c| c.is_ascii_digit() || (b'a'..=b'f').contains(&c))
+    {
+        return Err(Error::Validation(
+            "Composition digest must be lowercase SHA-256",
+        ));
+    }
+    Ok(())
+}
+
+fn validate_request_id(value: &str) -> Result<()> {
+    if value.is_empty()
+        || value.len() > 128
+        || !value
+            .bytes()
+            .all(|c| c.is_ascii_alphanumeric() || matches!(c, b'-' | b'_'))
+    {
+        return Err(Error::Validation(
+            "Composition request ID must be a bounded identifier",
+        ));
+    }
+    Ok(())
+}
+
+fn validate_composition_input(input: &ArticleCompositionStartInput) -> Result<()> {
+    validate_request_id(&input.request_id)?;
+    validate_digest(&input.request_sha256)?;
+    validate_digest(&input.destination_sha256)
 }
 
 fn authorize_article<'a>(
@@ -529,6 +844,7 @@ fn packet(record: &ArticleRecord) -> Result<ArticlePacket> {
         coverage: payload.coverage.clone(),
         warnings: payload.warnings.clone(),
         draft: payload.draft.clone(),
+        composition_attempt: record.composition_attempts.last().cloned(),
     })
 }
 
@@ -847,7 +1163,7 @@ fn evaluate(
 fn limitations() -> Vec<String> {
     vec!["Descriptive whitespace-word and punctuation-sentence metrics are not a voice fidelity score".into(),
         "No human authorship, factual truth, production readiness or author voice acceptance is certified".into(),
-        "Provider/model/tool and artifact verification are operator assertions, not independently observed".into(),
+        "Manual provider/model/tool fields and artifact verification are operator assertions; composition receipts record host-observed response metadata, not independent provider certification".into(),
         "Existing raw evidence access and externally imported text prevent a guarantee of evaluator independence or uncontaminated drafts".into(),
         "The service supplies no held-out excerpts; exported copies cannot be recalled by local revocation".into()]
 }
@@ -878,6 +1194,7 @@ pub(crate) fn validate_articles(state: &State) -> Result<()> {
         {
             return Err(Error::Storage);
         }
+        validate_composition_history(record)?;
         if meta.status == ArticleStatus::Invalidated {
             if record.payload.is_some() || meta.draft_sha256.is_some() {
                 return Err(Error::Storage);
@@ -918,6 +1235,60 @@ pub(crate) fn validate_articles(state: &State) -> Result<()> {
                     && evaluation.profile_version == meta.profile_version
                     && evaluation.corpus_sha256 == payload.corpus_sha256 => {}
             _ => return Err(Error::Storage),
+        }
+    }
+    Ok(())
+}
+
+fn validate_composition_history(record: &ArticleRecord) -> Result<()> {
+    if record.composition_attempts.len() > MAX_COMPOSITION_ATTEMPTS {
+        return Err(Error::Storage);
+    }
+    let mut ids = BTreeSet::new();
+    let mut previous_revision = None;
+    for (index, attempt) in record.composition_attempts.iter().enumerate() {
+        if validate_request_id(&attempt.request_id).is_err()
+            || validate_digest(&attempt.request_sha256).is_err()
+            || validate_digest(&attempt.destination_sha256).is_err()
+            || !ids.insert(&attempt.request_id)
+            || attempt.profile_version != record.metadata.profile_version
+            || attempt.article_revision > record.metadata.revision
+            || previous_revision.is_some_and(|revision| attempt.article_revision <= revision)
+            || attempt.created_at.is_empty()
+            || attempt.updated_at.is_empty()
+        {
+            return Err(Error::Storage);
+        }
+        previous_revision = Some(attempt.article_revision);
+        match attempt.status {
+            ArticleCompositionStatus::Succeeded => {
+                if attempt.article_revision >= record.metadata.revision
+                    || !attempt
+                        .response_sha256
+                        .as_deref()
+                        .is_some_and(|value| validate_digest(value).is_ok())
+                    || !attempt
+                        .draft_sha256
+                        .as_deref()
+                        .is_some_and(|value| validate_digest(value).is_ok())
+                {
+                    return Err(Error::Storage);
+                }
+            }
+            ArticleCompositionStatus::Pending | ArticleCompositionStatus::Uncertain => {
+                if index + 1 != record.composition_attempts.len()
+                    || attempt.article_revision != record.metadata.revision
+                    || attempt.response_sha256.is_some()
+                    || attempt.draft_sha256.is_some()
+                {
+                    return Err(Error::Storage);
+                }
+            }
+            ArticleCompositionStatus::Failed => {
+                if attempt.response_sha256.is_some() || attempt.draft_sha256.is_some() {
+                    return Err(Error::Storage);
+                }
+            }
         }
     }
     Ok(())

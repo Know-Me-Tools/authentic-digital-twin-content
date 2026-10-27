@@ -26,10 +26,24 @@ export interface ArticleDraftInput {
   citations: ArticleCitation[]; provenance: ArticleProvenance; artifact: ArticleArtifact;
 }
 export interface ArticleDraft { revision: number; sha256: string; imported_at: string; input: ArticleDraftInput }
+export interface ArticleCompositionAttempt {
+  request_id: string; request_sha256: string; destination_sha256: string;
+  profile_version: number; article_revision: number; status: 'pending' | 'succeeded' | 'failed' | 'uncertain';
+  created_at: string; updated_at: string; response_sha256: string | null; draft_sha256: string | null;
+}
+export interface ArticleCompositionPreview {
+  available: boolean; reason: string; expected_version: number; expected_revision: number;
+  provider: string | null; model: string | null; destination: string | null; retention_scope: string | null;
+  request_sha256: string | null; request: Record<string, unknown> | null; attempt: ArticleCompositionAttempt | null;
+}
+export interface ArticleComposeInput {
+  expected_version: number; expected_revision: number; request_sha256: string; request_id: string;
+}
 export interface ArticlePacket {
   metadata: ArticleMetadata; brief: ArticleBrief; corpus_sha256: string; excerpts: ArticleExcerpt[];
   coverage: { eligible_original_words: number; selected_original_words: number; distinct_channels: number; word_gate_met: boolean; register_gate: string; target_context_matched: boolean };
   warnings: string[]; draft: ArticleDraft | null;
+  composition_attempt?: ArticleCompositionAttempt | null;
 }
 export interface ArticleMetrics { words: number; sentences: number; characters: number; mean_word_characters: number; mean_sentence_words: number }
 export interface ArticleEvaluation {
@@ -44,5 +58,6 @@ export interface ArticleExport {
     metadata: ArticleMetadata; corpus_sha256: string; draft_sha256: string; provenance: ArticleProvenance;
     provenance_basis: string; citations: ArticleCitation[]; artifact_verification: ArticleArtifactVerification;
     artifact_verification_basis: string; evaluation_status: string; human_voice_verdict: string; limitations: string[];
+    composition_attempt?: ArticleCompositionAttempt | null;
   };
 }

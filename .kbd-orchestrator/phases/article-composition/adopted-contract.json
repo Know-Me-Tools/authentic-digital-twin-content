@@ -1,0 +1,220 @@
+{
+  "contractVersion": "1",
+  "kind": "kbd.adopted-contract",
+  "identity": {
+    "projectId": "fc7e5931-e8c0-49de-9cd6-5a491afe5fe7",
+    "runId": "phase-3b-substrate-hardening-20261026T085321Z",
+    "phaseId": "article-composition",
+    "planRevision": 1,
+    "contractDigest": "78d46f05a2b92f180b9f325c6595e4902a462b751b130681ae5625bd968274d6"
+  },
+  "digestNormalization": {
+    "algorithm": "sha256",
+    "command": "jq -S -c 'del(.identity.contractDigest) | del(.identity.planRevision)'",
+    "stalenessRule": "Reject any digest different from the latest non-superseded canonical adoption decision."
+  },
+  "adoptionSource": "Explicit human authorization after approval denial: create and activate local article-composition KBD phase and implement approved bounded composition contract. External private inference, shared UAR and credential changes remain excluded.",
+  "decisionOwner": "Owner scope; Codex root integrator for local implementation",
+  "amendmentPolicy": "Material scope changes require applicable authorization and a superseding canonical adoption; retain prior receipt.",
+  "releaseClaim": {
+    "userOperation": "Preview one selected-profile composition request, explicitly dispatch to a qualified configured route, accept complete AI draft, evaluate and export through the existing article workbench.",
+    "supportedEnvironments": [
+      "Local macOS Axum/Store/HTTP/browser integration with synthetic evidence/provider fixture"
+    ],
+    "currentCapabilities": "dad77da provides prepare/import/evaluate/export and existing bounded HTTP transport; no composition before this phase.",
+    "explicitUnknowns": [
+      "Live provider/route compatibility and retention",
+      "Actual article quality and owner voice acceptance",
+      "Windows/Linux execution",
+      "External deletion",
+      "Installed UAR binary-source correspondence"
+    ]
+  },
+  "statusVocabulary": [
+    "PASS",
+    "FAIL",
+    "BLOCKED",
+    "UNKNOWN"
+  ],
+  "scenarioMatrix": [
+    {
+      "id": "AC-01",
+      "name": "Selected evidence and destination preview",
+      "ownerTask": "2+3",
+      "productionEntry": "Real authenticated Axum plus canonical Store/files, bounded HTTP fixture and built React/browser as applicable",
+      "oracle": "Preview is stable and contains only the current brief and selected eligible excerpts; identity, destination and limits are reviewable. Capture zero outbound calls for disabled configuration, missing grant, missing external_generation or remote_retention permission, wrong profile and stale request hash. Configuration and preview never resolve credential environment references.",
+      "negativeControl": "Foreign profile, held-out duplicate or insufficient use permission cannot enter dispatch.",
+      "realCollaborators": [
+        "Production Store/files",
+        "Production Axum HTTP routes",
+        "Synthetic local HTTP provider fixture",
+        "Built React and real browser"
+      ],
+      "fixtures": "Synthetic authors/tokens/payloads only; no private corpus or external provider",
+      "evidence": "Commands/exits, assertions, request capture without private data, file hashes, screenshots and independent review"
+    },
+    {
+      "id": "AC-02",
+      "name": "One bounded composition to existing article export",
+      "ownerTask": "2+3",
+      "productionEntry": "Real authenticated Axum plus canonical Store/files, bounded HTTP fixture and built React/browser as applicable",
+      "oracle": "Real Axum/Store/files and synthetic HTTP collaborator complete preview, explicit dispatch, draft installation, evaluation and export with AI provenance and artifact verification not_run.",
+      "negativeControl": "Refusal, tool/function call, truncation, malformed JSON, invalid citations or mismatched identity cannot install a draft. Reject candidate-supplied authorship/provenance/verification fields; host supplies AI provenance and NotRun verification. Assert exact outbound field allowlist and absence of session/history/tools/KB/memory/draft/held-out material.",
+      "realCollaborators": [
+        "Production Store/files",
+        "Production Axum HTTP routes",
+        "Synthetic local HTTP provider fixture",
+        "Built React and real browser"
+      ],
+      "fixtures": "Synthetic authors/tokens/payloads only; no private corpus or external provider",
+      "evidence": "Commands/exits, assertions, request capture without private data, file hashes, screenshots and independent review"
+    },
+    {
+      "id": "AC-03",
+      "name": "Durable attempt and ambiguous outcome",
+      "ownerTask": "2+3",
+      "productionEntry": "Real authenticated Axum plus canonical Store/files, bounded HTTP fixture and built React/browser as applicable",
+      "oracle": "Attempt metadata survives restart; the same admitted attempt is not automatically resent; ambiguous transport stays uncertain. Same request ID with changed hash is rejected; completed/failed IDs cannot be reused after a revision; pending/uncertain attempts block manual draft replacement from clearing dispatch protection.",
+      "negativeControl": "Timeout or disconnect never becomes confirmed no-effect failure or silently retryable success.",
+      "realCollaborators": [
+        "Production Store/files",
+        "Production Axum HTTP routes",
+        "Synthetic local HTTP provider fixture",
+        "Built React and real browser"
+      ],
+      "fixtures": "Synthetic authors/tokens/payloads only; no private corpus or external provider",
+      "evidence": "Commands/exits, assertions, request capture without private data, file hashes, screenshots and independent review"
+    },
+    {
+      "id": "AC-04",
+      "name": "Revocation, concurrency and isolation",
+      "ownerTask": "2+3",
+      "productionEntry": "Real authenticated Axum plus canonical Store/files, bounded HTTP fixture and built React/browser as applicable",
+      "oracle": "Changed/revoked corpus or article revision fences result installation; derived private payloads follow current invalidation behavior; no source-bearing replay or attempt metadata. Metadata-only used-request identity survives private-payload invalidation and restart without retaining source, response or credential bodies.",
+      "negativeControl": "Cross-tenant access and stale preview/response fail without foreign payload exposure.",
+      "realCollaborators": [
+        "Production Store/files",
+        "Production Axum HTTP routes",
+        "Synthetic local HTTP provider fixture",
+        "Built React and real browser"
+      ],
+      "fixtures": "Synthetic authors/tokens/payloads only; no private corpus or external provider",
+      "evidence": "Commands/exits, assertions, request capture without private data, file hashes, screenshots and independent review"
+    },
+    {
+      "id": "AC-05",
+      "name": "Admin value path and disabled default",
+      "ownerTask": "4+5",
+      "productionEntry": "Real authenticated Axum plus canonical Store/files, bounded HTTP fixture and built React/browser as applicable",
+      "oracle": "Built React/real browser completes scoped preview, explicit synthetic composition, result evaluation and export; disabled, denied, uncertain and stale states remain understandable. Evidence permission controls start unchecked and never grant source uses automatically; explicit edits trigger existing corpus-version/invalidation behavior and do not create a destination grant.",
+      "negativeControl": "No browser bearer persistence, silent retry, fabricated provider/author approval, or automatic shared-service changes.",
+      "realCollaborators": [
+        "Production Store/files",
+        "Production Axum HTTP routes",
+        "Synthetic local HTTP provider fixture",
+        "Built React and real browser"
+      ],
+      "fixtures": "Synthetic authors/tokens/payloads only; no private corpus or external provider",
+      "evidence": "Commands/exits, assertions, request capture without private data, file hashes, screenshots and independent review"
+    },
+    {
+      "id": "AC-06",
+      "name": "Bounded transport and credential timing",
+      "ownerTask": "3+5",
+      "productionEntry": "Real authenticated Axum and bounded HTTP client against local synthetic HTTP fixtures",
+      "oracle": "Capture exact n=1, stream=false, store=false, tool_choice=none, response_format and max_completion_tokens fields. Observe configured byte and timeout bounds, no redirect follow, no automatic retry after disconnect/error, and no credential resolution before authorized admission. No real service credentials are used.",
+      "negativeControl": "Oversized request/response, delayed response, redirect and dropped connection cannot install a draft or cause a second dispatch. A missing credential produces a safe local failure without peer/error secret output.",
+      "realCollaborators": [
+        "Production Axum and Store/files",
+        "Production bounded HTTP client",
+        "Synthetic loopback HTTP collaborator"
+      ],
+      "fixtures": "Synthetic tokens/evidence and isolated environment reference only; no existing service credentials",
+      "evidence": "Captured request counts/bytes, actual statuses, attempt records and redacted errors from the completed local integration boundary"
+    }
+  ],
+  "functionalScope": [
+    "Bounded stateless composition request and explicit dispatch",
+    "Durable metadata/current-version result integration",
+    "Existing admin article evaluation/export path"
+  ],
+  "resilienceScope": {
+    "policy": "Missing required local acceptance remains blocked; do not weaken exit criteria.",
+    "deferredOptional": [
+      "Live external inference",
+      "Shared UAR agent qualification/change",
+      "Article author acceptance"
+    ]
+  },
+  "exclusions": [
+    "Private evidence transmission to external providers",
+    "Shared UAR agent/service/restart/upgrade changes",
+    "Persistent credential changes or raw credential transmission",
+    "New services or launch agents",
+    "New source collection",
+    "Artifact code execution",
+    "Publication/push/PR/deploy",
+    "External reflection transmission"
+  ],
+  "requiredSafetyChecks": [
+    "Tenant/profile authorization",
+    "Explicit source destination/use permissions",
+    "Held-out and unselected evidence exclusion",
+    "Bounded requests/responses and no automatic uncertain retry",
+    "Revocation/revision fencing",
+    "No tool execution or private attempt/replay payloads",
+    "No browser bearer persistence"
+  ],
+  "budgets": {
+    "timeMinutes": 120,
+    "toolCalls": 240,
+    "repairAttempts": 2,
+    "noProgressLimit": 3,
+    "tokenBudget": "UNKNOWN",
+    "tokenFallback": "Use elapsed time and consolidated repair count; report token accounting as unknown.",
+    "exhaustion": "Checkpoint BLOCKED with completed work and exact unresolved gate; no silent scope reduction."
+  },
+  "evidenceInvalidation": "Changes to scope, protocol, source, fixture, endpoint binding, corpus/article revision or candidate hash invalidate affected receipts.",
+  "workerRoutes": {
+    "agent": "Native Codex collaboration roles, one root integrator",
+    "model": "Inherited authorized client per project policy; exact ID/effort unknown",
+    "billing": "Existing session only",
+    "subagents": "Core, transport/admin independent ownership; separate-context critic only at relevant boundary",
+    "reviewRoundsMax": 2
+  },
+  "boundaryPacket": {
+    "postImplementationOnly": true,
+    "singleRun": true,
+    "commands": [
+      "npm --prefix apps/admin run verify:service",
+      "node <installed-kbd-orchestrator>/shared/openspec/cli.mjs run --project <worktree> -- validate article-composition --strict",
+      "git diff --check"
+    ],
+    "expectedEffects": [
+      "Local compilation and synthetic isolated HTTP/browser fixtures only"
+    ],
+    "requiredApprovals": "Local implementation acceptance authorized by task; no private external dispatch included",
+    "receipts": [
+      ".kbd-orchestrator/phases/article-composition/verification.md",
+      "Independent artifact-only review reports"
+    ],
+    "cleanup": [
+      "Stop synthetic fixtures/test servers",
+      "Retain actual receipts",
+      "Preserve private imports and previous candidates"
+    ],
+    "stopConditions": [
+      "Isolation/revocation failure",
+      "Unexpected real/private transmission",
+      "Unresolved blocking review",
+      "Budget exhaustion"
+    ],
+    "commandResolution": {
+      "orchestrator": "/Users/gqadonis/.codex/skills/kbd-process-orchestrator",
+      "worktree": "/tmp/adt-multi-profile-service"
+    }
+  },
+  "status": {
+    "implementationComplete": false
+  }
+}

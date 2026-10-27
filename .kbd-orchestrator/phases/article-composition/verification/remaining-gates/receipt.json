@@ -1,0 +1,67 @@
+{
+  "results": [
+    {
+      "name": "portable-build",
+      "command": [
+        "/Users/gqadonis/.the-boss/commands/node",
+        "scripts/portability/build.mjs",
+        "--check"
+      ],
+      "started_at": "2026-10-27T09:52:45.521Z",
+      "finished_at": "2026-10-27T09:52:45.756Z",
+      "exit_code": 0,
+      "error": null
+    },
+    {
+      "name": "team-compile",
+      "command": [
+        "/Users/gqadonis/.the-boss/commands/node",
+        "scripts/team-bundle/compile.mjs",
+        "--check"
+      ],
+      "started_at": "2026-10-27T09:52:45.757Z",
+      "finished_at": "2026-10-27T09:52:45.915Z",
+      "exit_code": 0,
+      "error": null
+    },
+    {
+      "name": "team-bundle",
+      "command": [
+        "/Users/gqadonis/.the-boss/commands/node",
+        "scripts/team-bundle/build.mjs",
+        "--check"
+      ],
+      "started_at": "2026-10-27T09:52:45.915Z",
+      "finished_at": "2026-10-27T09:52:46.073Z",
+      "exit_code": 0,
+      "error": null
+    },
+    {
+      "name": "portable-integration",
+      "command": [
+        "/Users/gqadonis/.the-boss/commands/node",
+        "--test",
+        "tests/portability/hooks.test.mjs",
+        "tests/portability/line-endings.test.mjs",
+        "tests/team-bundle/installer.test.mjs"
+      ],
+      "started_at": "2026-10-27T09:52:46.073Z",
+      "finished_at": "2026-10-27T09:53:48.336Z",
+      "exit_code": 0,
+      "error": null
+    },
+    {
+      "name": "diff-whitespace",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "started_at": "2026-10-27T09:53:48.337Z",
+      "finished_at": "2026-10-27T09:53:48.445Z",
+      "exit_code": 0,
+      "error": null
+    }
+  ],
+  "complete": true
+}

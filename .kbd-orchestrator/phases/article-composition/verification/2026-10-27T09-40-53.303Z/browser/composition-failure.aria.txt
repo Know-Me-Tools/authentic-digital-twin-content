@@ -1,0 +1,89 @@
+- link "Skip to workspace":
+  - /url: "#main"
+- banner:
+  - text: Authentic
+  - strong: Digital Twin
+  - text: Administration
+  - button "Sign out"
+- complementary "Profiles":
+  - heading "Profiles" [level=2]
+  - text: "2"
+  - button "+ New profile"
+  - navigation "Author profiles":
+    - button "Sol composition — synthetic Corpus version 0":
+      - strong: Sol composition — synthetic
+      - text: Corpus version 0
+    - button "Mira composition — synthetic Corpus version 2":
+      - strong: Mira composition — synthetic
+      - text: Corpus version 2
+  - paragraph: Evidence is scoped to each profile. Check the active author before adding a source.
+- main:
+  - paragraph: Author workspace
+  - heading "Mira composition — synthetic" [level=1]
+  - paragraph: Synthetic local integration fixture; never authentic owner writing.
+  - text: Corpus v2
+  - strong: "2"
+  - text: active sources
+  - strong: "1"
+  - text: held out
+  - strong: "0"
+  - text: rebuild jobs
+  - status: Evidence saved. Original training eligibility depends on reviewed passages and permissions.
+  - region "Evidence collection":
+    - heading "Evidence" [level=2]
+    - paragraph: Original sources and their provenance.
+    - button "Add evidence"
+    - article:
+      - heading "synthetic-composition-original" [level=3]
+      - paragraph: article · team coordinators
+      - button "Remove evidence synthetic-composition-original": Remove
+      - text: human original training 1 reviewed passages
+      - group: Inspect source and provenance
+    - article:
+      - heading "synthetic-composition-heldout" [level=3]
+      - paragraph: article · team coordinators
+      - button "Remove evidence synthetic-composition-heldout": Remove
+      - text: human original held out 1 reviewed passages
+      - group: Inspect source and provenance
+  - complementary "Rebuild activity":
+    - paragraph: Derived evidence
+    - heading "Rebuild inventory" [level=2]
+    - paragraph: Recalculate eligible source passages for this corpus version. Semantic graphs and content generation require verified external services.
+    - button "Rebuild inventory"
+    - paragraph: Rebuilds record durable progress. Changes to the source corpus invalidate stale work.
+    - heading "Activity" [level=2]
+    - button "Refresh"
+    - paragraph: No rebuilds yet. Your first job will appear here.
+  - region "Article workbench":
+    - paragraph: From evidence to a usable article
+    - heading "Article workbench" [level=2]
+    - button "Refresh articles and corpus"
+    - paragraph: Prepare a writing packet, generate with an approved destination or bring in a draft, then review its sources and usable result. Nothing is published here.
+    - group:
+      - text: 1. Prepare a writing packet
+      - group:
+        - text: Article title
+        - textbox "Article title"
+        - text: Reader’s real-life problem
+        - textbox "Reader’s real-life problem"
+        - text: Why the reader cares
+        - textbox "Why the reader cares": The next person cannot safely continue without knowing what was completed.
+        - text: Article audience
+        - textbox "Article audience": team coordinators
+        - text: Article channel
+        - textbox "Article channel": article
+        - text: What the reader should be able to do
+        - textbox "What the reader should be able to do": Record a bounded completion decision with the observed evidence.
+        - text: Mechanism to explain
+        - textbox "Mechanism to explain": Named ownership and an observable completion condition create a checkable handoff.
+        - text: Usable result to deliver
+        - textbox "Usable result to deliver": An editable handoff worksheet.
+        - group "Choose the original sources for this situation":
+          - text: Choose the original sources for this situation
+          - paragraph: Only reviewed original training sources permitted for voice analysis and generation appear here. The service rechecks every selection. Held-out material stays outside the writing packet.
+          - checkbox "synthetic-composition-original article · team coordinators" [checked]
+          - text: synthetic-composition-original article · team coordinators
+        - button "Prepare writing packet"
+    - heading "Saved articles" [level=3]
+    - paragraph: No article packets yet.
+  - group: Integration statusConfiguration does not establish compatibility

@@ -1,4 +1,5 @@
 mod article;
+mod composition;
 mod config;
 mod discovery;
 mod execution;
@@ -6,6 +7,7 @@ mod mcp;
 mod persistence;
 mod rest;
 
+pub use composition::{CompositionConfig, CompositionGrant};
 pub use config::{ServerConfig, TokenPrincipal, sha256};
 pub use discovery::{DiscoveryConfig, DiscoveryOperator, DiscoveryOverride};
 pub use execution::{ExecutionConfig, ExecutionGrant};
@@ -40,6 +42,7 @@ pub(crate) struct AppState(Arc<AppInner>);
 struct AppInner {
     store: Store,
     external: execution::ExternalHost,
+    composition: composition::CompositionHost,
     config: ServerConfig,
     capabilities: Value,
     mcp: HashMap<String, ScopedMcp>,
@@ -67,11 +70,12 @@ pub async fn application(
         config.execution.clone(),
         config.adapters.clone(),
     );
+    let composition = composition::CompositionHost::new(store.clone(), config.composition.clone());
     capabilities["external_execution"] = json!({"enabled":config.execution.enabled,"authorization":"per_profile_grant","restart":"read_only_reconciliation","result_delivery":"authenticated_rest_only"});
     capabilities["article_workflow"] = json!({
         "status":"local",
-        "operations":["prepare","import_draft","evaluate","export"],
-        "generation":"not_performed",
+        "operations":["prepare","composition_preview","compose","import_draft","evaluate","export"],
+        "generation": if config.composition.enabled { "configured_unverified" } else { "disabled" },
         "content_delivery":"authenticated_rest_only",
         "mcp_delivery":"metadata_only",
         "human_voice_verdict":"pending"
@@ -136,6 +140,7 @@ pub async fn application(
     let state = AppState(Arc::new(AppInner {
         store,
         external,
+        composition,
         config,
         capabilities,
         mcp: services,

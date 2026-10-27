@@ -27,11 +27,14 @@ pub struct ServerConfig {
     pub execution: crate::execution::ExecutionConfig,
     #[serde(default)]
     pub discovery: Option<crate::discovery::DiscoveryConfig>,
+    #[serde(default)]
+    pub composition: crate::composition::CompositionConfig,
 }
 
 impl ServerConfig {
     pub fn validate(&self) -> Result<(), &'static str> {
         self.execution.validate()?;
+        self.composition.validate()?;
         if let Some(discovery) = &self.discovery {
             discovery.validate()?;
         }

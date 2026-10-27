@@ -1,0 +1,24 @@
+
+running 1 test
+test composition_route_enforces_credential_timing_byte_bounds_and_no_retry ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.79s
+
+ADT listening on 127.0.0.1:50247
+ADT listening on 127.0.0.1:50247
+ADT listening on 127.0.0.1:50247
+AC-06 credential timing: absent credential permits startup/preview; stale POST has no attempt; admitted POST fails locally with zero dispatches.
+ADT listening on 127.0.0.1:50247
+ADT listening on 127.0.0.1:50247
+AC-06 request bound: oversized selected request has no admission and zero dispatches.
+ADT listening on 127.0.0.1:50247
+ADT listening on 127.0.0.1:50247
+AC-06 response_large: one dispatch; no draft; persisted uncertainty blocks redispatch after restart.
+ADT listening on 127.0.0.1:50247
+ADT listening on 127.0.0.1:50247
+AC-06 redirect: one dispatch; no draft; persisted uncertainty blocks redispatch after restart.
+ADT listening on 127.0.0.1:50247
+ADT listening on 127.0.0.1:50247
+AC-06 drop: one dispatch; no draft; persisted uncertainty blocks redispatch after restart.
+AC-06 missing external_generation: preview unavailable; no admission; no dispatch.
+AC-06 missing remote_retention: preview unavailable; no admission; no dispatch.

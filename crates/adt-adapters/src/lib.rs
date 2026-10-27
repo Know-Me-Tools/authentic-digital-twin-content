@@ -3,6 +3,7 @@
 //! Configuration validation stays side-effect free. Concrete clients require
 //! host-supplied credentials and explicit calls; no constructor migrates a database.
 
+pub mod composition;
 mod config;
 pub mod http;
 pub mod memory;

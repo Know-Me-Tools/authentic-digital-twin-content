@@ -1,6 +1,6 @@
 # Write an article with attributable evidence
 
-The local article workflow prepares evidence and keeps the draft, review and export together. It does not run a language model. Use the portable [article procedure](../skills/authentic-digital-twin-content/references/article-workflow.md) to compose in an authorized writing context, then import the result. Remote UAR execution remains a separate explicit configuration and authorization path.
+The article workflow prepares evidence and keeps composition, draft review and export together. Composition is disabled by default. You can import a draft from an authorized writing context, or use the optional [stateless composition integration](storage/composition.md) after an operator has qualified and authorized its exact destination for the selected profile. Remote UAR team execution remains a separate configuration and authorization path.
 
 ## Prepare the writing packet
 
@@ -14,7 +14,11 @@ The service excludes quoted, generated, unreviewed and held-out material from or
 
 Write an opening in which the reader recognizes a real situation and its stakes. Develop the mechanism in connected prose, explaining unfamiliar terms before relying on them. Finish with relevant production-level code or a concrete artifact that the reader can use immediately. Do not let a repeated rhetorical formula stand in for the author's language.
 
-Import opening, mechanism and conclusion sections with citations. Each citation selects a prepared source span and a claim actually present in its named section. This checks reference integrity; it does not prove that the source supports the claim. Record actual provider/model/tool information only when known. Imported prose is labeled AI-generated or unknown; the service cannot establish human contribution from how it sounds.
+For service composition, inspect the destination, model, retention scope and exact request preview before selecting Generate once. The host supplies only the article brief and selected original excerpts; it does not retrieve a knowledge base, open a conversation or execute model tools. Selected sources need explicit `external_generation` and `remote_retention` permissions in addition to their local permissions, and a destination-specific operator grant is still required. Availability or a permission checkbox alone does not authorize transmission. Existing shared agents and launch services are not changed by this feature.
+
+A successful composition creates an AI-generated draft with artifact verification set to `not_run`. The attempt receipt binds the request and response hashes to the profile, article revision and resulting draft. It records what the host observed; it does not certify a provider's internal behavior or retention policy. A pending or uncertain attempt cannot be retried automatically, even after restart. Inspect its receipt before taking further action. Source revocation prevents an in-flight result from becoming a current draft; it cannot recall text already received by a provider.
+
+For manual composition, import opening, mechanism and conclusion sections with citations. Each citation selects a prepared source span and a claim actually present in its named section. This checks reference integrity; it does not prove that the source supports the claim. Record actual provider/model/tool information only when known. Imported prose is labeled AI-generated or unknown; the service cannot establish human contribution from how it sounds.
 
 Include the artifact itself, how to use it, expected result and verification method/result. A supplied `pass` is an operator report, not a test the service ran. The service never executes supplied commands or code. Missing artifact fields or unrun verification stay visible; neither a complete form nor a citation match earns a production-ready claim.
 
@@ -24,7 +28,7 @@ Evaluation is saved with the imported draft and its hash. It reports structural 
 
 Export returns the current Markdown and provenance manifest, including source citations, draft/corpus hashes and operator-reported artifact verification. Read the limitations before sharing. Export is not publication approval. Review factual claims, source permissions, code/artifact behavior and actual voice with the author.
 
-Adding or revoking evidence advances the profile version. Earlier article packets, drafts and evaluations become invalid; the canonical private payloads are removed and stale export is refused. Prepare a fresh packet from the current sources. Downloaded copies are outside this deletion operation and cannot be recalled automatically.
+Adding or revoking evidence advances the profile version. Earlier article packets, drafts and evaluations become invalid; the canonical private payloads are removed and stale export is refused. Metadata-only composition attempt receipts remain so an unresolved request is not mistaken for an unattempted one. Prepare a fresh packet from the current sources. Downloaded and provider-retained copies are outside this deletion operation and cannot be recalled automatically.
 
 The uncomfortable limitation is a polished article that cites valid spans yet misrepresents their meaning, sounds unlike its author, or ends in code that has not run. Keep those verdicts separate. The local checks support review; they do not replace it.
 

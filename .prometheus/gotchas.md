@@ -71,3 +71,7 @@ Channel diversity does not establish register coverage because the service evide
 ## 2026-10-26 — Article workflow boundary
 
 A wrapping label can include restored textarea child text for exact text-based Playwright lookup. Use the actual accessible textbox name and assert persisted values; preserve production privacy checks. Skill document edits require refreshing the generated authoring hash manifest.
+
+## 2026-10-27 — Composition acceptance gap
+
+An intake permission checkbox does not provide editing of existing permissions. Evidence dedupe intentionally rejects changed consent; inspect actual routes before promising permission-edit invalidation. Browser tests must wait for corpus refresh before filling remounted article forms, and establish keyboard modality before checking focus-visible.

@@ -1,9 +1,11 @@
 # Local article API
 
 The article workflow prepares a source-attributed writing packet, imports a draft,
-records a descriptive evaluation and exports the current result. It works with
-all remote adapters disabled. It does not call a language model, execute an
-artifact command or certify human voice. The uncomfortable limit is that correct
+records a descriptive evaluation and exports the current result. Preparation and
+manual import work with all remote integrations disabled. Optional stateless
+composition requires an explicit qualified destination and profile grant; see
+[its configuration and API contract](../storage/composition.md). The service never
+executes an artifact command or certifies human voice. The uncomfortable limit is that correct
 citations and a complete worksheet can accompany a weak or factually wrong
 article; structural results must not be presented as quality approval.
 
@@ -22,6 +24,8 @@ All paths below are relative to `/api/v1/profiles/{profile_id}/articles`.
 | GET `/` | None | `{ "articles": [ArticleMetadata] }` |
 | GET `/{article_id}` | None | Current `ArticlePacket` |
 | POST `/{article_id}/draft` | `ArticleDraftInput` | Revised `ArticlePacket` |
+| GET `/{article_id}/composition` | None | Scoped availability and exact composition request preview |
+| POST `/{article_id}/compose` | Expected version/revision, preview hash, request ID | Composed `ArticlePacket` on success |
 | GET `/{article_id}/evaluation` | None | Evaluation recorded at the latest draft import |
 | GET `/{article_id}/export` | None | `{ "markdown": "...", "manifest": {...} }` |
 
@@ -29,6 +33,10 @@ Successful responses are HTTP 200. Invalid JSON or citation/input validation is
 400; absent or unauthorized resources are 404; stale corpus/article revisions
 and invalidated content are 409. Missing/invalid bearer credentials are 401.
 No evaluation GET causes inference or other remote work.
+Composition preview also performs no outbound request or credential resolution.
+Dispatch uses the current preview hash and durable request identity; unknown
+outcomes are not retried automatically. Its errors and receipt statuses are
+documented in the composition contract.
 
 ## Prepare an article
 
@@ -54,7 +62,7 @@ version with observed values:
 ```
 
 The packet carries `metadata`, `brief`, `corpus_sha256`, `excerpts`, `coverage`,
-`warnings` and optional `draft`. Each excerpt records exact source ID/hash and
+`warnings`, optional `draft` and optional `composition_attempt`. Each excerpt records exact source ID/hash and
 UTF-8 byte offsets, original text, channel/audience, context match and selection
 reason. Only consented, reviewed human-original training spans with both
 `voice_analysis` and `generation` permission are selected. Held-out duplicate
@@ -110,12 +118,15 @@ Evaluation status distinguishes missing work from passed structural checks;
 neither status certifies factual accuracy, production readiness or natural voice.
 
 Export provides Markdown and a provenance manifest with current draft/corpus
-hashes, source citation offsets, caller-reported contribution metadata and
-operator-reported artifact verification. The admin may download these bytes.
+hashes, source citation offsets, contribution metadata, an optional composition
+attempt receipt and operator-reported artifact verification. A host-observed
+composition receipt applies only when its draft hash matches the current draft;
+manual revisions return to caller-reported provenance. The admin may download these bytes.
 Downloaded user copies cannot be recalled by later local deletion.
 
 Any corpus mutation invalidates previous article versions and atomically clears
-their private brief, excerpts, draft and evaluation payloads. Metadata remains
+their private brief, excerpts, draft and evaluation payloads. Metadata-only
+composition attempt history remains, without prompt or response bodies. Metadata remains
 inspectable; stale content/evaluation/export requests fail. Prepare a new packet
 from current evidence rather than reusing invalidated text.
 

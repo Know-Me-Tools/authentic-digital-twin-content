@@ -2,17 +2,19 @@
   "schemaVersion": "1",
   "generatedBy": "kbd-runtime",
   "projectionContractVersion": 2,
-  "sourceRevision": 170,
-  "derivedRevision": 170,
+  "sourceRevision": 202,
+  "derivedRevision": 202,
   "frontier": {
-    "464b5e51-b329-43fd-93b7-ba899d827cd0": 166,
+    "464b5e51-b329-43fd-93b7-ba899d827cd0": 198,
     "f480dc0e-b72c-4dda-88fc-06aeedbfa3f8": 4
   },
   "conflictCount": 0,
-  "updatedAt": "2026-10-26T23:36:20.479901Z",
+  "updatedAt": "2026-10-27T10:05:14.035660Z",
   "cursor": [
-    "article-workflow",
-    "reflect"
+    "article-composition",
+    "execute",
+    "article-composition",
+    "2"
   ],
   "root": {
     "type": "phase",
@@ -20,7 +22,7 @@
     "status": "ready",
     "progress": {
       "done": 23,
-      "total": 24
+      "total": 25
     },
     "children": [
       {
@@ -40,6 +42,28 @@
             "progress": {
               "done": 7,
               "total": 7
+            }
+          }
+        ],
+        "annotations": []
+      },
+      {
+        "type": "phase",
+        "id": "article-composition",
+        "canonicalId": "article-composition",
+        "status": "PENDING",
+        "progress": {
+          "done": 0,
+          "total": 1
+        },
+        "children": [
+          {
+            "type": "change",
+            "id": "article-composition",
+            "status": "IN_PROGRESS",
+            "progress": {
+              "done": 1,
+              "total": 5
             }
           }
         ],

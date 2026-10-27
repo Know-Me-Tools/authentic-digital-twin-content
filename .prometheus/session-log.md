@@ -93,3 +93,7 @@ Concrete adapter/discovery local boundary passed81tests, strictlint and2independ
 ## 2026-10-26 — Article workflow boundary
 
 Article workflow boundary:90 local tests passed with independent security/acceptance review. Local preparation/import/evaluation/export is implemented; live generation and author voice verdict remain unverified. Three repair groups retained in receipts.
+
+## 2026-10-27 — Bounded article composition, blocked acceptance
+
+Implemented disabled-default selected-profile stateless composition, exact request/destination binding, durable attempts, AI draft/evaluation/export and admin preview/dispatch. Actual local Axum/browser synthetic verification passed; original workspace gate73Rust, remaining portability18, five sequential user-value application scenarios and final browser scenario. Two test-only repair groups consumed; no private transmission or shared service changes. Independent review found AC05 existing-source permission editing absent, so phase closure remains blocked. Raw33imports reverified unchanged/Git-excluded. Live runtime qualification, authorized private generation and owner voice acceptance remain pending. Environment was briefly unavailable, then restored; known nonexecuted patch resumed only after a successful read. No additional production feature was added to hide the gap.

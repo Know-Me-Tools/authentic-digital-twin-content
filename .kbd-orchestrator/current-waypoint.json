@@ -2,10 +2,11 @@
   "schemaVersion": "5",
   "generatedBy": "kbd-runtime",
   "projectionContractVersion": 2,
-  "sourceRevision": 202,
-  "derivedRevision": 202,
+  "sourceRevision": 211,
+  "derivedRevision": 211,
   "frontier": {
-    "464b5e51-b329-43fd-93b7-ba899d827cd0": 198,
+    "464b5e51-b329-43fd-93b7-ba899d827cd0": 206,
+    "f0120d8a-022d-48be-b859-1213d040f108": 1,
     "f480dc0e-b72c-4dda-88fc-06aeedbfa3f8": 4
   },
   "conflictCount": 0,
@@ -32,9 +33,9 @@
   "implementationCompleted": 23,
   "implementationTotal": 25,
   "planRevision": 1,
-  "revision": 202,
+  "revision": 211,
   "exactNextCommand": "Implement bounded selected-evidence-only composition locally; live private inference remains gated",
   "nextChange": "article-composition",
   "nextTask": "2",
-  "updatedAt": "2026-10-27T10:05:14.035660Z"
+  "updatedAt": "2026-10-28T14:27:24.229470Z"
 }

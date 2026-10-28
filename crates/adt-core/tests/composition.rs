@@ -97,24 +97,27 @@ fn prepared(
         .prepare_article(
             principal,
             &profile.id,
-            &ArticlePrepareInput {
-                expected_version: profile.version,
-                evidence_ids: vec![selected.id.clone()],
-                brief: ArticleBrief {
-                    title: "Synthetic group trip".into(),
-                    reader_problem: "BRIEF-PRIVATE-CANARY: conflicting choices delay booking"
-                        .into(),
-                    reader_stakes: "A booking deadline requires a decision".into(),
-                    audience: "trip-organizers".into(),
-                    channel: "article".into(),
-                    purpose: "Explain a choice process".into(),
-                    mechanism: "Compare constraints".into(),
-                    desired_artifact: "A decision worksheet".into(),
-                },
-            },
+            &prepare_input(profile.version, &selected.id),
         )
         .unwrap();
     (profile, packet, selected.id)
+}
+
+fn prepare_input(expected_version: u64, evidence_id: &str) -> ArticlePrepareInput {
+    ArticlePrepareInput {
+        expected_version,
+        evidence_ids: vec![evidence_id.into()],
+        brief: ArticleBrief {
+            title: "Synthetic group trip".into(),
+            reader_problem: "BRIEF-PRIVATE-CANARY: conflicting choices delay booking".into(),
+            reader_stakes: "A booking deadline requires a decision".into(),
+            audience: "trip-organizers".into(),
+            channel: "article".into(),
+            purpose: "Explain a choice process".into(),
+            mechanism: "Compare constraints".into(),
+            desired_artifact: "A decision worksheet".into(),
+        },
+    }
 }
 
 fn start(packet: &ArticlePacket, id: &str) -> ArticleCompositionStartInput {
@@ -603,4 +606,528 @@ fn prior_article_snapshot_without_attempt_history_remains_readable() {
             .composition_attempt
             .is_none()
     );
+}
+
+#[test]
+fn permission_edit_preserves_evidence_and_invalidates_inflight_composition_and_jobs() {
+    let root = tempfile::tempdir().unwrap();
+    let principal = owner();
+    let store = Store::open(root.path()).unwrap();
+    let (profile, packet, selected) = prepared(&store, &principal, true);
+    let original = store
+        .list_evidence(&principal, &profile.id)
+        .unwrap()
+        .into_iter()
+        .find(|item| item.id == selected)
+        .unwrap();
+    let attempt = start(&packet, "permission-edit-inflight");
+    store
+        .begin_article_composition(&principal, &profile.id, &packet.metadata.id, &attempt)
+        .unwrap();
+    let job = store
+        .enqueue_rebuild(&principal, &profile.id, Some(profile.version))
+        .unwrap();
+    let work = store
+        .start_rebuild(&principal, &profile.id, &job.id)
+        .unwrap()
+        .unwrap();
+    let mut permissions = original.input.permissions.clone();
+    permissions
+        .allowed_uses
+        .retain(|purpose| purpose != "generation");
+    let changed = store
+        .update_evidence_permissions(
+            &principal,
+            &profile.id,
+            &selected,
+            &EvidencePermissionUpdateInput {
+                expected_version: profile.version,
+                permissions: permissions.clone(),
+            },
+        )
+        .unwrap();
+    assert!(changed.changed);
+    assert_eq!(changed.profile_version, profile.version + 1);
+    let history = &changed.evidence.permission_history;
+    assert_eq!(history.len(), 1);
+    assert_eq!(history[0].previous, original.input.permissions);
+    assert_eq!(history[0].updated, permissions);
+    assert_eq!(history[0].changed_by, principal.subject);
+    assert_eq!(history[0].profile_version, changed.profile_version);
+    assert!(chrono::DateTime::parse_from_rfc3339(&history[0].changed_at).is_ok());
+    let mut preserved = changed.evidence.clone();
+    preserved.input.permissions = original.input.permissions.clone();
+    preserved.profile_version = original.profile_version;
+    preserved.permission_history.clear();
+    assert_eq!(preserved, original);
+    assert_eq!(
+        store.article_packet(&principal, &profile.id, &packet.metadata.id),
+        Err(Error::Conflict)
+    );
+    assert_eq!(
+        store.finish_article_composition(
+            &principal,
+            &profile.id,
+            &packet.metadata.id,
+            &attempt.request_id,
+            &draft(&packet),
+            &"c".repeat(64),
+        ),
+        Err(Error::Conflict)
+    );
+    assert_eq!(
+        store.complete_rebuild(&principal, work).unwrap().status,
+        JobStatus::Invalidated
+    );
+    store
+        .fail_article_composition(
+            &principal,
+            &profile.id,
+            &packet.metadata.id,
+            &attempt.request_id,
+            true,
+        )
+        .unwrap();
+    drop(store);
+    let store = Store::open(root.path()).unwrap();
+    let restored = store
+        .list_evidence(&principal, &profile.id)
+        .unwrap()
+        .into_iter()
+        .find(|item| item.id == selected)
+        .unwrap();
+    assert_eq!(restored, changed.evidence);
+    let snapshot: Value =
+        serde_json::from_slice(&fs::read(root.path().join("state.json")).unwrap()).unwrap();
+    assert!(snapshot["articles"][&packet.metadata.id]["payload"].is_null());
+    assert_eq!(
+        snapshot["articles"][&packet.metadata.id]["composition_attempts"][0]["status"],
+        "uncertain"
+    );
+    assert!(
+        !serde_json::to_string(&restored.permission_history)
+            .unwrap()
+            .contains(&original.input.text)
+    );
+}
+
+#[test]
+fn permission_noop_withdrawal_and_deletion_preserve_exact_audit_semantics() {
+    let root = tempfile::tempdir().unwrap();
+    let principal = owner();
+    let store = Store::open(root.path()).unwrap();
+    let profile = store
+        .create_profile(&principal, "Synthetic permission subject".into(), None)
+        .unwrap();
+    let original = store
+        .add_evidence(
+            &principal,
+            &profile.id,
+            &evidence(
+                "permission-source",
+                "SYNTHETIC-LOCAL-SOURCE words.",
+                EvidenceSplit::HeldOut,
+            ),
+        )
+        .unwrap()
+        .evidence;
+    let before = fs::read(root.path().join("state.json")).unwrap();
+    let unchanged = store
+        .update_evidence_permissions(
+            &principal,
+            &profile.id,
+            &original.id,
+            &EvidencePermissionUpdateInput {
+                expected_version: original.profile_version,
+                permissions: original.input.permissions.clone(),
+            },
+        )
+        .unwrap();
+    assert!(!unchanged.changed);
+    assert_eq!(unchanged.evidence, original);
+    assert_eq!(unchanged.profile_version, original.profile_version);
+    assert_eq!(fs::read(root.path().join("state.json")).unwrap(), before);
+    let mut withdrawn = original.input.permissions.clone();
+    withdrawn.allowed_uses.clear();
+    withdrawn.source_authority = "SYNTHETIC-PERMISSION-AUDIT-ONLY".into();
+    let updated = store
+        .update_evidence_permissions(
+            &principal,
+            &profile.id,
+            &original.id,
+            &EvidencePermissionUpdateInput {
+                expected_version: original.profile_version,
+                permissions: withdrawn,
+            },
+        )
+        .unwrap();
+    assert!(updated.evidence.input.permissions.allowed_uses.is_empty());
+    assert_eq!(updated.evidence.input.split, EvidenceSplit::HeldOut);
+    drop(store);
+    let store = Store::open(root.path()).unwrap();
+    assert_eq!(
+        store.list_evidence(&principal, &profile.id).unwrap(),
+        vec![updated.evidence.clone()]
+    );
+    let restored = store
+        .update_evidence_permissions(
+            &principal,
+            &profile.id,
+            &original.id,
+            &EvidencePermissionUpdateInput {
+                expected_version: updated.profile_version,
+                permissions: original.input.permissions.clone(),
+            },
+        )
+        .unwrap();
+    assert_eq!(restored.profile_version, original.profile_version + 2);
+    assert_eq!(restored.evidence.permission_history.len(), 2);
+    assert_eq!(
+        restored.evidence.permission_history[1].previous,
+        updated.evidence.input.permissions
+    );
+    let unedited = store
+        .add_evidence(
+            &principal,
+            &profile.id,
+            &evidence(
+                "unedited-source",
+                "SYNTHETIC-UNEDITED-SOURCE words.",
+                EvidenceSplit::HeldOut,
+            ),
+        )
+        .unwrap()
+        .evidence;
+    store
+        .delete_evidence(&principal, &profile.id, &original.id)
+        .unwrap();
+    store
+        .delete_evidence(&principal, &profile.id, &unedited.id)
+        .unwrap();
+    let repeated = store
+        .delete_evidence(&principal, &profile.id, &original.id)
+        .unwrap();
+    assert!(repeated.already_revoked);
+    drop(store);
+    let store = Store::open(root.path()).unwrap();
+    assert!(
+        store
+            .list_evidence(&principal, &profile.id)
+            .unwrap()
+            .is_empty()
+    );
+    let saved = fs::read_to_string(root.path().join("state.json")).unwrap();
+    assert!(!saved.contains("SYNTHETIC-LOCAL-SOURCE"));
+    assert!(!saved.contains("SYNTHETIC-UNEDITED-SOURCE"));
+    let snapshot: Value = serde_json::from_str(&saved).unwrap();
+    let edited_tombstone = &snapshot["tombstones"][&original.id];
+    assert_eq!(
+        edited_tombstone["permission_history"],
+        serde_json::to_value(&restored.evidence.permission_history).unwrap()
+    );
+    assert_eq!(
+        edited_tombstone["permission_history"][0]["updated"]["source_authority"],
+        "SYNTHETIC-PERMISSION-AUDIT-ONLY"
+    );
+    assert_eq!(
+        edited_tombstone["final_permissions"],
+        serde_json::to_value(&restored.evidence.input.permissions).unwrap()
+    );
+    let unedited_tombstone = &snapshot["tombstones"][&unedited.id];
+    assert!(unedited_tombstone.get("permission_history").is_none());
+    assert_eq!(
+        unedited_tombstone["final_permissions"],
+        serde_json::to_value(&unedited.input.permissions).unwrap()
+    );
+    for tombstone in [edited_tombstone, unedited_tombstone] {
+        for field in ["text", "reviewed_spans", "context", "source_id", "input"] {
+            assert!(tombstone.get(field).is_none(), "tombstone kept {field}");
+        }
+    }
+}
+
+#[test]
+fn permission_updates_reject_stale_foreign_deleted_and_collection_withdrawal() {
+    let root = tempfile::tempdir().unwrap();
+    let principal = owner();
+    let store = Store::open(root.path()).unwrap();
+    let (profile, _, selected) = prepared(&store, &principal, true);
+    let original = store
+        .list_evidence(&principal, &profile.id)
+        .unwrap()
+        .into_iter()
+        .find(|item| item.id == selected)
+        .unwrap();
+    let mut input = EvidencePermissionUpdateInput {
+        expected_version: profile.version - 1,
+        permissions: original.input.permissions.clone(),
+    };
+    let before = fs::read(root.path().join("state.json")).unwrap();
+    assert_eq!(
+        store.update_evidence_permissions(&principal, &profile.id, &selected, &input),
+        Err(Error::Conflict)
+    );
+    input.expected_version = profile.version;
+    let foreign = Principal {
+        tenant_id: "other-tenant".into(),
+        ..principal.clone()
+    };
+    assert_eq!(
+        store.update_evidence_permissions(&foreign, &profile.id, &selected, &input),
+        Err(Error::NotFound)
+    );
+    let denied = Principal {
+        profile_ids: vec![],
+        ..principal.clone()
+    };
+    assert_eq!(
+        store.update_evidence_permissions(&denied, &profile.id, &selected, &input),
+        Err(Error::NotFound)
+    );
+    input.permissions.consent_confirmed = false;
+    assert!(matches!(
+        store.update_evidence_permissions(&principal, &profile.id, &selected, &input),
+        Err(Error::Validation(_))
+    ));
+    assert_eq!(fs::read(root.path().join("state.json")).unwrap(), before);
+    let other = store
+        .create_profile(&principal, "Other synthetic profile".into(), None)
+        .unwrap();
+    input.expected_version = other.version;
+    input.permissions.consent_confirmed = true;
+    assert_eq!(
+        store.update_evidence_permissions(&principal, &other.id, &selected, &input),
+        Err(Error::NotFound)
+    );
+    let deleted = store
+        .delete_evidence(&principal, &profile.id, &selected)
+        .unwrap();
+    input.expected_version = deleted.profile_version;
+    let before_deleted = fs::read(root.path().join("state.json")).unwrap();
+    assert_eq!(
+        store.update_evidence_permissions(&principal, &profile.id, &selected, &input),
+        Err(Error::NotFound)
+    );
+    assert_eq!(
+        fs::read(root.path().join("state.json")).unwrap(),
+        before_deleted
+    );
+    let mut json = serde_json::to_value(&input).unwrap();
+    json["text"] = Value::String("must not edit source".into());
+    assert!(serde_json::from_value::<EvidencePermissionUpdateInput>(json).is_err());
+}
+
+#[test]
+fn prior_evidence_snapshot_without_permission_history_remains_readable() {
+    let root = tempfile::tempdir().unwrap();
+    let principal = owner();
+    let store = Store::open(root.path()).unwrap();
+    let (profile, packet, selected) = prepared(&store, &principal, true);
+    drop(store);
+    let path = root.path().join("state.json");
+    // Stores written before permission history existed have no such key, and their active
+    // article corpus hashes cover that exact Evidence shape. Unedited evidence must still
+    // serialize without the key, or an existing article fails validation on open.
+    let snapshot: Value = serde_json::from_slice(&fs::read(&path).unwrap()).unwrap();
+    assert!(
+        snapshot["evidence"]
+            .as_object()
+            .unwrap()
+            .values()
+            .all(|item| item.get("permission_history").is_none())
+    );
+    let store = Store::open(root.path()).unwrap();
+    assert_eq!(
+        store
+            .article_metadata(&principal, &profile.id, &packet.metadata.id)
+            .unwrap()
+            .status,
+        ArticleStatus::Prepared
+    );
+    assert!(
+        store
+            .list_evidence(&principal, &profile.id)
+            .unwrap()
+            .into_iter()
+            .find(|item| item.id == selected)
+            .unwrap()
+            .permission_history
+            .is_empty()
+    );
+}
+
+#[test]
+fn evidence_snapshot_pairs_permissions_with_the_version_used_to_reject_stale_edits() {
+    let root = tempfile::tempdir().unwrap();
+    let principal = owner();
+    let store = Store::open(root.path()).unwrap();
+    let (profile, _, selected) = prepared(&store, &principal, true);
+    let before = store.evidence_snapshot(&principal, &profile.id).unwrap();
+    let original = before
+        .evidence
+        .iter()
+        .find(|item| item.id == selected)
+        .unwrap();
+    let mut withdrawn = original.input.permissions.clone();
+    withdrawn.allowed_uses.clear();
+    let updated = store
+        .update_evidence_permissions(
+            &principal,
+            &profile.id,
+            &selected,
+            &EvidencePermissionUpdateInput {
+                expected_version: before.profile.version,
+                permissions: withdrawn,
+            },
+        )
+        .unwrap();
+    assert_eq!(
+        store.update_evidence_permissions(
+            &principal,
+            &profile.id,
+            &selected,
+            &EvidencePermissionUpdateInput {
+                expected_version: before.profile.version,
+                permissions: original.input.permissions.clone(),
+            },
+        ),
+        Err(Error::Conflict)
+    );
+    let after = store.evidence_snapshot(&principal, &profile.id).unwrap();
+    assert_eq!(after.profile.version, updated.profile_version);
+    assert_eq!(
+        after.evidence.iter().find(|item| item.id == selected),
+        Some(&updated.evidence)
+    );
+    assert_eq!(
+        after.evidence,
+        store.list_evidence(&principal, &profile.id).unwrap()
+    );
+    assert!(
+        after
+            .evidence
+            .iter()
+            .all(|item| item.profile_version <= after.profile.version)
+    );
+    let foreign = Principal {
+        tenant_id: "foreign-tenant".into(),
+        ..principal.clone()
+    };
+    assert_eq!(
+        store.evidence_snapshot(&foreign, &profile.id),
+        Err(Error::NotFound)
+    );
+}
+
+#[test]
+fn withdrawn_generation_source_is_refused_for_fresh_work_until_re_permissioned() {
+    let root = tempfile::tempdir().unwrap();
+    let principal = owner();
+    let store = Store::open(root.path()).unwrap();
+    let (profile, _, selected) = prepared(&store, &principal, true);
+    let original = store
+        .list_evidence(&principal, &profile.id)
+        .unwrap()
+        .into_iter()
+        .find(|item| item.id == selected)
+        .unwrap()
+        .input
+        .permissions;
+    let mut withdrawn = original.clone();
+    withdrawn.allowed_uses.retain(|value| value != "generation");
+    let updated = store
+        .update_evidence_permissions(
+            &principal,
+            &profile.id,
+            &selected,
+            &EvidencePermissionUpdateInput {
+                expected_version: profile.version,
+                permissions: withdrawn,
+            },
+        )
+        .unwrap();
+    assert!(updated.changed);
+    let before = fs::read(root.path().join("state.json")).unwrap();
+    assert!(matches!(
+        store.prepare_article(
+            &principal,
+            &profile.id,
+            &prepare_input(updated.profile_version, &selected)
+        ),
+        Err(Error::Validation(_))
+    ));
+    assert_eq!(fs::read(root.path().join("state.json")).unwrap(), before);
+    let restored = store
+        .update_evidence_permissions(
+            &principal,
+            &profile.id,
+            &selected,
+            &EvidencePermissionUpdateInput {
+                expected_version: updated.profile_version,
+                permissions: original,
+            },
+        )
+        .unwrap();
+    let fresh = store
+        .prepare_article(
+            &principal,
+            &profile.id,
+            &prepare_input(restored.profile_version, &selected),
+        )
+        .unwrap();
+    assert_eq!(fresh.metadata.profile_version, restored.profile_version);
+    assert!(!fresh.excerpts.is_empty());
+    assert!(
+        fresh
+            .excerpts
+            .iter()
+            .all(|excerpt| excerpt.evidence_id == selected)
+    );
+}
+
+#[test]
+fn tombstones_written_before_audit_retention_still_load_and_stay_unchanged() {
+    let root = tempfile::tempdir().unwrap();
+    let principal = owner();
+    let store = Store::open(root.path()).unwrap();
+    let profile = store
+        .create_profile(&principal, "Synthetic legacy tombstone".into(), None)
+        .unwrap();
+    let source = store
+        .add_evidence(
+            &principal,
+            &profile.id,
+            &evidence(
+                "legacy-source",
+                "SYNTHETIC-LEGACY-SOURCE words.",
+                EvidenceSplit::HeldOut,
+            ),
+        )
+        .unwrap()
+        .evidence;
+    store
+        .delete_evidence(&principal, &profile.id, &source.id)
+        .unwrap();
+    drop(store);
+    // Tombstones are not hashed, so removing the retention fields reproduces exactly the
+    // shape persisted before audit retention existed.
+    let path = root.path().join("state.json");
+    let mut snapshot: Value = serde_json::from_slice(&fs::read(&path).unwrap()).unwrap();
+    let tombstone = snapshot["tombstones"][&source.id].as_object_mut().unwrap();
+    tombstone.remove("final_permissions");
+    tombstone.remove("permission_history");
+    let legacy = tombstone.clone();
+    fs::write(&path, serde_json::to_vec_pretty(&snapshot).unwrap()).unwrap();
+    let store = Store::open(root.path()).unwrap();
+    assert!(
+        store
+            .delete_evidence(&principal, &profile.id, &source.id)
+            .unwrap()
+            .already_revoked
+    );
+    store
+        .create_profile(&principal, "Synthetic persist trigger".into(), None)
+        .unwrap();
+    let saved: Value = serde_json::from_slice(&fs::read(&path).unwrap()).unwrap();
+    assert_eq!(saved["tombstones"][&source.id], Value::Object(legacy));
 }

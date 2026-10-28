@@ -61,6 +61,61 @@ article preparation. Existing local-only evidence is not silently upgraded. The
 extra purposes express consent; they do not claim that upstream retention can be
 eliminated or that a local deletion recalls bytes already sent.
 
+## Edit an existing source's permissions
+
+Authenticated `POST /api/v1/profiles/{profile}/evidence/{evidence}/permissions`
+updates the existing source rather than attempting to re-ingest duplicate bytes:
+
+```json
+{
+  "expected_version": 4,
+  "permissions": {
+    "consent_confirmed": true,
+    "allowed_uses": ["voice_analysis"],
+    "source_authority": "Record the actual authority for this permission decision"
+  }
+}
+```
+
+Read `GET /api/v1/profiles/{profile}/evidence` to obtain `profile` and `evidence`
+from one atomic snapshot. Use that snapshot's `profile.version` as
+`expected_version` when editing the permissions it shows. Do not combine a
+separate profile read with an older evidence response: a concurrent edit could
+otherwise bind stale permissions to a newer version. A concurrent change after
+the snapshot is rejected by the update's version check.
+
+The update response contains `evidence`,
+`profile_version` and `changed`. A change advances the profile version and appends
+`permission_history` with `previous`, `updated`, `changed_at`, `changed_by` and
+`profile_version`. The authenticated operator supplies the audit identity; the
+request cannot override it. The source ID, text bytes/hash, authorship, context,
+reviewed spans, original review and training/held-out split are preserved. An
+identical update returns `changed:false` without another audit entry or version
+advance. Unknown fields, stale versions and unavailable sources are rejected.
+
+An update may set `allowed_uses:[]` while retaining collection consent. This
+retains the canonical original but removes its permitted uses; it does not mean
+the source was deleted. Use the separate evidence deletion operation to revoke
+collection and remove the source body. Initial ingestion still requires at least
+one use.
+
+Deletion removes the source body and every evidence input field except the
+permission grant, and keeps the permission audit on the local revocation tombstone: `permission_history`
+(omitted when the source was never edited) and `final_permissions`, the grant in
+force at deletion. The authorization basis is operator-entered text kept as audit
+metadata; anything pasted into it survives deletion. No API reads tombstones yet.
+Tombstones written before this change have neither field and their audit cannot be
+recovered. The format change is one-way: a binary from before this change cannot
+open a store that holds such a tombstone, and rollback is not supported.
+
+Permission changes invalidate existing derived article payloads, evaluations and
+exports, and fence in-flight finalization. A late provider response cannot restore
+an invalidated article; its metadata receipt remains uncertain. Restoring a use
+does not resurrect an old article: prepare a new packet from the current source
+version. Evidence consent also does not enable a provider grant, authorize a new
+destination, or start a remote operation. The uncomfortable limit remains that
+changing local permissions cannot recall bytes already sent to a provider.
+
 ## Preview, then dispatch once
 
 Authenticated `GET /api/v1/profiles/{profile}/articles/{article}/composition`
@@ -137,6 +192,10 @@ treated as unresolved; the application does not silently redispatch it.
 canonical files and HTTP with a deterministic synthetic peer: preview/dispatch,
 selected-only payload, evaluation/export, restart/replay, authorization and hash
 failures, rejected tool/refusal/truncated results, timeout and in-flight revocation.
+The permission-edit scenario follows an existing selected source through compose,
+evaluate, export, permission removal, restart, restoration and a new explicit
+grant check. It also checks audit/source preservation, stale and foreign edits,
+deleted-source rejection and permission changes during an in-flight response.
 Those tests are phase-boundary checks. No fixture is authentic owner evidence or
 an actual LLM response. Generated artifact code is never executed by composition;
 artifact usability and voice need their own recorded evaluation.

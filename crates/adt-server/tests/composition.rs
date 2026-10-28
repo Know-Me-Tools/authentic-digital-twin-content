@@ -800,6 +800,425 @@ async fn composition_route_enforces_credential_timing_byte_bounds_and_no_retry()
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn permission_edits_preserve_originals_and_invalidate_article_work_across_restart() {
+    let peer = Peer::new().await;
+    let mut server = Server::new().await;
+    let profile = server.profile().await;
+    let selected = server
+        .add(&profile, "permission-selected", ORIGINAL, "training", true)
+        .await;
+    server
+        .add(&profile, "permission-heldout", HELD_OUT, "held_out", false)
+        .await;
+    let evidence_id = selected["id"].as_str().unwrap();
+    let permission_route = format!("/api/v1/profiles/{profile}/evidence/{evidence_id}/permissions");
+    let state_path = server.directory.path().join("data").join("state.json");
+    server.enable(&profile, &peer, 10_000).await;
+
+    // Given an existing selected original, establish a usable draft and export.
+    let packet = server.prepare(&profile, evidence_id).await;
+    let article_route = route(&profile, &packet);
+    let preview = ok(server
+        .get(&format!("{article_route}/composition"), OWNER)
+        .await)
+    .await;
+    let original_request = input(&preview, "before-permission-edit");
+    let composed = ok(server
+        .post(
+            &format!("{article_route}/compose"),
+            OWNER,
+            &original_request,
+        )
+        .await)
+    .await;
+    assert!(!composed["draft"].is_null());
+    assert_eq!(
+        ok(server
+            .get(&format!("{article_route}/evaluation"), OWNER)
+            .await)
+        .await["held_out"]
+            .as_array()
+            .unwrap()
+            .len(),
+        1
+    );
+    assert_eq!(
+        ok(server.get(&format!("{article_route}/export"), OWNER).await).await["manifest"]["composition_attempt"]
+            ["status"],
+        "succeeded"
+    );
+    assert_eq!(peer.count(), 1);
+
+    let original_permissions = selected["permissions"].clone();
+    let mut reduced = original_permissions.clone();
+    reduced["allowed_uses"] = json!(["voice_analysis", "external_generation", "remote_retention"]);
+    let initial_version = preview["expected_version"].as_u64().unwrap();
+    let update = json!({"expected_version":initial_version,"permissions":reduced});
+    let evidence_route = format!("/api/v1/profiles/{profile}/evidence");
+    let before = ok(server.get(&evidence_route, OWNER).await).await;
+    assert_eq!(before["profile"]["version"], initial_version);
+    assert_eq!(before["profile"]["id"], profile);
+    let assert_permission_snapshot = |snapshot: &Value| {
+        let source = snapshot["evidence"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|source| source["id"] == evidence_id)
+            .unwrap();
+        match snapshot["profile"]["version"].as_u64().unwrap() {
+            version if version == initial_version => assert_eq!(
+                source["permissions"], original_permissions,
+                "old profile version must carry old permissions"
+            ),
+            version if version == initial_version + 1 => assert_eq!(
+                source["permissions"], reduced,
+                "new profile version must carry new permissions"
+            ),
+            version => panic!("unexpected concurrent snapshot version {version}"),
+        }
+    };
+    assert_permission_snapshot(&before);
+    // These requests race through the real HTTP server. A snapshot may linearize
+    // before or after the edit, but cannot bind old permissions to a new version.
+    let (edited, concurrent_read) = tokio::join!(
+        server.post(&permission_route, OWNER, &update),
+        server.get(&evidence_route, OWNER),
+    );
+    let changed = ok(edited).await;
+    let concurrent = ok(concurrent_read).await;
+    assert_permission_snapshot(&concurrent);
+    let after = ok(server.get(&evidence_route, OWNER).await).await;
+    assert_eq!(after["profile"]["version"], initial_version + 1);
+    assert_permission_snapshot(&after);
+    eprintln!(
+        "Permission snapshot: before, concurrent and after HTTP reads bind permissions to one profile version; concurrent read observed version {}.",
+        concurrent["profile"]["version"]
+    );
+    assert_eq!(changed["changed"], true);
+    assert_eq!(changed["profile_version"], initial_version + 1);
+    let preserved_fields = [
+        "id",
+        "profile_id",
+        "tenant_id",
+        "source_id",
+        "text",
+        "content_sha256",
+        "created_at",
+        "revoked_at",
+        "authorship",
+        "context",
+        "reviewed_spans",
+        "span_review",
+        "span_review_confirmed",
+        "split",
+    ];
+    for field in preserved_fields {
+        assert_eq!(
+            changed["evidence"][field], selected[field],
+            "permission edit changed original field {field}"
+        );
+    }
+    let history = &changed["evidence"]["permission_history"];
+    assert_eq!(history.as_array().unwrap().len(), 1);
+    assert_eq!(history[0]["previous"], original_permissions);
+    assert_eq!(history[0]["updated"], reduced);
+    assert_eq!(history[0]["changed_by"], "owner");
+    assert_eq!(history[0]["profile_version"], initial_version + 1);
+    assert!(!history[0]["changed_at"].as_str().unwrap().is_empty());
+    for suffix in ["", "/evaluation", "/export", "/composition"] {
+        assert_eq!(
+            server
+                .get(&format!("{article_route}{suffix}"), OWNER)
+                .await
+                .status(),
+            StatusCode::CONFLICT,
+            "generation removal must invalidate {suffix}"
+        );
+    }
+    assert_eq!(
+        server
+            .post(
+                &format!("{article_route}/compose"),
+                OWNER,
+                &original_request
+            )
+            .await
+            .status(),
+        StatusCode::CONFLICT
+    );
+    assert_eq!(peer.count(), 1);
+    server.restart().await;
+    let sources = ok(server
+        .get(&format!("/api/v1/profiles/{profile}/evidence"), OWNER)
+        .await)
+    .await;
+    assert_eq!(sources["profile"]["version"], changed["profile_version"]);
+    assert_eq!(
+        sources["evidence"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|source| source["id"] == evidence_id)
+            .unwrap(),
+        &changed["evidence"]
+    );
+    assert_eq!(
+        server
+            .get(&format!("{article_route}/export"), OWNER)
+            .await
+            .status(),
+        StatusCode::CONFLICT
+    );
+    eprintln!(
+        "Permission edit: generation removal preserves original bytes/review and operator audit across restart; old draft/evaluation/export/preview are invalidated with no redispatch."
+    );
+
+    // Restoring a use advances version but cannot resurrect the old article.
+    let restored = ok(server.post(&permission_route, OWNER, &json!({"expected_version":changed["profile_version"],"permissions":original_permissions})).await).await;
+    assert_eq!(restored["profile_version"], initial_version + 2);
+    assert_eq!(
+        restored["evidence"]["permission_history"]
+            .as_array()
+            .unwrap()
+            .len(),
+        2
+    );
+    assert_eq!(
+        server.get(&article_route, OWNER).await.status(),
+        StatusCode::CONFLICT
+    );
+    let restore_input = json!({"expected_version":restored["profile_version"],"permissions":restored["evidence"]["permissions"]});
+    let before_noop = std::fs::read(&state_path).unwrap();
+    let noop = ok(server.post(&permission_route, OWNER, &restore_input).await).await;
+    assert_eq!(noop["changed"], false);
+    assert_eq!(noop["profile_version"], restored["profile_version"]);
+    assert_eq!(noop["evidence"], restored["evidence"]);
+    assert_eq!(std::fs::read(&state_path).unwrap(), before_noop);
+
+    // Reject stale, foreign-tenant and body-smuggled authority edits atomically.
+    let baseline = std::fs::read(&state_path).unwrap();
+    assert_eq!(
+        server
+            .post(&permission_route, OWNER, &update)
+            .await
+            .status(),
+        StatusCode::CONFLICT
+    );
+    assert_eq!(
+        server
+            .post(&permission_route, FOREIGN, &restore_input)
+            .await
+            .status(),
+        StatusCode::NOT_FOUND
+    );
+    let mut forged = restore_input.clone();
+    forged["changed_by"] = json!("someone-else");
+    assert_eq!(
+        server
+            .post(&permission_route, OWNER, &forged)
+            .await
+            .status(),
+        StatusCode::BAD_REQUEST
+    );
+    let mut nested = restore_input.clone();
+    nested["permissions"]["provider_grant"] = json!(true);
+    assert_eq!(
+        server
+            .post(&permission_route, OWNER, &nested)
+            .await
+            .status(),
+        StatusCode::BAD_REQUEST
+    );
+    assert_eq!(std::fs::read(&state_path).unwrap(), baseline);
+    eprintln!(
+        "Permission edit: restore advances version without resurrecting old work; no-op, stale, foreign and unknown-field requests leave canonical state unchanged."
+    );
+
+    // Local evidence consent never substitutes for the explicit provider grant.
+    server.config["composition"]["enabled"] = json!(false);
+    server.restart().await;
+    let fresh_packet = server.prepare(&profile, evidence_id).await;
+    let fresh_route = route(&profile, &fresh_packet);
+    let disabled = ok(server
+        .get(&format!("{fresh_route}/composition"), OWNER)
+        .await)
+    .await;
+    assert_eq!(disabled["available"], false);
+    let mut denied_request = input(&disabled, "no-grant-after-restore");
+    denied_request["request_sha256"] = json!("0".repeat(64));
+    assert_eq!(
+        server
+            .post(&format!("{fresh_route}/compose"), OWNER, &denied_request)
+            .await
+            .status(),
+        StatusCode::NOT_FOUND
+    );
+    assert_eq!(peer.count(), 1);
+    server.config["composition"]["enabled"] = json!(true);
+    server.restart().await;
+    let fresh_preview = ok(server
+        .get(&format!("{fresh_route}/composition"), OWNER)
+        .await)
+    .await;
+    assert_eq!(fresh_preview["available"], true);
+    let fresh = ok(server
+        .post(
+            &format!("{fresh_route}/compose"),
+            OWNER,
+            &input(&fresh_preview, "after-explicit-grant"),
+        )
+        .await)
+    .await;
+    assert_eq!(fresh["composition_attempt"]["status"], "succeeded");
+    assert_eq!(peer.count(), 2);
+    eprintln!(
+        "Permission edit: a fresh packet composes only after explicit destination enablement; permission restoration itself sends nothing."
+    );
+
+    // A later permission withdrawal fences a response already in flight.
+    peer.mode("held");
+    let pending_packet = server.prepare(&profile, evidence_id).await;
+    let pending_route = route(&profile, &pending_packet);
+    let pending_preview = ok(server
+        .get(&format!("{pending_route}/composition"), OWNER)
+        .await)
+    .await;
+    let pending_request = input(&pending_preview, "permission-edit-during-request");
+    let url = format!("{}{pending_route}/compose", server.base);
+    let http = server.http.clone();
+    let pending = tokio::spawn(async move {
+        http.post(url)
+            .bearer_auth(OWNER)
+            .json(&pending_request)
+            .send()
+            .await
+            .unwrap()
+    });
+    peer.wait_for(3).await;
+    let mut empty = original_permissions.clone();
+    empty["allowed_uses"] = json!([]);
+    let withdrawn = ok(server
+        .post(
+            &permission_route,
+            OWNER,
+            &json!({"expected_version":restored["profile_version"],"permissions":empty}),
+        )
+        .await)
+    .await;
+    assert_eq!(
+        withdrawn["evidence"]["permissions"]["allowed_uses"],
+        json!([])
+    );
+    peer.state.release.notify_one();
+    assert_eq!(pending.await.unwrap().status(), StatusCode::CONFLICT);
+    server.restart().await;
+    assert_eq!(
+        server
+            .get(&format!("{pending_route}/export"), OWNER)
+            .await
+            .status(),
+        StatusCode::CONFLICT
+    );
+    let snapshot: Value = serde_json::from_slice(&std::fs::read(&state_path).unwrap()).unwrap();
+    let record = &snapshot["articles"][pending_packet["metadata"]["id"].as_str().unwrap()];
+    assert_eq!(record["payload"], Value::Null);
+    assert_eq!(
+        record["composition_attempts"][0]["request_id"],
+        "permission-edit-during-request"
+    );
+    assert_eq!(record["composition_attempts"][0]["status"], "uncertain");
+    let sources = ok(server
+        .get(&format!("/api/v1/profiles/{profile}/evidence"), OWNER)
+        .await)
+    .await;
+    let retained = sources["evidence"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|source| source["id"] == evidence_id)
+        .unwrap();
+    assert_eq!(retained, &withdrawn["evidence"]);
+    for field in preserved_fields {
+        assert_eq!(
+            retained[field], selected[field],
+            "in-flight edit changed original field {field}"
+        );
+    }
+    assert_eq!(peer.count(), 3);
+    eprintln!(
+        "Permission edit: empty uses persist after restart; late response cannot install a draft; uncertain attempt remains while original source bytes/review survive."
+    );
+
+    // Deletion keeps the permission audit and final grant on the tombstone, never the body.
+    let mut marked = empty.clone();
+    marked["source_authority"] = json!("SYNTHETIC-HTTP-AUDIT-MARKER");
+    let marked = ok(server
+        .post(
+            &permission_route,
+            OWNER,
+            &json!({"expected_version":withdrawn["profile_version"],"permissions":marked}),
+        )
+        .await)
+    .await;
+    assert!(marked["changed"].as_bool().unwrap());
+
+    // Deleted evidence cannot be restored by the permission operation.
+    let deleted = server
+        .http
+        .delete(format!(
+            "{}/api/v1/profiles/{profile}/evidence/{evidence_id}",
+            server.base
+        ))
+        .bearer_auth(OWNER)
+        .send()
+        .await
+        .unwrap();
+    ok(deleted).await;
+    let current = ok(server
+        .get(&format!("/api/v1/profiles/{profile}"), OWNER)
+        .await)
+    .await;
+    let baseline = std::fs::read(&state_path).unwrap();
+    assert_eq!(
+        server
+            .post(
+                &permission_route,
+                OWNER,
+                &json!({"expected_version":current["version"],"permissions":original_permissions})
+            )
+            .await
+            .status(),
+        StatusCode::NOT_FOUND
+    );
+    assert_eq!(std::fs::read(&state_path).unwrap(), baseline);
+    assert_eq!(peer.count(), 3);
+    server.restart().await;
+    let saved = std::fs::read_to_string(&state_path).unwrap();
+    assert!(!saved.contains("SYNTHETIC_SELECTED_7341"));
+    let snapshot: Value = serde_json::from_str(&saved).unwrap();
+    let tombstone = &snapshot["tombstones"][evidence_id];
+    assert_eq!(
+        tombstone["permission_history"],
+        marked["evidence"]["permission_history"]
+    );
+    let history = tombstone["permission_history"].as_array().unwrap();
+    assert_eq!(
+        history.last().unwrap()["updated"]["source_authority"],
+        "SYNTHETIC-HTTP-AUDIT-MARKER"
+    );
+    assert_eq!(
+        tombstone["final_permissions"],
+        marked["evidence"]["permissions"]
+    );
+    for field in ["text", "reviewed_spans", "context", "source_id"] {
+        assert!(tombstone.get(field).is_none(), "tombstone kept {field}");
+    }
+    eprintln!(
+        "Permission edit: deleted-source update is rejected without source resurrection or remote dispatch; tombstone keeps permission audit and final grant without the body after restart."
+    );
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn timeout_and_inflight_revocation_preserve_uncertainty_without_committing_a_draft() {
     let peer = Peer::new().await;
     let mut server = Server::new().await;

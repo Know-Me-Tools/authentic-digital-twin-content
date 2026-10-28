@@ -63,6 +63,35 @@ pub struct EvidencePermissions {
 
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
+pub struct EvidencePermissionUpdateInput {
+    pub expected_version: u64,
+    pub permissions: EvidencePermissions,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+pub struct EvidencePermissionChange {
+    pub previous: EvidencePermissions,
+    pub updated: EvidencePermissions,
+    pub changed_at: String,
+    pub changed_by: String,
+    pub profile_version: u64,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+pub struct EvidencePermissionUpdateResult {
+    pub evidence: Evidence,
+    pub profile_version: u64,
+    pub changed: bool,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+pub struct EvidenceSnapshot {
+    pub profile: Profile,
+    pub evidence: Vec<Evidence>,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
 pub struct ReviewedSpan {
     pub start_byte: usize,
     pub end_byte: usize,
@@ -100,6 +129,10 @@ pub struct Evidence {
     pub revoked_at: Option<String>,
     pub profile_version: u64,
     pub span_review: Option<SpanReview>,
+    /// Omitted when empty so unedited evidence keeps the pre-history serialization that
+    /// existing article corpus hashes were computed over.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub permission_history: Vec<EvidencePermissionChange>,
     #[serde(flatten)]
     pub input: EvidenceInput,
 }

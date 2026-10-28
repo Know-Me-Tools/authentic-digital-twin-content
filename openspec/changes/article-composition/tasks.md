@@ -16,3 +16,5 @@ Task assignments are keyed by article-composition / article-composition / backen
 
 ## 5. Integration
 - [ ] 5.1 Run the complete local boundary, independent review and bounded repairs; record verified limitations and preserve the deliverable.
+
+Continuation mapping (same task identities): task 2 owns the existing-source permission update and audit/invalidation; task 3 its scoped REST endpoint; task 4 its existing-evidence editor; task 5 the completed-set real-path verification and independent review. See the phase plan for separate new allowance and retained initial failure.

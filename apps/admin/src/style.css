@@ -108,6 +108,9 @@ fieldset:disabled { opacity: .7; }
 .source-heading h3 { overflow-wrap: anywhere; }
 .source-context { color: var(--muted); font-size: .76rem; margin: 4px 0 10px; overflow-wrap: anywhere; }
 .source-heading button { margin-top: -7px; }
+.source-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.permission-history { padding-left: 20px; font-size: .76rem; overflow-wrap: anywhere; }
+.permission-history li + li { margin-top: 16px; }
 .tags { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
 .status { display: inline-block; padding: 3px 7px; background: #edf1ee; color: #516258; font-size: .65rem; border: 1px solid #dde4de; border-radius: 4px; line-height: 1.4; text-transform: capitalize; }
 .held-out { background: #f3f0e6; border-color: #e4ddc6; color: #72612f; }

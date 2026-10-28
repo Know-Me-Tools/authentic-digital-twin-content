@@ -22,6 +22,12 @@ struct Tombstone {
     content_sha256: String,
     revoked_by: String,
     receipt: RevocationReceipt,
+    /// Permission audit retained after the source payload is removed. Holds no source text.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    permission_history: Vec<EvidencePermissionChange>,
+    /// Grant in force at deletion. Absent on tombstones written before audit retention.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    final_permissions: Option<EvidencePermissions>,
 }
 
 #[derive(Clone, Serialize, Deserialize)]
@@ -254,7 +260,7 @@ impl Store {
     ) -> Result<AddEvidenceResult> {
         // Authorization precedes input validation to avoid probing other profiles.
         self.get_profile(principal, profile_id)?;
-        validate_input(input)?;
+        validate_input(input, true)?;
         let content_sha256 = format!("{:x}", Sha256::digest(input.text.as_bytes()));
         self.transact(|state| {
             authorize(state, principal, profile_id)?;
@@ -288,6 +294,7 @@ impl Store {
                     reviewed_at: created_at,
                     content_sha256,
                 }),
+                permission_history: Vec::new(),
                 input: input.clone(),
             };
             state.evidence.insert(evidence.id.clone(), evidence.clone());
@@ -299,15 +306,70 @@ impl Store {
         })
     }
 
+    pub fn update_evidence_permissions(
+        &self,
+        principal: &Principal,
+        profile_id: &str,
+        evidence_id: &str,
+        input: &EvidencePermissionUpdateInput,
+    ) -> Result<EvidencePermissionUpdateResult> {
+        self.transact(|state| {
+            let version = authorize(state, principal, profile_id)?.version;
+            let mut evidence = state
+                .evidence
+                .get(evidence_id)
+                .filter(|e| e.profile_id == profile_id && e.tenant_id == principal.tenant_id)
+                .cloned()
+                .ok_or(Error::NotFound)?;
+            if version != input.expected_version {
+                return Err(Error::Conflict);
+            }
+            validate_permissions(&input.permissions, false)?;
+            if evidence.input.permissions == input.permissions {
+                return Ok(EvidencePermissionUpdateResult {
+                    evidence,
+                    profile_version: version,
+                    changed: false,
+                });
+            }
+            let version = advance_version(state, profile_id)?;
+            evidence.permission_history.push(EvidencePermissionChange {
+                previous: evidence.input.permissions.clone(),
+                updated: input.permissions.clone(),
+                changed_at: now(),
+                changed_by: principal.subject.clone(),
+                profile_version: version,
+            });
+            evidence.input.permissions = input.permissions.clone();
+            evidence.profile_version = version;
+            state.evidence.insert(evidence.id.clone(), evidence.clone());
+            invalidate_jobs(state, profile_id)?;
+            Ok(EvidencePermissionUpdateResult {
+                evidence,
+                profile_version: version,
+                changed: true,
+            })
+        })
+    }
+
     pub fn list_evidence(&self, principal: &Principal, profile_id: &str) -> Result<Vec<Evidence>> {
+        Ok(self.evidence_snapshot(principal, profile_id)?.evidence)
+    }
+
+    pub fn evidence_snapshot(
+        &self,
+        principal: &Principal,
+        profile_id: &str,
+    ) -> Result<EvidenceSnapshot> {
         let state = self.state()?;
-        authorize(&state, principal, profile_id)?;
-        Ok(state
+        let profile = authorize(&state, principal, profile_id)?.clone();
+        let evidence = state
             .evidence
             .values()
             .filter(|e| e.profile_id == profile_id && e.tenant_id == principal.tenant_id)
             .cloned()
-            .collect())
+            .collect();
+        Ok(EvidenceSnapshot { profile, evidence })
     }
 
     pub fn delete_evidence(
@@ -362,6 +424,8 @@ impl Store {
                     content_sha256: evidence.content_sha256,
                     revoked_by: principal.subject.clone(),
                     receipt: receipt.clone(),
+                    permission_history: evidence.permission_history,
+                    final_permissions: Some(evidence.input.permissions),
                 },
             );
             Ok(receipt)
@@ -590,7 +654,7 @@ fn validate_state(state: &State) -> Result<()> {
         }
     }
     for (id, evidence) in &state.evidence {
-        validate_input(&evidence.input).map_err(|_| Error::Storage)?;
+        validate_input(&evidence.input, false).map_err(|_| Error::Storage)?;
         let profile = state
             .profiles
             .get(&evidence.profile_id)
@@ -668,7 +732,34 @@ fn validate_text(value: &str, limit: usize, message: &'static str) -> Result<()>
     Ok(())
 }
 
-fn validate_input(input: &EvidenceInput) -> Result<()> {
+fn validate_permissions(
+    permissions: &EvidencePermissions,
+    require_allowed_uses: bool,
+) -> Result<()> {
+    if !permissions.consent_confirmed {
+        return Err(Error::Validation(
+            "Explicit collection consent is required; remove evidence to withdraw it",
+        ));
+    }
+    validate_text(
+        &permissions.source_authority,
+        4096,
+        "Source authority is required and bounded",
+    )?;
+    if (require_allowed_uses && permissions.allowed_uses.is_empty())
+        || permissions.allowed_uses.len() > 32
+    {
+        return Err(Error::Validation(
+            "Explicit bounded allowed uses are required",
+        ));
+    }
+    for purpose in &permissions.allowed_uses {
+        validate_text(purpose, 80, "Allowed use is empty or too long")?;
+    }
+    Ok(())
+}
+
+fn validate_input(input: &EvidenceInput, require_allowed_uses: bool) -> Result<()> {
     validate_text(
         &input.source_id,
         512,
@@ -696,22 +787,7 @@ fn validate_input(input: &EvidenceInput) -> Result<()> {
             "Evidence time must be RFC3339 or null when unknown",
         ));
     }
-    if !input.permissions.consent_confirmed {
-        return Err(Error::Validation("Explicit consent is required"));
-    }
-    validate_text(
-        &input.permissions.source_authority,
-        4096,
-        "Source authority is required and bounded",
-    )?;
-    if input.permissions.allowed_uses.is_empty() || input.permissions.allowed_uses.len() > 32 {
-        return Err(Error::Validation(
-            "Explicit bounded allowed uses are required",
-        ));
-    }
-    for purpose in &input.permissions.allowed_uses {
-        validate_text(purpose, 80, "Allowed use is empty or too long")?;
-    }
+    validate_permissions(&input.permissions, require_allowed_uses)?;
     if input.reviewed_spans.len() > 10_000 {
         return Err(Error::Validation("Too many reviewed spans"));
     }

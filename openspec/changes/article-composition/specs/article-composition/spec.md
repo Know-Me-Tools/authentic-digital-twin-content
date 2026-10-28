@@ -31,3 +31,18 @@ The existing article workbench SHALL show destination and bounds before an expli
 #### Scenario: Disabled runtime
 - **WHEN** no qualified composition grant is configured
 - **THEN** local prepare/import/evaluate/export remains available and the UI does not claim generation readiness
+
+### Requirement: Existing evidence permission administration
+The trusted host SHALL permit scoped, version-checked permission edits on existing evidence. It SHALL preserve original content and identity, append a permission audit, advance corpus version and invalidate derived articles, external operations and jobs atomically. It SHALL not create a destination grant.
+
+#### Scenario: Existing source permission change
+- **WHEN** the operator changes use permissions of an existing source at the current expected version
+- **THEN** the updated permissions, append-only audit and new corpus version are visible and old derived work is invalidated without changing original evidence identity
+
+#### Scenario: Stale or foreign edit
+- **WHEN** a permission edit supplies a stale expected version or a foreign profile scope
+- **THEN** the host refuses it without source, audit, version or derivative mutation
+
+#### Scenario: Retained source with no allowed uses
+- **WHEN** collection consent remains true and the operator removes all allowed uses
+- **THEN** the source stays collected with its body, hash, authorship, context, review and dataset split unchanged; collection withdrawal instead requires deletion

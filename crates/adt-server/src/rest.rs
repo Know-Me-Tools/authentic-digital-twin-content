@@ -1,4 +1,4 @@
-use adt_core::{EvidenceInput, Principal};
+use adt_core::{EvidenceInput, EvidencePermissionUpdateInput, Principal};
 use axum::{
     Extension, Json, Router,
     body::Body,
@@ -59,6 +59,10 @@ pub(crate) fn routes() -> Router<AppState> {
         .route(
             "/api/v1/profiles/{profile}/evidence/{evidence}",
             delete(delete_evidence),
+        )
+        .route(
+            "/api/v1/profiles/{profile}/evidence/{evidence}/permissions",
+            post(update_evidence_permissions),
         )
         .route(
             "/api/v1/profiles/{profile}/jobs",
@@ -159,16 +163,7 @@ async fn evidence(
     Extension(p): Extension<Principal>,
     Path(id): Path<String>,
 ) -> Response {
-    result(
-        core_call(move || {
-            state
-                .0
-                .store
-                .list_evidence(&p, &id)
-                .map(|evidence| json!({"evidence":evidence}))
-        })
-        .await,
-    )
+    result(core_call(move || state.0.store.evidence_snapshot(&p, &id)).await)
 }
 async fn add_evidence(
     State(state): State<AppState>,
@@ -188,6 +183,26 @@ async fn delete_evidence(
     Path((profile, evidence)): Path<(String, String)>,
 ) -> Response {
     result(core_call(move || state.0.store.delete_evidence(&p, &profile, &evidence)).await)
+}
+async fn update_evidence_permissions(
+    State(state): State<AppState>,
+    Extension(p): Extension<Principal>,
+    Path((profile, evidence)): Path<(String, String)>,
+    input: Result<Json<EvidencePermissionUpdateInput>, JsonRejection>,
+) -> Response {
+    let input = match body(input) {
+        Ok(value) => value,
+        Err(response) => return *response,
+    };
+    result(
+        core_call(move || {
+            state
+                .0
+                .store
+                .update_evidence_permissions(&p, &profile, &evidence, &input)
+        })
+        .await,
+    )
 }
 async fn jobs(
     State(state): State<AppState>,

@@ -3,12 +3,19 @@ import type { ArticlePrepareInput, ArticleDraftInput, ArticlePacket, ArticleMeta
 export type Authorship = 'human_original' | 'human_edited_ai' | 'ai_generated' | 'quoted' | 'uncertain';
 export interface Profile { id: string; tenant_id: string; name: string; description: string; version: number; created_at: string }
 export interface ReviewedSpan { start_byte: number; end_byte: number; authorship: Authorship }
+export interface EvidencePermissions { consent_confirmed: boolean; allowed_uses: string[]; source_authority: string }
+export interface EvidencePermissionChange {
+  previous: EvidencePermissions; updated: EvidencePermissions;
+  changed_at: string; changed_by: string; profile_version: number;
+}
+export interface EvidencePermissionsInput { expected_version: number; permissions: EvidencePermissions }
+export interface EvidencePermissionsResult { evidence: Evidence; profile_version: number; changed: boolean }
 export interface EvidenceInput {
   source_id: string;
   text: string;
   authorship: Authorship;
   context: { channel: string; audience: string; occurred_at: string | null };
-  permissions: { consent_confirmed: boolean; allowed_uses: string[]; source_authority: string };
+  permissions: EvidencePermissions;
   split: 'training' | 'held_out';
   reviewed_spans: ReviewedSpan[];
   span_review_confirmed: boolean;
@@ -16,6 +23,7 @@ export interface EvidenceInput {
 export interface Evidence extends EvidenceInput {
   id: string; profile_id: string; tenant_id: string; content_sha256: string;
   created_at: string; revoked_at: string | null; profile_version: number;
+  permission_history?: EvidencePermissionChange[];
 }
 export type JobStatus = 'queued' | 'running' | 'completed' | 'failed' | 'blocked' | 'cancelled' | 'invalidated';
 export interface Job { id: string; profile_id: string; kind: string; status: JobStatus; source_version: number; created_at: string; updated_at: string; message: string; last_sequence: number }
@@ -61,8 +69,9 @@ export function createApi(token: string) {
     serviceDiscovery: (signal?: AbortSignal) => request<ServiceInventory>('/service-discovery', { signal }, '/api'),
     createProfile: (name: string, description: string) => request<Profile>('/profiles', { method: 'POST', body: JSON.stringify({ name, description }) }),
     profile: (id: string, signal?: AbortSignal) => request<Profile>(scoped(id), { signal }),
-    evidence: (id: string, signal?: AbortSignal) => request<{ evidence: Evidence[] }>(`${scoped(id)}/evidence`, { signal }),
+    evidence: (id: string, signal?: AbortSignal) => request<{ profile: Profile; evidence: Evidence[] }>(`${scoped(id)}/evidence`, { signal }),
     addEvidence: (id: string, input: EvidenceInput) => request<unknown>(`${scoped(id)}/evidence`, { method: 'POST', body: JSON.stringify(input) }),
+    updateEvidencePermissions: (id: string, evidenceId: string, input: EvidencePermissionsInput) => request<EvidencePermissionsResult>(`${scoped(id)}/evidence/${encodeURIComponent(evidenceId)}/permissions`, { method: 'POST', body: JSON.stringify(input) }),
     removeEvidence: (id: string, evidenceId: string) => request<unknown>(`${scoped(id)}/evidence/${encodeURIComponent(evidenceId)}`, { method: 'DELETE' }),
     jobs: (id: string, signal?: AbortSignal) => request<{ jobs: Job[] }>(`${scoped(id)}/jobs`, { signal }),
     rebuild: (id: string, version: number) => request<Job>(`${scoped(id)}/jobs`, { method: 'POST', body: JSON.stringify({ kind: 'rebuild', expected_version: version }) }),

@@ -75,3 +75,11 @@ A wrapping label can include restored textarea child text for exact text-based P
 ## 2026-10-27 — Composition acceptance gap
 
 An intake permission checkbox does not provide editing of existing permissions. Evidence dedupe intentionally rejects changed consent; inspect actual routes before promising permission-edit invalidation. Browser tests must wait for corpus refresh before filling remounted article forms, and establish keyboard modality before checking focus-visible.
+
+## 2026-10-27 — Hashed serialized records and new fields
+
+Article corpus hashes are taken over serialized `Evidence`, and `validate_state` rejects a mismatch when the store opens. Adding any always-serialized field to a hashed record therefore makes existing stores with active articles fail to open. New optional fields on hashed records need `skip_serializing_if` (or a schema migration). A "legacy" test must reproduce the old serialized shape; building data under the new code and then deleting the key does not test this. Tests that only use fresh temporary stores cannot catch it.
+
+## 2026-10-27 — Background heredoc appends can hang silently
+
+A Bash command that combined `cat >> file <<'EOF'` with `cargo fmt` moved to the background and wrote nothing, but stayed alive. Before retrying an append, stop the stalled job and check that the target file has no partial or duplicate content. Use a file-edit tool for appends to source files.

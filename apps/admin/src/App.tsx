@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
-import { createApi, dateLabel, readable } from './api.mts';
-import type { Api, Capabilities, Evidence, EvidenceInput, Job, JobEvent, Profile } from './api.mts';
+import { ApiError, createApi, dateLabel, readable } from './api.mts';
+import type { Api, Capabilities, Evidence, EvidenceInput, EvidencePermissions, Job, JobEvent, Profile } from './api.mts';
 import { EvidenceForm } from './EvidenceForm';
+import { EvidencePermissionsForm } from './EvidencePermissionsForm';
 import { ServiceDiscovery } from './ServiceDiscovery';
 import { ArticleWorkbench } from './ArticleWorkbench';
 
@@ -106,6 +107,7 @@ function ProfileWorkspace({ api, initialProfile, onProfile }: { api: Api; initia
   const [evidence, setEvidence] = useState<Evidence[]>([]);
   const [jobs, setJobs] = useState<Job[]>([]);
   const [adding, setAdding] = useState(false);
+  const [editingPermissions, setEditingPermissions] = useState<{ source: Evidence; expectedVersion: number } | null>(null);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -116,10 +118,10 @@ function ProfileWorkspace({ api, initialProfile, onProfile }: { api: Api; initia
   const profileId = initialProfile.id;
   useEffect(() => {
     const controller = new AbortController();
-    setLoading(true);
-    Promise.all([api.profile(profileId, controller.signal), api.evidence(profileId, controller.signal), api.jobs(profileId, controller.signal)]).then(([current, sources, history]) => {
+    setLoading(true); setEditingPermissions(null);
+    Promise.all([api.evidence(profileId, controller.signal), api.jobs(profileId, controller.signal)]).then(([sources, history]) => {
       if (controller.signal.aborted) return;
-      setProfile(current); onProfile(current); setEvidence(sources.evidence.filter(source => !source.revoked_at)); setJobs(history.jobs);
+      setProfile(sources.profile); onProfile(sources.profile); setEvidence(sources.evidence.filter(source => !source.revoked_at)); setJobs(history.jobs);
       setActiveJob(previous => history.jobs.some(job => job.id === previous) ? previous : history.jobs.at(-1)?.id || '');
     }).catch(cause => { if (!controller.signal.aborted) setError(errorMessage(cause)); }).finally(() => { if (!controller.signal.aborted) setLoading(false); });
     return () => controller.abort();
@@ -148,6 +150,20 @@ function ProfileWorkspace({ api, initialProfile, onProfile }: { api: Api; initia
     try { await api.removeEvidence(profileId, pendingDelete.id); setEvidence(current => current.filter(item => item.id !== pendingDelete.id)); setPendingDelete(null); setRefresh(value => value + 1); setNotice('Evidence revoked locally. Dependent work is invalidated; remote cleanup is not confirmed by this action.'); }
     catch (cause) { setError(errorMessage(cause)); } finally { setBusy(false); }
   }
+  async function savePermissions(permissions: EvidencePermissions) {
+    if (!editingPermissions) return;
+    const { source, expectedVersion } = editingPermissions;
+    setBusy(true); setLoading(true); setError(''); setNotice('');
+    try {
+      const result = await api.updateEvidencePermissions(profileId, source.id, { expected_version: expectedVersion, permissions });
+      setEditingPermissions(null); setRefresh(value => value + 1);
+      setNotice(result.changed ? 'Permissions updated. Earlier article packets and drafts are invalidated; prepare a new packet from the current corpus.' : 'Permissions are unchanged. The current corpus has been refreshed.');
+    } catch (cause) {
+      setEditingPermissions(null);
+      setError(cause instanceof ApiError && cause.status === 409 ? 'The corpus changed while permissions were being edited. Refresh the profile, review the current permissions and confirm again.' : 'The permission change could not be confirmed. Refresh the profile and inspect its permission history before submitting again.');
+      // Keep private article content hidden until the operator explicitly refreshes.
+    } finally { setBusy(false); }
+  }
   async function rebuild() {
     setBusy(true); setError(''); setNotice('');
     try { const job = await api.rebuild(profileId, profile.version); setJobs(current => [...current, job]); setActiveJob(job.id); setNotice('Rebuild accepted. Follow the persisted job status below.'); }
@@ -160,12 +176,13 @@ function ProfileWorkspace({ api, initialProfile, onProfile }: { api: Api; initia
     {error && <div className="error" role="alert">{error}<button className="quiet" onClick={() => { setError(''); setRefresh(value => value + 1); }}>Refresh profile</button></div>}
     {notice && <p className="notice" role="status">{notice}</p>}
     <div className="profile-columns"><section className="panel evidence-panel" aria-label="Evidence collection">
-      {adding ? <EvidenceForm onSave={addEvidence} onCancel={() => setAdding(false)} busy={busy} /> : <>
+      {adding ? <EvidenceForm onSave={addEvidence} onCancel={() => setAdding(false)} busy={busy} /> : editingPermissions ? <EvidencePermissionsForm key={`${editingPermissions.source.id}:${editingPermissions.expectedVersion}`} source={editingPermissions.source} busy={busy} onSave={savePermissions} onCancel={() => setEditingPermissions(null)} /> : <>
         <div className="section-heading"><div><h2>Evidence</h2><p className="muted">Original sources and their provenance.</p></div><button className="primary" disabled={busy || loading} onClick={() => { setAdding(true); setNotice(''); }}>Add evidence</button></div>
-        {loading ? <p className="loading-message" role="status">Loading evidence…</p> : !evidence.length ? <div className="collection-empty"><span aria-hidden="true">↳</span><h3>No evidence yet</h3><p>Add an authorized source. Reviewed original passages can support voice analysis; quotes and AI output retain their own labels.</p></div> : <div className="evidence-list">{evidence.map(source => <article className="evidence-item" key={source.id}>
-          <div className="source-heading"><div><h3>{source.source_id}</h3><p className="source-context">{source.context.channel} · {source.context.audience}</p></div><button className="quiet danger-text" onClick={() => setPendingDelete(source)} disabled={busy} aria-label={`Remove evidence ${source.source_id}`}>Remove</button></div>
+        {loading ? <p className="loading-message" role="status">{error ? "Refresh the profile to review the current evidence and permissions." : "Loading evidence…"}</p> : !evidence.length ? <div className="collection-empty"><span aria-hidden="true">↳</span><h3>No evidence yet</h3><p>Add an authorized source. Reviewed original passages can support voice analysis; quotes and AI output retain their own labels.</p></div> : <div className="evidence-list">{evidence.map(source => <article className="evidence-item" key={source.id}>
+          <div className="source-heading"><div><h3>{source.source_id}</h3><p className="source-context">{source.context.channel} · {source.context.audience}</p></div><div className="source-actions"><button className="quiet" onClick={() => { setEditingPermissions({ source, expectedVersion: profile.version }); setNotice(''); }} disabled={busy || loading} aria-label={`Edit permissions for ${source.source_id}`}>Edit permissions</button><button className="quiet danger-text" onClick={() => setPendingDelete(source)} disabled={busy} aria-label={`Remove evidence ${source.source_id}`}>Remove</button></div></div>
           <div className="tags"><span className="status">{readable(source.authorship)}</span><span className={`status ${source.split === 'held_out' ? 'held-out' : ''}`}>{readable(source.split)}</span><span className="source-review">{source.reviewed_spans?.length || 0} reviewed passages</span></div>
-          <details className="source-details"><summary>Inspect source and provenance</summary><pre>{source.text}</pre><dl><dt>Permitted uses</dt><dd>{source.permissions.allowed_uses.map(readable).join(', ')}</dd><dt>Authorization</dt><dd>{source.permissions.source_authority}</dd><dt>Source time</dt><dd>{source.context.occurred_at ? dateLabel(source.context.occurred_at) : 'Unknown'}</dd><dt>Recorded</dt><dd>{dateLabel(source.created_at)}</dd><dt>SHA-256</dt><dd><code>{source.content_sha256}</code></dd></dl></details>
+          <details className="source-details"><summary>Inspect source and provenance</summary><pre>{source.text}</pre><dl><dt>Permitted uses</dt><dd>{source.permissions.allowed_uses.map(readable).join(', ') || 'None'}</dd><dt>Authorization</dt><dd>{source.permissions.source_authority}</dd><dt>Source time</dt><dd>{source.context.occurred_at ? dateLabel(source.context.occurred_at) : 'Unknown'}</dd><dt>Recorded</dt><dd>{dateLabel(source.created_at)}</dd><dt>SHA-256</dt><dd><code>{source.content_sha256}</code></dd></dl></details>
+          {!!source.permission_history?.length && <details className="source-details"><summary>Permission history for {source.source_id}</summary><ol className="permission-history">{source.permission_history.map((change, index) => <li key={index}><p>Corpus v{change.profile_version} · {dateLabel(change.changed_at)} · {change.changed_by}</p><dl><dt>Previous uses</dt><dd>{change.previous.allowed_uses.map(readable).join(', ') || 'None'}</dd><dt>Updated uses</dt><dd>{change.updated.allowed_uses.map(readable).join(', ') || 'None'}</dd><dt>Previous authorization</dt><dd>{change.previous.source_authority}</dd><dt>Updated authorization</dt><dd>{change.updated.source_authority}</dd></dl></li>)}</ol></details>}
         </article>)}</div>}
       </>}
     </section><aside className="job-column" aria-label="Rebuild activity"><section className="panel rebuild-panel"><p className="eyebrow">Derived evidence</p><h2>Rebuild inventory</h2><p className="muted">Recalculate eligible source passages for this corpus version. Semantic graphs and content generation require verified external services.</p><button className="secondary full-width" onClick={rebuild} disabled={busy || loading || running}>{busy ? 'Working…' : running ? 'Rebuild in progress' : 'Rebuild inventory'}</button><p className="field-help">Rebuilds record durable progress. Changes to the source corpus invalidate stale work.</p></section>

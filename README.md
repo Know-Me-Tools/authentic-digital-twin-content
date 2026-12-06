@@ -165,4 +165,4 @@ Licensed under the Apache License 2.0 — see [LICENSE](LICENSE).
 
 The standard, the schema, and the methodology are intended to be re-used. Any author can bootstrap a substrate and apply the v1 standard to their own publishing. The standard is versioned; articles declare which version they were produced under.
 
-**Exception:** `skills/authentic-digital-twin-content/docs/digital-twin-travis/` — All rights reserved. Published as a reference implementation only; do not reproduce or use to train models without explicit written permission from Travis James.
+**Exception:** `skills/authentic-digital-twin-content/docs/digital-twin-travis/` and the raw source records in `docs/author-sources/travis/` — All rights reserved. Published as a reference implementation only; do not reproduce or use to train models without explicit written permission from Travis James.

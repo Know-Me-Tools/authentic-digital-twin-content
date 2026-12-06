@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "root": "/Users/gqadonis/Projects/skills/adt-multi-profile-service",
+  "platform": "darwin",
+  "gates": [
+    {
+      "name": "discovery-build",
+      "command": "/Users/gqadonis/.local/share/fnm/node-versions/v26.5.0/installation/bin/node",
+      "args": [
+        "scripts/service-discovery/build.mjs",
+        "--check"
+      ]
+    },
+    {
+      "name": "admin-build",
+      "command": "/Users/gqadonis/.local/share/fnm/node-versions/v26.5.0/installation/bin/node",
+      "args": [
+        "/Users/gqadonis/.hermes/node/lib/node_modules/npm/bin/npm-cli.js",
+        "--prefix",
+        "apps/admin",
+        "run",
+        "build"
+      ]
+    },
+    {
+      "name": "cargo-integration",
+      "command": "cargo",
+      "args": [
+        "test",
+        "--workspace"
+      ]
+    },
+    {
+      "name": "cargo-format",
+      "command": "cargo",
+      "args": [
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ]
+    },
+    {
+      "name": "cargo-clippy",
+      "command": "cargo",
+      "args": [
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ]
+    },
+    {
+      "name": "browser-integration",
+      "command": "/Users/gqadonis/.local/share/fnm/node-versions/v26.5.0/installation/bin/node",
+      "args": [
+        "--test",
+        "tests/service/admin-browser.test.mjs",
+        "tests/service/article-browser.test.mjs",
+        "tests/service/composition-browser.test.mjs",
+        "tests/service/discovery-browser.test.mjs",
+        "tests/service/discovery.test.mjs"
+      ]
+    },
+    {
+      "name": "portable-build",
+      "command": "/Users/gqadonis/.local/share/fnm/node-versions/v26.5.0/installation/bin/node",
+      "args": [
+        "scripts/portability/build.mjs",
+        "--check"
+      ]
+    },
+    {
+      "name": "team-compile",
+      "command": "/Users/gqadonis/.local/share/fnm/node-versions/v26.5.0/installation/bin/node",
+      "args": [
+        "scripts/team-bundle/compile.mjs",
+        "--check"
+      ]
+    },
+    {
+      "name": "team-bundle",
+      "command": "/Users/gqadonis/.local/share/fnm/node-versions/v26.5.0/installation/bin/node",
+      "args": [
+        "scripts/team-bundle/build.mjs",
+        "--check"
+      ]
+    },
+    {
+      "name": "portable-integration",
+      "command": "/Users/gqadonis/.local/share/fnm/node-versions/v26.5.0/installation/bin/node",
+      "args": [
+        "--test",
+        "tests/portability/hooks.test.mjs",
+        "tests/portability/line-endings.test.mjs",
+        "tests/team-bundle/installer.test.mjs"
+      ]
+    },
+    {
+      "name": "diff-whitespace",
+      "command": "git",
+      "args": [
+        "diff",
+        "--check"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "name": "discovery-build",
+      "started_at": "2026-12-06T14:48:06.464Z",
+      "exit_code": 0,
+      "error": null,
+      "log": "discovery-build.log"
+    },
+    {
+      "name": "admin-build",
+      "started_at": "2026-12-06T14:48:07.024Z",
+      "exit_code": 0,
+      "error": null,
+      "log": "admin-build.log"
+    },
+    {
+      "name": "cargo-integration",
+      "started_at": "2026-12-06T14:48:09.233Z",
+      "exit_code": 0,
+      "error": null,
+      "log": "cargo-integration.log"
+    },
+    {
+      "name": "cargo-format",
+      "started_at": "2026-12-06T14:48:56.859Z",
+      "exit_code": 0,
+      "error": null,
+      "log": "cargo-format.log"
+    },
+    {
+      "name": "cargo-clippy",
+      "started_at": "2026-12-06T14:48:57.129Z",
+      "exit_code": 0,
+      "error": null,
+      "log": "cargo-clippy.log"
+    },
+    {
+      "name": "browser-integration",
+      "started_at": "2026-12-06T14:48:59.204Z",
+      "exit_code": 0,
+      "error": null,
+      "log": "browser-integration.log"
+    },
+    {
+      "name": "portable-build",
+      "started_at": "2026-12-06T14:49:20.583Z",
+      "exit_code": 0,
+      "error": null,
+      "log": "portable-build.log"
+    },
+    {
+      "name": "team-compile",
+      "started_at": "2026-12-06T14:49:20.767Z",
+      "exit_code": 0,
+      "error": null,
+      "log": "team-compile.log"
+    },
+    {
+      "name": "team-bundle",
+      "started_at": "2026-12-06T14:49:20.905Z",
+      "exit_code": 0,
+      "error": null,
+      "log": "team-bundle.log"
+    },
+    {
+      "name": "portable-integration",
+      "started_at": "2026-12-06T14:49:21.050Z",
+      "exit_code": 0,
+      "error": null,
+      "log": "portable-integration.log"
+    },
+    {
+      "name": "diff-whitespace",
+      "started_at": "2026-12-06T14:50:39.612Z",
+      "exit_code": 0,
+      "error": null,
+      "log": "diff-whitespace.log"
+    }
+  ],
+  "complete": true,
+  "remote_tests": "NOT RUN",
+  "windows_execution": "NOT RUN"
+}

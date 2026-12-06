@@ -192,3 +192,6 @@ EXCLUDED from the Apache-2.0 license:
   substrate of Travis James and are published as a reference implementation
   only. All rights reserved. Do not reproduce, distribute, or use these files
   to train models without explicit written permission from Travis James.
+- docs/author-sources/travis/ (at the repository root, outside the skill
+  package) — All files in this directory are raw personal source records of
+  Travis James behind that substrate. All rights reserved, on the same terms.

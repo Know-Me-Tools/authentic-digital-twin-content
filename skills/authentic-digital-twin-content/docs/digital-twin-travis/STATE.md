@@ -172,3 +172,19 @@ These are explicitly NOT answered here — they belong in Assess and Plan:
 **Extraction + SoulTrace integration + CliftonStrengths integration complete.** All 11 substrate documents written. Four documents (01, 04, 10, 11) integrate two formal assessments. Seven documents preserve raw stylistic substrate without framework cross-references. The five-framework convergence model is documented in 01 as the central interpretive lens.
 
 The directory `/Users/gqadonis/Projects/skills/authentic-digital-twin-content/docs/digital-twin-travis/` is ready for downstream consumption by Claude Code or Claude Cowork to perform the actual Assess phase of the `authentic-digital-twin-content` skill build.
+
+
+## Personality profile revision — 11 November 2026
+
+`01-personality-profile.md` was refined at Travis’s explicit request using the existing profile, original assessment records, the comprehensive persona-template coverage, prior source review and current self-reports. The current file includes all 34 CliftonStrengths ranks, the SoulTrace result and framework link, communication strengths and development patterns, dated evidence distinctions and stated gaps. Unsupported deterministic and independent-validation claims were corrected. The original source is preserved in ignored private evidence; no other numbered substrate was rewritten. Public publication artifacts omit contact information and third-party identities. Author review and exact-model provenance remain explicitly limited.
+
+This is a targeted profile-enrichment revision, not certification that all substrate gates or every current personal fact were revalidated. No new assessment was administered. Earlier completion notes remain historical.
+
+
+## Big Five addition — 6 December 2026
+
+`01-personality-profile.md` was amended at Travis’s request to record his Big Five result. Source: the saved IPIP-NEO-300 result page taken 15 November 2026, kept in this directory as `Travis – Big Five Personality Test.pdf`. The profile now carries the five trait scores (Openness 248, Conscientiousness 257, Extraversion 250, Agreeableness 226, Neuroticism 83, each of 300), all 30 facet scores, the report’s percentile comparisons and its stated caveats. This supersedes the 11 November note that no new assessment was administered and the profile’s earlier “not measured” entry.
+
+Limits: the result is a single self-report administration. The report labels the instrument IPIP-NEO-300 while describing its comparison group as having answered 120 statements; that discrepancy is recorded, not resolved. The profile’s points of contact with CliftonStrengths, SoulTrace and the self-reported types are AI-prepared working interpretation (Anthropic claude-fable-5-2 via Claude Code, AI verbatim) and have not been reviewed by Travis. The older cross-framework comparison table and convergence notes were not re-derived. Documents 02 through 11 were not changed and do not reference the result. No graph projection was updated. The PDF’s page footers contain the private result URL; the profile does not reproduce it.
+
+Entries above this section, including the header status, document manifest and “five-framework” wording, are historical and were not rewritten.

@@ -149,7 +149,7 @@ The current profile preserves the practical questions: can directness remain cle
 
 ### Big Five (IPIP-NEO-300): recorded result
 
-**Recorded result · IPIP-NEO-300 · taken 15 November 2026 on bigfive-test.com · time spent 25:12.** The source is the saved result page, a 33-page PDF kept beside this file as `Travis – Big Five Personality Test.pdf`. This is a self-report inventory: every score is derived from how Travis rated statements about himself in one sitting. It is not an observer rating, a clinical instrument or a diagnosis, and the report says so itself.
+**Recorded result · IPIP-NEO-300 · taken 15 November 2026 on bigfive-test.com · time spent 25:12.** The source is the saved result page, a 33-page PDF kept in the source repository at `docs/author-sources/travis/Travis – Big Five Personality Test.pdf`, outside the distributed skill package. This is a self-report inventory: every score is derived from how Travis rated statements about himself in one sitting. It is not an observer rating, a clinical instrument or a diagnosis, and the report says so itself.
 
 | Trait | Raw score | Scale position | Report band | Report comparison |
 |---|---:|---:|---|---|

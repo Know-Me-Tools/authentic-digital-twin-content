@@ -16,7 +16,6 @@ This directory contains the raw substrate for the **Travis James digital twin**:
 | `STATE.md` | Extraction ledger | Karpathy-style progress tracking |
 | `SURREAL-MEMORY-FAILURES.log.md` | Failure log | For debugging surreal-memory MCP later |
 | `01-personality-profile.md` | Core identity facts | Personality types, professional roles, business context |
-| `Travis – Big Five Personality Test.pdf` | Assessment source record | Saved IPIP-NEO-300 result page, 15 November 2026; raw source for the Big Five entries in `01` |
 | `02-writing-samples-prompts.md` | First-person prompts | Raw user messages — Travis writing TO an AI |
 | `03-writing-samples-corrections.md` | Editorial corrections | Where Travis corrected AI output, showing editorial voice |
 | `04-thought-patterns.md` | Reasoning structures | How Travis frames problems, the moves he makes |
@@ -46,6 +45,6 @@ The structure draws from three converging frameworks identified in prior researc
 
 ## Big Five addition — 6 December 2026
 
-`01-personality-profile.md` was amended at Travis’s request to record his Big Five result. Source: the saved IPIP-NEO-300 result page taken 15 November 2026, kept in this directory as `Travis – Big Five Personality Test.pdf`. The profile now carries the five trait scores (Openness 248, Conscientiousness 257, Extraversion 250, Agreeableness 226, Neuroticism 83, each of 300), all 30 facet scores, the report’s percentile comparisons and its stated caveats. This supersedes the 11 November note that no new assessment was administered and the profile’s earlier “not measured” entry.
+`01-personality-profile.md` was amended at Travis’s request to record his Big Five result. Source: the saved IPIP-NEO-300 result page taken 15 November 2026, kept in the source repository at `docs/author-sources/travis/Travis – Big Five Personality Test.pdf`, outside the distributed skill package. The profile now carries the five trait scores (Openness 248, Conscientiousness 257, Extraversion 250, Agreeableness 226, Neuroticism 83, each of 300), all 30 facet scores, the report’s percentile comparisons and its stated caveats. This supersedes the 11 November note that no new assessment was administered and the profile’s earlier “not measured” entry.
 
 Limits: the result is a single self-report administration. The report labels the instrument IPIP-NEO-300 while describing its comparison group as having answered 120 statements; that discrepancy is recorded, not resolved. The profile’s points of contact with CliftonStrengths, SoulTrace and the self-reported types are AI-prepared working interpretation (Anthropic claude-fable-5-2 via Claude Code, AI verbatim) and have not been reviewed by Travis. The older cross-framework comparison table and convergence notes were not re-derived. Documents 02 through 11 were not changed and do not reference the result. No graph projection was updated. The PDF’s page footers contain the private result URL; the profile does not reproduce it.

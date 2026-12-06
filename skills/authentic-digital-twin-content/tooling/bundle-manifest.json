@@ -53,12 +53,12 @@
     },
     {
       "path": "docs/digital-twin-travis/00-INDEX.md",
-      "sha256": "73224ba20e678c3a292179630d3ddcf88f03fdff9c615b5a3f3a661beaf8aa35",
+      "sha256": "6913ddad27c42762b3f0d3fb1712cba8a90bc67eca24ed9563dd162089bf38f9",
       "source": "skills/authentic-digital-twin-content/docs/digital-twin-travis/00-INDEX.md"
     },
     {
       "path": "docs/digital-twin-travis/01-personality-profile.md",
-      "sha256": "40542fdbb9e6c17d97c7452a95430dd35676e399a8a0c010a2b5fd03d5b01076",
+      "sha256": "3f69c1f3c152f7b8b3ad86d76c31d87a5d90a1a31b7b1863788647caf1b91099",
       "source": "skills/authentic-digital-twin-content/docs/digital-twin-travis/01-personality-profile.md"
     },
     {
@@ -113,18 +113,13 @@
     },
     {
       "path": "docs/digital-twin-travis/STATE.md",
-      "sha256": "28d04c4812b7b0bbbe36b894bf48543b6d648f50bb944a0fae29eea6e0c2de7f",
+      "sha256": "6b5ceee3f604cb974bbe3eec4b67e5ff3dbc1004ce2607a5ac6ce0c381fe581f",
       "source": "skills/authentic-digital-twin-content/docs/digital-twin-travis/STATE.md"
     },
     {
       "path": "docs/digital-twin-travis/SURREAL-MEMORY-FAILURES.log.md",
       "sha256": "45b99eec9af16cfe2d3f732026ba36904261d1d51faf8acb6b884e64c3fc485f",
       "source": "skills/authentic-digital-twin-content/docs/digital-twin-travis/SURREAL-MEMORY-FAILURES.log.md"
-    },
-    {
-      "path": "docs/digital-twin-travis/Travis – Big Five Personality Test.pdf",
-      "sha256": "8b0d6321643251e39cc87df08bc2841e33e7511a87aadc30b5d1c69993f3faf8",
-      "source": "skills/authentic-digital-twin-content/docs/digital-twin-travis/Travis – Big Five Personality Test.pdf"
     },
     {
       "path": "docs/methodology/adtm-methodology.html",

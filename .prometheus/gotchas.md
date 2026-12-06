@@ -55,3 +55,31 @@ Append-only. Dated entries. Mark superseded entries; do not delete them.
 - To refresh all already-owned phase projections after a typed mutation, supported
   migrate --apply regenerates them without reimport once canonical phases exist.
   migrate --projections only adopts unmarked views; it does not refresh owned views.
+
+## 2026-10-26 — Multi-profile local boundary
+
+- Held-out duplicate hashes must exclude all matching active training contributions. Capacity rejection must not poison a shared store. Keep source bytes out of MCP replay. External reflection review requires explicit destination authorization; do not retry a denied transmission.
+
+## 2026-10-26 — Adapter execution boundary
+
+Late remote mappings must invalidate aggregate cleanup until every potentially accepted write is resolved. Persist UAR run/member identity across restart; do not accept model-generated provider claims. Root-only verification attributes do not belong in the distributed skill policy.
+
+## 2026-10-26 — Article evidence boundaries
+
+Channel diversity does not establish register coverage because the service evidence schema has no register field. Held-out metrics must not supply excerpts to the composing lane. Revocation scans distinguish dependent article payloads from unrelated active canonical originals; deleting the latter would violate evidence preservation.
+
+## 2026-10-26 — Article workflow boundary
+
+A wrapping label can include restored textarea child text for exact text-based Playwright lookup. Use the actual accessible textbox name and assert persisted values; preserve production privacy checks. Skill document edits require refreshing the generated authoring hash manifest.
+
+## 2026-10-27 — Composition acceptance gap
+
+An intake permission checkbox does not provide editing of existing permissions. Evidence dedupe intentionally rejects changed consent; inspect actual routes before promising permission-edit invalidation. Browser tests must wait for corpus refresh before filling remounted article forms, and establish keyboard modality before checking focus-visible.
+
+## 2026-10-27 — Hashed serialized records and new fields
+
+Article corpus hashes are taken over serialized `Evidence`, and `validate_state` rejects a mismatch when the store opens. Adding any always-serialized field to a hashed record therefore makes existing stores with active articles fail to open. New optional fields on hashed records need `skip_serializing_if` (or a schema migration). A "legacy" test must reproduce the old serialized shape; building data under the new code and then deleting the key does not test this. Tests that only use fresh temporary stores cannot catch it.
+
+## 2026-10-27 — Background heredoc appends can hang silently
+
+A Bash command that combined `cat >> file <<'EOF'` with `cargo fmt` moved to the background and wrote nothing, but stayed alive. Before retrying an append, stop the stalled job and check that the target file has no partial or duplicate content. Use a file-edit tool for appends to source files.

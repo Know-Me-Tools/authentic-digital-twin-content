@@ -1,0 +1,230 @@
+{
+  "recordedAt": "2026-10-26T23:35:53.716Z",
+  "branch": "codex/adt-multi-profile-service",
+  "baseCommit": "82ad0f43ec7c601697b68c1bf85090fd8508c9ae",
+  "commitReference": "Local commit containing this manifest; exact commit recorded in target-project copy receipt.",
+  "fileCount": 36,
+  "files": [
+    {
+      "path": "apps/admin/SURFACE.md",
+      "bytes": 5385,
+      "sha256": "20e8332690f7d108db72f0973a50097a650f5a81c9e19fefa1c93bdde9a5b0f7",
+      "purpose": "Article workbench, typed client contract and compiled distributable assets"
+    },
+    {
+      "path": "apps/admin/dist/assets/index-C18jlsVU.css",
+      "bytes": 17681,
+      "sha256": "198d495db9e9119aa5584271f042c2f8cdc9cc2ddce8a674dbfb1544a69017c4",
+      "purpose": "Article workbench, typed client contract and compiled distributable assets"
+    },
+    {
+      "path": "apps/admin/dist/assets/index-mzHmkucs.js",
+      "bytes": 269906,
+      "sha256": "109c42303a0bb4f88dda3393fb72a459bb5b1e96d790eee32adf0d97d009655e",
+      "purpose": "Article workbench, typed client contract and compiled distributable assets"
+    },
+    {
+      "path": "apps/admin/dist/index.html",
+      "bytes": 474,
+      "sha256": "50e147b91bd61ab8182b84cd65f30fc848de0b9327b65c7a472c4a0d0f2f9708",
+      "purpose": "Article workbench, typed client contract and compiled distributable assets"
+    },
+    {
+      "path": "apps/admin/src/App.tsx",
+      "bytes": 20289,
+      "sha256": "51f4a3c3e48e9d5cdebf8d18a509171a3ed3dd7db6d39739599340084e91ba82",
+      "purpose": "Article workbench, typed client contract and compiled distributable assets"
+    },
+    {
+      "path": "apps/admin/src/ArticleWorkbench.tsx",
+      "bytes": 20595,
+      "sha256": "6eba9690a9109913f4c7c003efd9fd943fa2f0e5adf3a39a0fba2f7e2cb47fb1",
+      "purpose": "Article workbench, typed client contract and compiled distributable assets"
+    },
+    {
+      "path": "apps/admin/src/api.mts",
+      "bytes": 6470,
+      "sha256": "ed2e5bde688c1c6e3d090837d1caf843bc8343eeff8951d6e71ac23143eb8242",
+      "purpose": "Article workbench, typed client contract and compiled distributable assets"
+    },
+    {
+      "path": "apps/admin/src/article-types.mts",
+      "bytes": 3262,
+      "sha256": "8c8aa9473e9ee22bf2196863699983d97cde599997a35ee24b81b69e5adff378",
+      "purpose": "Article workbench, typed client contract and compiled distributable assets"
+    },
+    {
+      "path": "apps/admin/src/style.css",
+      "bytes": 20500,
+      "sha256": "800dd2d4fb59ca8a9b91100fcd10e3145400ab805a42928a95f1d73e5ae0607b",
+      "purpose": "Article workbench, typed client contract and compiled distributable assets"
+    },
+    {
+      "path": "crates/adt-core/README.md",
+      "bytes": 11487,
+      "sha256": "6078d269c49062d944fa8d47ee1b29609405a582602327cdfbfd84c2453d13d3",
+      "purpose": "Canonical article lifecycle, eligibility, held-out metrics, invalidation and integration acceptance"
+    },
+    {
+      "path": "crates/adt-core/src/article.rs",
+      "bytes": 33513,
+      "sha256": "d3a706155079c461be8d20ecf3be2a8574ddfaddfbb3fb3166d3c1e2bebe8740",
+      "purpose": "Canonical article lifecycle, eligibility, held-out metrics, invalidation and integration acceptance"
+    },
+    {
+      "path": "crates/adt-core/src/lib.rs",
+      "bytes": 1751,
+      "sha256": "b2af9ef032be9edc6b798ae2e98bb6c7aff9f074a8b47aa1bab68e905da7fd81",
+      "purpose": "Canonical article lifecycle, eligibility, held-out metrics, invalidation and integration acceptance"
+    },
+    {
+      "path": "crates/adt-core/src/store.rs",
+      "bytes": 31275,
+      "sha256": "acc8316633f1622283f2805739cbd641018a65846243ada099bf4c24904e3c7e",
+      "purpose": "Canonical article lifecycle, eligibility, held-out metrics, invalidation and integration acceptance"
+    },
+    {
+      "path": "crates/adt-core/tests/article_flow.rs",
+      "bytes": 16641,
+      "sha256": "4b22b13f900fac9cec1f8a060ab6a0e58b1e2df7106f6643e0b1a0d54a7b24c0",
+      "purpose": "Canonical article lifecycle, eligibility, held-out metrics, invalidation and integration acceptance"
+    },
+    {
+      "path": "crates/adt-server/src/article.rs",
+      "bytes": 3334,
+      "sha256": "c68aab953e2d37f6a8a0d074b0b7666fdf0f79d238642bb7451db2aa62d01a87",
+      "purpose": "Authenticated article HTTP routes, metadata-only MCP and real-server acceptance"
+    },
+    {
+      "path": "crates/adt-server/src/lib.rs",
+      "bytes": 10223,
+      "sha256": "79f38124d3ccfec23310f1a6b7235642d32e8b4e6bd87925a266fc445df438d3",
+      "purpose": "Authenticated article HTTP routes, metadata-only MCP and real-server acceptance"
+    },
+    {
+      "path": "crates/adt-server/src/mcp.rs",
+      "bytes": 18143,
+      "sha256": "5a6740e5d45e722cab7c0b852fd5776884b10f01f959632edea2b45cfb765a9f",
+      "purpose": "Authenticated article HTTP routes, metadata-only MCP and real-server acceptance"
+    },
+    {
+      "path": "crates/adt-server/src/rest.rs",
+      "bytes": 13027,
+      "sha256": "3b7bd296521262b2be013636c22d6e1aa7fdaf63ba9342de2d2aa3fb7486518e",
+      "purpose": "Authenticated article HTTP routes, metadata-only MCP and real-server acceptance"
+    },
+    {
+      "path": "crates/adt-server/tests/article.rs",
+      "bytes": 31446,
+      "sha256": "df683eb6b27bc9be830a2994b72ff6e8d1a1b64655ff661652f5cd65e71505ae",
+      "purpose": "Authenticated article HTTP routes, metadata-only MCP and real-server acceptance"
+    },
+    {
+      "path": "docs/agent-content-workflows.md",
+      "bytes": 9723,
+      "sha256": "2340b2cd5ecbac4d0bed2ffecb5f06830ac530659e608785fa647af375fce5ce",
+      "purpose": "Operator/content workflow documentation with explicit limits"
+    },
+    {
+      "path": "docs/article-writing.md",
+      "bytes": 4680,
+      "sha256": "bff1aeeb031440f5dc8b63689bddb55a77b1b76c912d0e26422ace8ce92b9629",
+      "purpose": "Operator/content workflow documentation with explicit limits"
+    },
+    {
+      "path": "docs/mcp/article-workflow.md",
+      "bytes": 8132,
+      "sha256": "32f9d8ac390587e6cd230ae86578e927942c31f678c4ba8fce2e0ae92734953c",
+      "purpose": "Operator/content workflow documentation with explicit limits"
+    },
+    {
+      "path": "docs/service.md",
+      "bytes": 7685,
+      "sha256": "ebed10fd4b98f4c98f7a71cc9d0553148f599232271ef4eed13725c2430e11cc",
+      "purpose": "Operator/content workflow documentation with explicit limits"
+    },
+    {
+      "path": "openspec/changes/archive/2026-10-26-article-workflow/.openspec.yaml",
+      "bytes": 40,
+      "sha256": "63c33196de2338bdf6e21f3250c142e14ca5861ffa1e6f6d57f9775f783b11ac",
+      "purpose": "Archived accepted change and synchronized article behavior specification"
+    },
+    {
+      "path": "openspec/changes/archive/2026-10-26-article-workflow/design.md",
+      "bytes": 2598,
+      "sha256": "d2204377c4213ecb444f612bc96813b952e8cd3287236510b3d6c405493801a1",
+      "purpose": "Archived accepted change and synchronized article behavior specification"
+    },
+    {
+      "path": "openspec/changes/archive/2026-10-26-article-workflow/proposal.md",
+      "bytes": 1153,
+      "sha256": "ea467f2dd2431bee4c3deb79b37d4a6022dbd287c3647e9ad6a3f8b076d82a15",
+      "purpose": "Archived accepted change and synchronized article behavior specification"
+    },
+    {
+      "path": "openspec/changes/archive/2026-10-26-article-workflow/specs/article-workflow/spec.md",
+      "bytes": 3467,
+      "sha256": "6366f5f54e8cb2ac9a2212b17b8c9c36389acd99d3a3ca72943ccbf4030869f9",
+      "purpose": "Archived accepted change and synchronized article behavior specification"
+    },
+    {
+      "path": "openspec/changes/archive/2026-10-26-article-workflow/tasks.md",
+      "bytes": 1255,
+      "sha256": "8d16f62747da8fceac7bd060c2d2920ce67031b7d5cc9d8aef6877889f5c9310",
+      "purpose": "Archived accepted change and synchronized article behavior specification"
+    },
+    {
+      "path": "openspec/specs/article-workflow/spec.md",
+      "bytes": 3475,
+      "sha256": "fcd26f0b927b2914cb14177f775cb9f630a455a79ceb53b91bab562c5b5a50cb",
+      "purpose": "Archived accepted change and synchronized article behavior specification"
+    },
+    {
+      "path": "skills/authentic-digital-twin-content/SKILL.md",
+      "bytes": 23851,
+      "sha256": "374da20278aae28b1cc2f00fc5c154f0bc16a50bdde3d9989f36a348fa6d9bd3",
+      "purpose": "Portable article procedure, templates, fictional worksheet and context-sensitive voice guidance"
+    },
+    {
+      "path": "skills/authentic-digital-twin-content/references/article-worked-example.md",
+      "bytes": 7659,
+      "sha256": "f0678eb1572262b0cbdce329fa25b0e731da1baaf3dae02d7c4fab0bda9331ad",
+      "purpose": "Portable article procedure, templates, fictional worksheet and context-sensitive voice guidance"
+    },
+    {
+      "path": "skills/authentic-digital-twin-content/references/article-workflow.md",
+      "bytes": 8138,
+      "sha256": "4082ac6019a3cc3b88eb54e97bc3f129ff33482e1a7ea331f3e98b90ca2645b0",
+      "purpose": "Portable article procedure, templates, fictional worksheet and context-sensitive voice guidance"
+    },
+    {
+      "path": "skills/authentic-digital-twin-content/templates/article-evaluation.template.md",
+      "bytes": 3883,
+      "sha256": "23575f3aa3e9e22e401095e2aced2ddd3ecb432077c9b2ecb0d413dc0e7b6035",
+      "purpose": "Portable article procedure, templates, fictional worksheet and context-sensitive voice guidance"
+    },
+    {
+      "path": "skills/authentic-digital-twin-content/templates/article-packet.template.md",
+      "bytes": 4432,
+      "sha256": "000a1e97a37b06b1ea6271715bc1dc20d42ffc8031ec9ac660ec3264a5d871e8",
+      "purpose": "Portable article procedure, templates, fictional worksheet and context-sensitive voice guidance"
+    },
+    {
+      "path": "skills/authentic-digital-twin-content/tooling/bundle-manifest.json",
+      "bytes": 96116,
+      "sha256": "74734aec8bacb1eb5d9ee30620c1da6d9a735a4322d39731b729386014f489f0",
+      "purpose": "Regenerated authoring inventory for exact portable skill bytes"
+    },
+    {
+      "path": "tests/service/article-browser.test.mjs",
+      "bytes": 16049,
+      "sha256": "798307bd3b0a9120350ecef714655244383fe3aae780eeade3eaedfa5bba73ef",
+      "purpose": "Real browser article lifecycle and privacy acceptance"
+    }
+  ],
+  "deletedPaths": [
+    "apps/admin/dist/assets/index-3_DaFuhM.js",
+    "apps/admin/dist/assets/index-DM4xOWBt.css"
+  ],
+  "scope": "Changed source, tests, compiled UI, docs and specification files. Canonical metadata, learning records and raw gate evidence are separately recorded. No private corpus."
+}

@@ -1,0 +1,53 @@
+{
+  "recorded_at": "2026-10-27T09:28:07.164Z",
+  "revision": 187,
+  "phase": {
+    "id": "34bdf9fd3b1d628882622bfd40e34d11b086528d2a80b68d331819dee3618e4b",
+    "boundary": "phase",
+    "edge": "before",
+    "subject": "article-composition",
+    "phaseId": "article-composition",
+    "changeId": null,
+    "taskId": null,
+    "sourceRevision": 174,
+    "position": "article-composition",
+    "exactSignal": "Starting phase 10 out of 10: Bounded selected-evidence article composition",
+    "outcome": "repaired",
+    "findings": [],
+    "repairedProjections": [
+      "current-waypoint.json",
+      "phases/adapter-execution-discovery/progress.json",
+      "phases/adapter-execution-discovery/tasks.md",
+      "phases/article-composition/progress.json",
+      "phases/article-workflow/progress.json",
+      "phases/article-workflow/tasks.md",
+      "phases/multi-profile-service/progress.json",
+      "phases/multi-profile-service/tasks.md",
+      "phases/phase-1-distribution-compliance/progress.json",
+      "phases/phase-2-substrate-enrichment/progress.json",
+      "phases/phase-3-voice-validation/progress.json",
+      "phases/phase-3b-substrate-hardening/progress.json",
+      "phases/phase-4/progress.json",
+      "phases/phase-5/progress.json",
+      "position-reminder.txt",
+      "position.json"
+    ],
+    "observedAt": "2026-10-27T09:22:40.558529Z"
+  },
+  "task1": {
+    "id": "686e18c78f2b12aceaed48733690e0fad31247401fad4cdab8dfee5b609b1a7f",
+    "boundary": "task",
+    "edge": "before",
+    "subject": "article-composition/1",
+    "phaseId": "article-composition",
+    "changeId": "article-composition",
+    "taskId": "1",
+    "sourceRevision": 186,
+    "position": "article-composition › article-composition › 1",
+    "exactSignal": "Starting task 1 out of 5: 1.1 Freeze contract, interfaces, OpenSpec and canonical readiness with actual start receipts.",
+    "outcome": "pass",
+    "findings": [],
+    "repairedProjections": [],
+    "observedAt": "2026-10-27T09:28:06.467815Z"
+  }
+}

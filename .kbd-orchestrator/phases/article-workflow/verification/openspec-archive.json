@@ -1,0 +1,9 @@
+{
+  "recordedAt": "2026-10-26T23:34:53.746Z",
+  "archive": "/private/tmp/adt-multi-profile-service/openspec/changes/archive/2026-10-26-article-workflow",
+  "tasks": "6/6",
+  "requirements": 5,
+  "scenarios": 6,
+  "sync": "New main spec, purpose and requirements preserved; exact compare passed",
+  "rules": "Current specs instruction snapshot read; no additional rules supplied"
+}

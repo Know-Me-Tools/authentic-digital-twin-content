@@ -1,0 +1,19 @@
+{
+  "stage": "plan",
+  "completedAt": "2026-10-26T23:13:12Z",
+  "outputs": [
+    "plan.md",
+    "adopted-contract.json"
+  ],
+  "nextStage": "execute",
+  "summaryForNext": "Six tasks; local preparation/import/evaluation/export; plan critic finding resolved; no held-out excerpts or remote calls.",
+  "skipped": false,
+  "skipReason": null,
+  "identity": {
+    "projectId": "fc7e5931-e8c0-49de-9cd6-5a491afe5fe7",
+    "runId": "phase-3b-substrate-hardening-20261026T085321Z",
+    "phaseId": "article-workflow",
+    "planRevision": 1,
+    "contractDigest": "ae9c72a4f6151c8660a9746f824ae6678aa9b73da7581134881ad369f1ad42af"
+  }
+}

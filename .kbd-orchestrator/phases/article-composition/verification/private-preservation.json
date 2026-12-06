@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-10-27T09:54:50.170Z",
+  "count": 33,
+  "passed": true,
+  "checks": [
+    "Exact imported byte length",
+    "SHA256 matches original copy receipt",
+    "Every destination Git-excluded"
+  ],
+  "detailed_receipt_sha256": "152dc1034346cf18ff7bfd7b930f9de6eeb78b0fd97808d3de5fb5f384223d95",
+  "detailed_receipt_location": "Git-excluded local delivery PRIVATE-PRESERVATION.json",
+  "privacy_note": "Per-source path inventory remains in the local-only delivery, outside tracked artifacts."
+}

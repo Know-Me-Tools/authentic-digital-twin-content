@@ -1,0 +1,11 @@
+# Article workflow assessment
+
+Base commit 82ad0f43ec7c601697b68c1bf85090fd8508c9ae was clean. Canonical revision 119 showed adapter-execution-discovery complete and the earlier multi-profile-service historical start receipt blocked. New phase has actual passing before receipts. Managed OpenSpec refresh verified 1.15.0; authored paths unchanged.
+
+Store currently persists profiles/evidence/jobs/external operations. Evidence includes exact hashes, reviewed spans, context channel/audience/time, permission and training/held-out split. External generation takes a generic instruction and needs an explicitly enabled UAR binding. There is no local article brief, draft, citation ledger, usable-artifact receipt or held-out evaluation record. Source assessment: crates/adt-core/src/models.rs, store.rs, external.rs and crates/adt-server/src/execution.rs. Existing author-evidence and digital-twin-service specs already require isolation, invalidation and source-free MCP retention; extend through a cohesive article-workflow capability without replacing them.
+
+The portable Generate flow lacks a per-article situation/source selection packet. Its Travis example still calls contrast pairs and hard-stop sentences required positive patterns. Those prescriptions conflict with the owner's current preference for authentic situational language and accessible article development. Preserve historical evidence; make patterns conditional, never universal.
+
+Independent assessment lanes: article_contract_assessment (systems architect) and article_skill_assessment (skill maintainer/provenance). Both read-only. Runtime owner thread still reports UAR1.0.0 on HTTP1906, model parity absent, no activation. Official v1.3.0 release rechecked 2026-10-26: prerelease/verification pending, source774469746fee4de99be41dc1cd231857067e4487. No runtime calls, credential reads or service changes made here. A brief host disconnect interrupted reads; restored before phase creation.
+
+The uncomfortable limitation: local packet and structural evaluation can support article writing but cannot certify authenticity, factual truth, executable artifact quality or live generation. Human voice verdict stays pending. No private prompt corpus is used as a tracked fixture or sent to an external provider.

@@ -1,0 +1,8 @@
+{
+  "changeName": "adapter-execution-discovery",
+  "root": {
+    "path": "/private/tmp/adt-multi-profile-service",
+    "source": "nearest"
+  }
+}
+{"code":0,"schemaVersion":1,"time":"2026-10-26T14:06:42.408Z","operation":"run","project":"/tmp/adt-multi-profile-service","status":"completed","version":"1.15.0","latestVerified":false,"policy":"selected-cache","cliExitCode":0,"receipt":"/Users/gqadonis/.prometheus/openspec/receipts/dc6d10ea3abc6d31981e7bec/1793023602409-c051f68a-3e48-4e24-a7ee-b817bba96a07.json"}

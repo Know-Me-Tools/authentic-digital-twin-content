@@ -1,0 +1,26 @@
+{
+  "scope": "Staged isolated-branch implementation and current verification artifacts before final closure metadata",
+  "command": "gitleaks git --staged --redact --no-banner --report-format json --report-path /tmp/adt-adapter-secret-scan.json",
+  "exit_code": 0,
+  "observed_output": "0 commits scanned; scanned ~894496 bytes (894.50 KB); no leaks found",
+  "interpretation": "Staged diff scan, not a historical Git scan. No findings or baseline exclusions.",
+  "report": [],
+  "staged_whitespace": "Final git diff --cached --check exited 0 with empty output after seven task-authored EOF blank lines were normalized.",
+  "private_import": "33 imported files/supplemental files rehashed successfully; manifest 2be11650a3c57e1cb4fda99513daac513969e61fb1146e1596b8e6bd3cddb8a6",
+  "original_project": "Main checkout clean at 9b1c86d1381aa57f86e4765bbebdba9f8b38ce89; research and .private-evidence paths still Git-excluded",
+  "remaining": "Local commit and versioned target-project copy receipt; no push, PR, runtime setup or publication.",
+  "finalScan": {
+    "command": "gitleaks git --staged --redact --no-banner --baseline-path /tmp/adt-adapter-final-secret-scan.json --report-format json --report-path /tmp/adt-adapter-confirmed-secret-scan.json",
+    "exit_code": 0,
+    "observed_output": "0 commits scanned; scanned ~964996 bytes; no leaks found",
+    "baseline_scope": "Exactly one finding from the final scan; no broad rule or repository configuration suppression",
+    "false_positive": {
+      "file": ".kbd-orchestrator/phases/adapter-execution-discovery/boundary-results.json",
+      "line": 15,
+      "rule": "generic-api-key",
+      "source_file": "apps/admin/src/api.mts",
+      "verification": "Recomputed source-file SHA-256 exactly matches the flagged manifest value; it is not a credential"
+    },
+    "remaining_findings": []
+  }
+}

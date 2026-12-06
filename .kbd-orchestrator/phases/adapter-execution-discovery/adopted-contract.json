@@ -1,0 +1,253 @@
+{
+  "contractVersion": "1",
+  "kind": "kbd.adopted-contract",
+  "identity": {
+    "projectId": "fc7e5931-e8c0-49de-9cd6-5a491afe5fe7",
+    "runId": "phase-3b-substrate-hardening-20261026T085321Z",
+    "phaseId": "adapter-execution-discovery",
+    "planRevision": 1,
+    "contractDigest": "33a25a9f7af923f0cef6d24401ae37bc0506fa60ed8c41f5333fdadf2aacf48f"
+  },
+  "digestNormalization": {
+    "algorithm": "sha256",
+    "command": "jq -S -c 'del(.identity.contractDigest) | del(.identity.planRevision)'",
+    "stalenessRule": "Reject any digest different from the latest non-superseded canonical adoption decision."
+  },
+  "adoptionSource": "Explicit owner continuation to implement executable UAR/memory adapters and generation, plus reuse existing launch agents; shared UAR setup is a separate sole runtime owner. Local synthetic testing authorized; no private network uploads/deployment here.",
+  "decisionOwner": "Owner scope; Codex integrator for bounded local implementation",
+  "amendmentPolicy": "Material scope/acceptance changes require explicit owner instruction and a superseding canonical adoption decision; suggestions never auto-expand tasks.",
+  "releaseClaim": {
+    "userOperation": "Explicitly authorized host operations execute concrete scoped UAR/memory HTTP clients with durable receipt/reconciliation; admin discovers installed service candidates without changing services.",
+    "supportedEnvironments": [
+      "Local macOS synthetic-peer acceptance; portable ordinary service and Node source"
+    ],
+    "currentCapabilities": "Slice1 committed c0e20d59; configuration-only adapters and local profile/evidence administration.",
+    "explicitUnknowns": [
+      "Live requested UAR1.3.0 compatibility; inspected source is1.1.1",
+      "Remote SurrealDB3.3.0 deployment and gateway scope",
+      "Model quality and human voice acceptance",
+      "Optional EdgeQuake executable contract",
+      "Windows/Linux discovery/runtime execution"
+    ]
+  },
+  "statusVocabulary": [
+    "PASS",
+    "FAIL",
+    "BLOCKED",
+    "UNKNOWN"
+  ],
+  "scenarioMatrix": [
+    {
+      "id": "AX-01",
+      "name": "UAR projected upload and restart",
+      "ownerTask": "2+4+5",
+      "productionEntry": "Real authenticated Axum/HTTP MCP, canonical Store and concrete reqwest clients against local synthetic contract peers",
+      "oracle": "Observe the exact UAR projected upload and restart result in plan.md AX-01; record statuses, identities and persistence across required restart.",
+      "negativeControl": "Lost upload response yields uncertain and exactly one POST.",
+      "realCollaborators": [
+        "Real ADT Axum and canonical filesystem",
+        "Concrete production outbound clients",
+        "Synthetic local HTTP peers enforcing source-backed DTOs",
+        "Compiled discovery entrypoint and actual built React where applicable"
+      ],
+      "fixtures": "Synthetic authors, tokens, sources, plists and local numeric-loopback peers only; isolated temp roots and recorded hashes. A fake1.3.0 version response tests gating, not actual1.3.0 compatibility.",
+      "evidence": "Commands, exit statuses, actual assertions/negative controls, source and fixture hashes, review findings and explicit live NOT RUN gates."
+    },
+    {
+      "id": "AX-02",
+      "name": "UAR explicit retrieval and generation",
+      "ownerTask": "2+4+5",
+      "productionEntry": "Real authenticated Axum/HTTP MCP, canonical Store and concrete reqwest clients against local synthetic contract peers",
+      "oracle": "Observe the exact UAR explicit retrieval and generation result in plan.md AX-02; record statuses, identities and persistence across required restart.",
+      "negativeControl": "Unknown/revoked/held-out document context and mismatched attempt identities never publish.",
+      "realCollaborators": [
+        "Real ADT Axum and canonical filesystem",
+        "Concrete production outbound clients",
+        "Synthetic local HTTP peers enforcing source-backed DTOs",
+        "Compiled discovery entrypoint and actual built React where applicable"
+      ],
+      "fixtures": "Synthetic authors, tokens, sources, plists and local numeric-loopback peers only; isolated temp roots and recorded hashes. A fake1.3.0 version response tests gating, not actual1.3.0 compatibility.",
+      "evidence": "Commands, exit statuses, actual assertions/negative controls, source and fixture hashes, review findings and explicit live NOT RUN gates."
+    },
+    {
+      "id": "AX-03",
+      "name": "Isolation, revocation and retained-body removal",
+      "ownerTask": "4+5",
+      "productionEntry": "Real authenticated Axum/HTTP MCP, canonical Store and concrete reqwest clients against local synthetic contract peers",
+      "oracle": "Observe the exact Isolation, revocation and retained-body removal result in plan.md AX-03; record statuses, identities and persistence across required restart.",
+      "negativeControl": "Wrong profile causes no outbound request; revoked distinctive bytes absent from state/replay after restart.",
+      "realCollaborators": [
+        "Real ADT Axum and canonical filesystem",
+        "Concrete production outbound clients",
+        "Synthetic local HTTP peers enforcing source-backed DTOs",
+        "Compiled discovery entrypoint and actual built React where applicable"
+      ],
+      "fixtures": "Synthetic authors, tokens, sources, plists and local numeric-loopback peers only; isolated temp roots and recorded hashes. A fake1.3.0 version response tests gating, not actual1.3.0 compatibility.",
+      "evidence": "Commands, exit statuses, actual assertions/negative controls, source and fixture hashes, review findings and explicit live NOT RUN gates."
+    },
+    {
+      "id": "AX-04",
+      "name": "Exact-version memory entity graph execution",
+      "ownerTask": "3+5",
+      "productionEntry": "Real authenticated Axum/HTTP MCP, canonical Store and concrete reqwest clients against local synthetic contract peers",
+      "oracle": "Observe the exact Exact-version memory entity graph execution result in plan.md AX-04; record statuses, identities and persistence across required restart.",
+      "negativeControl": "Wrong DB version or unverified gateway scope prevents all writes; no migration.",
+      "realCollaborators": [
+        "Real ADT Axum and canonical filesystem",
+        "Concrete production outbound clients",
+        "Synthetic local HTTP peers enforcing source-backed DTOs",
+        "Compiled discovery entrypoint and actual built React where applicable"
+      ],
+      "fixtures": "Synthetic authors, tokens, sources, plists and local numeric-loopback peers only; isolated temp roots and recorded hashes. A fake1.3.0 version response tests gating, not actual1.3.0 compatibility.",
+      "evidence": "Commands, exit statuses, actual assertions/negative controls, source and fixture hashes, review findings and explicit live NOT RUN gates."
+    },
+    {
+      "id": "AX-05",
+      "name": "Durable uncertainty and bounded outbound behavior",
+      "ownerTask": "2+4+5",
+      "productionEntry": "Real authenticated Axum/HTTP MCP, canonical Store and concrete reqwest clients against local synthetic contract peers",
+      "oracle": "Observe the exact Durable uncertainty and bounded outbound behavior result in plan.md AX-05; record statuses, identities and persistence across required restart.",
+      "negativeControl": "No blind POST retry, redirect/proxy credential forwarding, unbounded response or source-bearing error/event.",
+      "realCollaborators": [
+        "Real ADT Axum and canonical filesystem",
+        "Concrete production outbound clients",
+        "Synthetic local HTTP peers enforcing source-backed DTOs",
+        "Compiled discovery entrypoint and actual built React where applicable"
+      ],
+      "fixtures": "Synthetic authors, tokens, sources, plists and local numeric-loopback peers only; isolated temp roots and recorded hashes. A fake1.3.0 version response tests gating, not actual1.3.0 compatibility.",
+      "evidence": "Commands, exit statuses, actual assertions/negative controls, source and fixture hashes, review findings and explicit live NOT RUN gates."
+    },
+    {
+      "id": "AX-06",
+      "name": "Safe reusable launch-agent discovery",
+      "ownerTask": "6",
+      "productionEntry": "Actual compiled discovery CLI with synthetic plist/state fixtures",
+      "oracle": "Observe the exact Safe reusable launch-agent discovery result in plan.md AX-06; record statuses, identities and persistence across required restart.",
+      "negativeControl": "Secret-bearing/stale/conflicting/multiple candidates remain redacted and unselected; no service mutation.",
+      "realCollaborators": [
+        "Real ADT Axum and canonical filesystem",
+        "Concrete production outbound clients",
+        "Synthetic local HTTP peers enforcing source-backed DTOs",
+        "Compiled discovery entrypoint and actual built React where applicable"
+      ],
+      "fixtures": "Synthetic authors, tokens, sources, plists and local numeric-loopback peers only; isolated temp roots and recorded hashes. A fake1.3.0 version response tests gating, not actual1.3.0 compatibility.",
+      "evidence": "Commands, exit statuses, actual assertions/negative controls, source and fixture hashes, review findings and explicit live NOT RUN gates."
+    },
+    {
+      "id": "AX-07",
+      "name": "Admin discovery visibility and local regression",
+      "ownerTask": "5+6",
+      "productionEntry": "Built React admin and real Axum in Chrome",
+      "oracle": "Observe the exact Admin discovery visibility and local regression result in plan.md AX-07; record statuses, identities and persistence across required restart.",
+      "negativeControl": "Found/PID is never displayed as connected, compatible or authorized.",
+      "realCollaborators": [
+        "Real ADT Axum and canonical filesystem",
+        "Concrete production outbound clients",
+        "Synthetic local HTTP peers enforcing source-backed DTOs",
+        "Compiled discovery entrypoint and actual built React where applicable"
+      ],
+      "fixtures": "Synthetic authors, tokens, sources, plists and local numeric-loopback peers only; isolated temp roots and recorded hashes. A fake1.3.0 version response tests gating, not actual1.3.0 compatibility.",
+      "evidence": "Commands, exit statuses, actual assertions/negative controls, source and fixture hashes, review findings and explicit live NOT RUN gates."
+    },
+    {
+      "id": "AX-08",
+      "name": "Disabled default and honest compatibility claims",
+      "ownerTask": "7",
+      "productionEntry": "Real authenticated Axum/HTTP MCP, canonical Store and concrete reqwest clients against local synthetic contract peers",
+      "oracle": "Observe the exact Disabled default and honest compatibility claims result in plan.md AX-08; record statuses, identities and persistence across required restart.",
+      "negativeControl": "Disabled integrations cause zero outbound requests and retain prior local behavior.",
+      "realCollaborators": [
+        "Real ADT Axum and canonical filesystem",
+        "Concrete production outbound clients",
+        "Synthetic local HTTP peers enforcing source-backed DTOs",
+        "Compiled discovery entrypoint and actual built React where applicable"
+      ],
+      "fixtures": "Synthetic authors, tokens, sources, plists and local numeric-loopback peers only; isolated temp roots and recorded hashes. A fake1.3.0 version response tests gating, not actual1.3.0 compatibility.",
+      "evidence": "Commands, exit statuses, actual assertions/negative controls, source and fixture hashes, review findings and explicit live NOT RUN gates."
+    }
+  ],
+  "functionalScope": [
+    "Executable UAR KB/task generation and cancellation clients",
+    "Memory entity projection/neighborhood/deletion plus exact version gate",
+    "Durable host operations and metadata-only HTTP MCP",
+    "Safe existing service discovery and admin visibility"
+  ],
+  "resilienceScope": {
+    "policy": "Adopted requirements never defer on budget exhaustion; checkpoint BLOCKED. External side effects are not authorized and their evidence remains NOT RUN.",
+    "deferredOptional": [
+      "Production deployment and federated identity provider",
+      "Automatic external connector collection and team installation"
+    ]
+  },
+  "exclusions": [
+    "Install/start/restart/reconfigure UAR or launch agents",
+    "Live credentials/provider requests/private upload/DB schema mutation",
+    "Automatic remote attestation or gateway claims",
+    "Push/PR/merge/deploy/publication",
+    "Standalone liter-llm orchestration",
+    "Claim actual UAR1.3.0 or remote Surreal3.3.0 verification from fixtures",
+    "External reflection transmission previously denied"
+  ],
+  "requiredSafetyChecks": [
+    "Profile/tenant/remote identity isolation",
+    "Current original-only non-heldout span and destination/retention permissions",
+    "Durable intent and no uncertain write retry",
+    "Revocation clears request/context/instruction/output bytes and forbids replay",
+    "HTTPS/no redirects/no ambient proxies/bounded responses",
+    "No live credentials or service mutations during task",
+    "Existing launch-agent reuse; redacted found/running/health/compatibility/authorization states"
+  ],
+  "budgets": {
+    "timeMinutes": 300,
+    "toolCalls": 500,
+    "repairAttempts": 8,
+    "noProgressLimit": 3,
+    "tokenBudget": "UNKNOWN",
+    "tokenFallback": "Use elapsed time, measured/estimated command accounting and no-progress limit; preserve unknown telemetry honestly.",
+    "exhaustion": "Checkpoint BLOCKED; never weaken required safety or acceptance."
+  },
+  "evidenceInvalidation": "Changed contract, relevant production source/lock/config, fixture content or protocol revision invalidates affected scenario receipts. Preserve prior receipts; rerun only affected completed-path gates.",
+  "workerRoutes": {
+    "agent": "Native Codex specialist subagents with disjoint ownership; integrator owns KBD and builds",
+    "model": "Inherited authorized OpenAI Codex model; exact identifier/effort UNKNOWN, no overrides",
+    "billing": "Existing session only; no new inference endpoint/spending",
+    "subagents": "UAR executor, memory executor, canonical core, server orchestration, service-discovery/admin; fresh native reviewers after boundary",
+    "reviewRoundsMax": 2
+  },
+  "boundaryPacket": {
+    "postImplementationOnly": true,
+    "singleRun": true,
+    "commands": [
+      "cargo test --workspace",
+      "cargo fmt --all -- --check",
+      "cargo clippy --workspace --all-targets -- -D warnings",
+      "npm --prefix apps/admin run build",
+      "node --test tests/service/*.test.mjs",
+      "Compiled discovery build/check and synthetic CLI tests",
+      "git diff --check",
+      "gitleaks git --staged --redact"
+    ],
+    "expectedEffects": [
+      "Only local build outputs and isolated synthetic test data",
+      "Real HTTP/MCP/browser behavior and independent final review receipts"
+    ],
+    "requiredApprovals": "Local implementation/tests authorized. No live remote DB/provider/secret calls; those require separate authorization.",
+    "receipts": [
+      "/tmp/adt-multi-profile-service/.kbd-orchestrator/phases/adapter-execution-discovery/verification.md",
+      "Independent native security/acceptance reports"
+    ],
+    "cleanup": [
+      "Stop local test servers",
+      "Remove only test-created scratch data",
+      "Retain source, receipts and private import untouched"
+    ],
+    "stopConditions": [
+      "Required isolation/revocation failure",
+      "Unexpected remote side effect or credential need",
+      "Budget exhausted or independent blocking finding unresolved"
+    ]
+  },
+  "status": {
+    "implementationComplete": false
+  }
+}

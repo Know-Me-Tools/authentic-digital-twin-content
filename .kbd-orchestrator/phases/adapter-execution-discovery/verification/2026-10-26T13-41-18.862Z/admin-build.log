@@ -1,0 +1,14 @@
+
+> authentic-digital-twin-admin@0.1.0 build
+> node build.mjs
+
+vite v8.3.5 building client environment for production...
+transforming...
+✓ 19 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.47 kB │ gzip:  0.30 kB
+dist/assets/index-DM4xOWBt.css   15.31 kB │ gzip:  4.26 kB
+dist/assets/index-3_DaFuhM.js   250.71 kB │ gzip: 77.01 kB
+
+✓ built in 166ms

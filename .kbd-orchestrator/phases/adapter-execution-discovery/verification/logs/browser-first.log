@@ -1,0 +1,37 @@
+✔ ADT-06: real Axum / React profile, evidence, jobs and revocation flow (9334.817875ms)
+ℹ Real Axum + React + Chrome flow completed; screenshots /var/folders/ln/0wnpd96j26z2qhvx9m6hwt2r0000gn/T/adt-browser-lwAEWD/captures; external adapters not contacted.
+✖ AX07 real Axum / React / compiled discovery: explicit host access and truthful inventory states (7638.358125ms)
+ℹ Discovery failure capture: /var/folders/ln/0wnpd96j26z2qhvx9m6hwt2r0000gn/T/adt-discovery-browser-EOY81D/captures
+ℹ Retained synthetic staging: /var/folders/ln/0wnpd96j26z2qhvx9m6hwt2r0000gn/T/adt-discovery-browser-EOY81D
+✔ AX06 compiled CLI: inventory is redacted and running is not readiness (50.682667ms)
+✔ AX06 compiled CLI: explicit configuration wins; invalid configuration never falls back (324.513334ms)
+✔ AX06 compiled CLI: unique verified instance requires fresh matching profile authorization (806.853542ms)
+✔ AX06 compiled CLI: ambiguity and port conflict block automatic reuse (115.559208ms)
+✔ AX06 compiled CLI: missing, incomplete and unsupported inventories remain manual (385.80725ms)
+✔ AX06 compiled CLI: malformed and oversized input fail without disclosure (394.082542ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 7
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9606.491042
+
+✖ failing tests:
+
+test at tests/service/discovery-browser.test.mjs:25:1
+✖ AX07 real Axum / React / compiled discovery: explicit host access and truthful inventory states (7638.358125ms)
+  AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to:
+  
+  'none'
+      at TestContext.<anonymous> (file:///private/tmp/adt-multi-profile-service/tests/service/discovery-browser.test.mjs:95:10)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'none',
+    expected: 'none',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,26 @@
+✔ release gate covers ordinary and Windows executable commands; local work passes (273.184959ms)
+✔ release gate requires current canonical lifecycle and provenance; explicit opt-in remains available (681.2545ms)
+✔ malformed or absent hook input fails open with no false verification (164.630584ms)
+✔ writer record allows same session, reports another holder, and permits stale takeover (529.542458ms)
+✔ review checker absence stays explicitly unverified and retains pending marker (119.699541ms)
+✔ review invokes .mjs checker without a shell; failure retains marker and pass removes it (590.838708ms)
+✔ recursive stop does not endlessly block and leaves review pending (79.864666ms)
+✔ reanchor prints bounded current projection facts without arbitrary payload (61.090583ms)
+✔ reanchor refuses legacy or revision-mismatched projections instead of interpreting their fields (109.114458ms)
+✔ all hook settings use direct exec arguments and resolve paths containing spaces (5.73675ms)
+✔ Git checkout keeps hashed text LF even with core.autocrlf=true (130.898ms)
+✔ isolated skill installs all native formats, original/companion skills, and Zed instructions; rerun is idempotent (64817.870791ms)
+✔ differing same-role definition refuses before any partial installation (877.842959ms)
+✔ check mode is read-only for a fresh destination (772.207333ms)
+✔ differing scoped Git attributes fail preflight and preserve root policy (829.966917ms)
+✔ tampered bundle path and payload fail before destination writes (211.426792ms)
+✔ destination symlink escape is rejected instead of followed (262.992667ms)
+✔ portable MiniMax launcher scopes data without a shell or real client invocation (132.750667ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 68005.964625

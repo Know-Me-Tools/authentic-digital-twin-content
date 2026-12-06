@@ -1,0 +1,103 @@
+    Checking rustls-webpki v0.103.16
+    Checking hyper v1.12.0
+    Checking tower v0.5.2
+    Checking tokio-util v0.7.20
+    Checking adt-core v0.1.0 (/private/tmp/adt-multi-profile-service/crates/adt-core)
+    Checking tokio-stream v0.1.19
+    Checking tower-http v0.6.11
+    Checking rustls v0.23.46
+    Checking hyper-util v0.1.21
+    Checking axum v0.8.9
+    Checking tokio-rustls v0.26.6
+    Checking rustls-platform-verifier v0.7.1
+    Checking hyper-rustls v0.27.10
+    Checking reqwest v0.13.5
+    Checking adt-adapters v0.1.0 (/private/tmp/adt-multi-profile-service/crates/adt-adapters)
+    Checking rmcp v3.7.0
+    Checking adt-server v0.1.0 (/private/tmp/adt-multi-profile-service/crates/adt-server)
+warning: this function has too many arguments (9/7)
+   --> crates/adt-server/src/execution.rs:292:5
+    |
+292 | /     fn prepare<F>(
+293 | |         &self,
+294 | |         p: &Principal,
+295 | |         profile: &str,
+...   |
+303 | |     where
+304 | |         F: FnOnce(&str) -> Result<Vec<u8>>,
+    | |___________________________________________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#too_many_arguments
+    = note: `#[warn(clippy::too_many_arguments)]` on by default
+
+warning: this `if` statement can be collapsed
+   --> crates/adt-server/src/execution.rs:534:21
+    |
+534 | /                     if c.kind == CorrelationKind::Document {
+535 | |                         if let Some(e) = &c.evidence_id {
+536 | |                             mapped.insert(c.remote_id.clone(), e.clone());
+537 | |                         }
+538 | |                     }
+    | |_____________________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#collapsible_if
+    = note: `#[warn(clippy::collapsible_if)]` on by default
+help: collapse nested if block
+    |
+534 ~                     if c.kind == CorrelationKind::Document
+535 ~                         && let Some(e) = &c.evidence_id {
+536 |                             mapped.insert(c.remote_id.clone(), e.clone());
+537 ~                         }
+    |
+
+warning: `adt-server` (lib test) generated 2 warnings (1 duplicate) (run `cargo clippy --fix --lib -p adt-server --tests -- ` to apply 1 suggestion)
+warning: `adt-server` (lib) generated 2 warnings (1 duplicate)
+warning: this `if` statement can be collapsed
+   --> crates/adt-server/tests/external.rs:102:5
+    |
+102 | /     if path.starts_with("/api/uar/") || path.starts_with("/api/v1/collaboration/") {
+103 | |         if headers
+104 | |             .get("x-uar-workspace-id")
+105 | |             .and_then(|v| v.to_str().ok())
+...   |
+110 | |     }
+    | |_____^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#collapsible_if
+    = note: `#[warn(clippy::collapsible_if)]` on by default
+help: collapse nested if block
+    |
+102 ~     if (path.starts_with("/api/uar/") || path.starts_with("/api/v1/collaboration/")) {
+103 ~         && headers
+104 |             .get("x-uar-workspace-id")
+...
+108 |             return StatusCode::FORBIDDEN.into_response();
+109 ~         }
+    |
+
+warning: this `MutexGuard` is held across an await point
+   --> crates/adt-server/tests/external.rs:476:9
+    |
+476 |     let state = peer.0.lock().unwrap();
+    |         ^^^^^
+    |
+    = help: consider using an async-aware `Mutex` type or ensuring the `MutexGuard` is dropped before calling `await`
+note: these are all the await points this lock is held through
+   --> crates/adt-server/tests/external.rs:496:10
+    |
+496 |         .await
+    |          ^^^^^
+...
+503 |         .send().await.unwrap();
+    |                 ^^^^^
+504 |     assert!(mcp.status().is_success());
+505 |     let mcp_body = mcp.text().await.unwrap();
+    |                               ^^^^^
+...
+509 |     let events = app.get(id, "/events").await.to_string();
+    |                                         ^^^^^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#await_holding_lock
+    = note: `#[warn(clippy::await_holding_lock)]` on by default
+
+warning: `adt-server` (test "external") generated 2 warnings (run `cargo clippy --fix --test "external" -p adt-server -- ` to apply 1 suggestion)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 16.13s

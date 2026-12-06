@@ -1,0 +1,20 @@
+Diff in /private/tmp/adt-multi-profile-service/crates/adt-core/src/article.rs:907:
+             (None, None)
+                 if meta.status == ArticleStatus::Prepared
+                     && meta.revision == 0
+-                    && meta.draft_sha256.is_none() =>
+-            {}
++                    && meta.draft_sha256.is_none() => {}
+             (Some(draft), Some(evaluation))
+                 if meta.status == ArticleStatus::Drafted
+                     && draft.revision == meta.revision
+Diff in /private/tmp/adt-multi-profile-service/crates/adt-core/src/article.rs:917:
+                     && evaluation.draft_sha256 == draft.sha256
+                     && evaluation.revision == draft.revision
+                     && evaluation.profile_version == meta.profile_version
+-                    && evaluation.corpus_sha256 == payload.corpus_sha256 =>
+-            {}
++                    && evaluation.corpus_sha256 == payload.corpus_sha256 => {}
+             _ => return Err(Error::Storage),
+         }
+     }

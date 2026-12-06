@@ -1,0 +1,111 @@
+{
+  "operatorDecision": {
+    "reference": "article-composition-operator-exit-2026-12-06",
+    "text": "Close article-composition on the 2026-12-06 full boundary run. All six adopted scenarios passed on the current tree, but the contract budget cannot be shown to hold: repair attempts exceeded the ceiling of 2 and time, tool-call and no-progress use were never measured. I accept closure on the exercised evidence with the stated limits."
+  },
+  "exercised": [
+    {
+      "id": "AC-01",
+      "verdict": "PASS",
+      "evidence": [
+        {
+          "path": ".kbd-orchestrator/phases/article-composition/verification/2026-12-06T14-48-06.462Z/receipt.json",
+          "sha256": "e9860d642cac02d324c07c4e3805225dd9e0f98e1a697a3b1f352f6030080bf6"
+        },
+        {
+          "path": ".kbd-orchestrator/phases/article-composition/verification/2026-12-06T14-48-06.462Z/cargo-integration.log",
+          "sha256": "3006886e914b75d37724a89dc62a3e58e1ce90d32e4134264228f3a98be33c39"
+        }
+      ]
+    },
+    {
+      "id": "AC-02",
+      "verdict": "PASS",
+      "evidence": [
+        {
+          "path": ".kbd-orchestrator/phases/article-composition/verification/2026-12-06T14-48-06.462Z/receipt.json",
+          "sha256": "e9860d642cac02d324c07c4e3805225dd9e0f98e1a697a3b1f352f6030080bf6"
+        },
+        {
+          "path": ".kbd-orchestrator/phases/article-composition/verification/2026-12-06T14-48-06.462Z/cargo-integration.log",
+          "sha256": "3006886e914b75d37724a89dc62a3e58e1ce90d32e4134264228f3a98be33c39"
+        }
+      ]
+    },
+    {
+      "id": "AC-03",
+      "verdict": "PASS",
+      "evidence": [
+        {
+          "path": ".kbd-orchestrator/phases/article-composition/verification/2026-12-06T14-48-06.462Z/receipt.json",
+          "sha256": "e9860d642cac02d324c07c4e3805225dd9e0f98e1a697a3b1f352f6030080bf6"
+        },
+        {
+          "path": ".kbd-orchestrator/phases/article-composition/verification/2026-12-06T14-48-06.462Z/cargo-integration.log",
+          "sha256": "3006886e914b75d37724a89dc62a3e58e1ce90d32e4134264228f3a98be33c39"
+        }
+      ]
+    },
+    {
+      "id": "AC-04",
+      "verdict": "PASS",
+      "evidence": [
+        {
+          "path": ".kbd-orchestrator/phases/article-composition/verification/2026-12-06T14-48-06.462Z/receipt.json",
+          "sha256": "e9860d642cac02d324c07c4e3805225dd9e0f98e1a697a3b1f352f6030080bf6"
+        },
+        {
+          "path": ".kbd-orchestrator/phases/article-composition/verification/2026-12-06T14-48-06.462Z/cargo-integration.log",
+          "sha256": "3006886e914b75d37724a89dc62a3e58e1ce90d32e4134264228f3a98be33c39"
+        }
+      ]
+    },
+    {
+      "id": "AC-05",
+      "verdict": "PASS",
+      "evidence": [
+        {
+          "path": ".kbd-orchestrator/phases/article-composition/verification/2026-12-06T14-48-06.462Z/receipt.json",
+          "sha256": "e9860d642cac02d324c07c4e3805225dd9e0f98e1a697a3b1f352f6030080bf6"
+        },
+        {
+          "path": ".kbd-orchestrator/phases/article-composition/verification/2026-12-06T14-48-06.462Z/browser-integration.log",
+          "sha256": "40c0a432f38585d867c83cdade69a821cd65fc0331e909a762539c0634b1f751"
+        },
+        {
+          "path": ".kbd-orchestrator/phases/article-composition/verification/2026-12-06T14-48-06.462Z/cargo-integration.log",
+          "sha256": "3006886e914b75d37724a89dc62a3e58e1ce90d32e4134264228f3a98be33c39"
+        }
+      ]
+    },
+    {
+      "id": "AC-06",
+      "verdict": "PASS",
+      "evidence": [
+        {
+          "path": ".kbd-orchestrator/phases/article-composition/verification/2026-12-06T14-48-06.462Z/receipt.json",
+          "sha256": "e9860d642cac02d324c07c4e3805225dd9e0f98e1a697a3b1f352f6030080bf6"
+        },
+        {
+          "path": ".kbd-orchestrator/phases/article-composition/verification/2026-12-06T14-48-06.462Z/cargo-integration.log",
+          "sha256": "3006886e914b75d37724a89dc62a3e58e1ce90d32e4134264228f3a98be33c39"
+        }
+      ]
+    }
+  ],
+  "withdrawn": [],
+  "budgetAccounting": {
+    "class": "unmetered"
+  },
+  "limits": [
+    "Repair attempts are estimated at 4 against a contract ceiling of 2: two in the October checkpoint, at least one in the permission continuation and one on 2026-12-06.",
+    "Elapsed time, tool calls and no-progress cycles were never measured in any session.",
+    "All collaborators were synthetic. No live provider, private evidence transmission, real generated article or owner voice acceptance is covered.",
+    "Verified on macOS only. Windows and Linux execution and a full accessibility audit were not run.",
+    "AC-05: whether the oracle phrase about permission controls starting unchecked covers the edit form remains an open owner question.",
+    "No test composes on an article that already holds a draft, and no test runs with a credential present.",
+    "The export manifest attaches the last composition attempt, not the attempt bound to the exported draft.",
+    "A server stop during dispatch leaves the attempt pending; only a caller disconnect is covered by the 2026-12-06 fix.",
+    "The original contract text adopted as fdf749ec was lost in the 2026-10-27 reboot; the phase is bound to the re-adopted text 78d46f05."
+  ]
+}

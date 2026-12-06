@@ -1,0 +1,112 @@
+{
+  "review": "Completed-phase independent static security review",
+  "workspace": "/tmp/adt-multi-profile-service",
+  "role": "security-reviewer",
+  "independence": "Separate artifact-only review context; no generation history supplied. Same model family is possible; no distinct-model claim.",
+  "phase": "Completed implementation boundary; static security review. Canonical KBD phase could not be confirmed.",
+  "verdict": "changes_requested",
+  "findings": [
+    {
+      "id": "SEC-01",
+      "severity": "high",
+      "title": "Capacity rejection permanently fences the shared store until restart",
+      "path": "crates/adt-core/src/store.rs",
+      "lines": [
+        173,
+        174,
+        175,
+        176,
+        177
+      ],
+      "related_lines": [
+        13,
+        14,
+        160,
+        161,
+        162,
+        163,
+        168,
+        169,
+        170,
+        171,
+        172,
+        772,
+        773,
+        774
+      ],
+      "status": "confirmed_by_static_control_flow; runtime reproduction not run",
+      "attacker_control": "Any authenticated principal with write access to one profile can add individually valid evidence using distinct source IDs. Tenant-admin or cross-profile access is unnecessary once that profile exists.",
+      "boundary": "Per-profile authorized mutation affects one global shared Store containing every tenant/profile.",
+      "scenario": "Fill the serialized shared state close to its 67,108,864-byte maximum using valid evidence records no larger than 1,048,576 bytes each, then submit one more record that exceeds the state limit. persist returns Error::Validation before opening or replacing a file. transact nevertheless sets healthy=false for this pre-write validation error. Every later state() call returns Storage, including unrelated tenants' reads and the deletion that could free capacity.",
+      "minimal_reproducer_for_integrator": [
+        "Start the real service with synthetic principals A and B scoped to separate profiles in one temporary data root.",
+        "Using A, POST distinct valid evidence records through /api/v1/profiles/{A}/evidence until one response reports Local store capacity reached. ASCII text near 1 MiB per record reaches the limit in roughly 64 requests; stop on the first capacity response rather than assuming an exact record count.",
+        "Using B, GET /api/v1/profiles/{B}; then using A, DELETE an earlier existing evidence record.",
+        "Current code returns storage_unavailable/503 to both calls because healthy is false. No uncertain disk commit occurred: the failing persist returned at the serialization-size check.",
+        "Restart the service with the same root; the unchanged valid snapshot loads again. This establishes the avoidable process-wide denial of service and recovery cost."
+      ],
+      "impact": "A profile-limited authenticated writer can deny canonical reads, writes and revocation to all tenants until an operator restarts the service. Ordinary legitimate capacity exhaustion triggers the same outage.",
+      "smallest_correction": "Separate capacity/admission validation from potentially ambiguous persistence failures. Reject an oversize candidate before entering the commit/fencing path, or fence only persistence errors that may have altered authoritative storage. Keep the last committed state readable and allow deletions after a capacity rejection.",
+      "verification_needed": "Extend the completed production HTTP/Store integration gate with capacity rejection followed by an unrelated principal read and a successful deletion; verify both work without restart."
+    }
+  ],
+  "observations": [
+    "Core profile/evidence/job paths check verified tenant and explicit profile grants; evidence and job IDs are rechecked within profile scope.",
+    "MCP service instances and persisted transport directories are keyed by a digest of the complete principal and normalized grants; supplied session/event IDs are checked within that scope before SDK handling.",
+    "MCP evidence tool results explicitly project metadata, while REST current-source responses receive Cache-Control: no-store. Canonical deletion removes evidence input and retains a metadata tombstone; job invalidation drops inventories.",
+    "Rebuild final publication checks captured profile version and current Running state under the same transaction. Imported evidence is used as data, not executed or sent to an agent.",
+    "Optional adapters perform pure configuration/operation preparation and expose configured_unverified or unavailable; no remote provider, database, credential or upload operation was executed during this review.",
+    "Filesystem IDs are generated or hashed; static asset serving canonicalizes and checks containment. The core explicitly documents that the root is operator-controlled and does not claim protection against concurrent replacement by a local writer. No stronger isolation claim was assumed."
+  ],
+  "verification": {
+    "performed": "Read-only static source and contract inspection using rg, cat, nl and sed; inspected the installed rmcp 3.7.0 session/event store and replay implementations to trace the wrapper's behavior. Source hashes recorded below.",
+    "runtime_tests": "NOT RUN: parent assigned Cargo/build/tests to the integrator and prohibited review-side execution.",
+    "source_edits": "None.",
+    "report_only": "/tmp/adt-security-review.json",
+    "unrequested_additions": "None.",
+    "guards_added": "None; report recommends correcting the existing capacity/persistence failure distinction.",
+    "unverified": [
+      "Runtime exploit reproduction and final consolidated integration outcome.",
+      "Native Windows/Linux execution and platform-specific filesystem durability.",
+      "Remote databases/providers and external adapter compatibility, intentionally outside this review."
+    ]
+  },
+  "blockers": [
+    {
+      "action": "prometheus kbd status --json",
+      "target": "Canonical runtime state for /tmp/adt-multi-profile-service",
+      "status": "failed_permission_error; not an auto-review rejection; no mutation requested",
+      "reason": "Error: I/O error: Operation not permitted (os error 1)",
+      "completed_despite_block": "Read generated waypoint and completed independent artifact review. No KBD state mutation or retry attempted."
+    }
+  ],
+  "source_digests": {
+    "Cargo.toml": "52f64381b45df6aacfbc6e79e9d4c532f1e1481fc07c3f9c2ed4ac54a80e7da9",
+    "crates/adt-adapters/Cargo.toml": "0c6b7daca779e66f9c04d03ba03c0e643ba87c8837a96ad4bb4ed65f78c35783",
+    "crates/adt-adapters/src/config.rs": "fb690b3fdacb3dc4086f86cd8a1a8324df95cf311703ad2fe0774f60dbfc7ec0",
+    "crates/adt-adapters/src/lib.rs": "832a08ca24e85986154283f7410dd7c571420280b995bb3cdec6b5d21fe3c4e4",
+    "crates/adt-adapters/src/operations.rs": "da8519b42632760650371c11466cdbb1c2b293dee2aeddcb3f679e7e7b2959f9",
+    "crates/adt-adapters/tests/contracts.rs": "684fee839ca9d613277fd43fcfca856d52f11c8719085d971f9cc29a566c20cc",
+    "crates/adt-core/Cargo.toml": "52b1f24a3c4b81244c6e598f825f8346029c54ed52f1006101ae98517577e6ba",
+    "crates/adt-core/README.md": "a220ccc9148f9fd9916293c3d75fa9efb6f9b9700bed1d57462ec9e67274d0ec",
+    "crates/adt-core/src/lib.rs": "703be707e22eb6e5eb07d40b6da2d52e4503a6981d234db4467cf554bd5f14fe",
+    "crates/adt-core/src/models.rs": "416937ad8dac37f532cfb098a6b91af5ca51eb20d2b814c055eceadf57a9fe48",
+    "crates/adt-core/src/store.rs": "f6355d1c9c507a99d499e0154c3981f6eb8c5faee55565a89b7cf5fee4aae09c",
+    "crates/adt-core/tests/store_flow.rs": "f7bf9223947efe05118736e37fcab4f674743ddbcc83c9f1dfe1981bb1ae6f85",
+    "crates/adt-server/Cargo.toml": "66765a9daeef280e393bcf2d8bbdee0fcafccedc8a38a0466f58441612a4a36f",
+    "crates/adt-server/src/config.rs": "00b05c6e35c764926ec716ef7d426e967550f017b116725a06810bf574fff288",
+    "crates/adt-server/src/lib.rs": "2eaf0e336b9cbee188136945d2e55ee87ee9320d8bd96ffba44701020ba8ac0d",
+    "crates/adt-server/src/main.rs": "4098841936e29b2fc6570900857d9d2e95fc364f94dec747d2c266092f21319b",
+    "crates/adt-server/src/mcp.rs": "419850821734f6d70eebda80820f228789ec4829cee7a4727a89c47f300041a6",
+    "crates/adt-server/src/persistence.rs": "66aab0ce60396b38e674db71e6bcbeac7f2e88469f6d0f219de7841902b7a45a",
+    "crates/adt-server/src/rest.rs": "353f76ffcb754a75edb5ec0138d480af155cd11833f46c77dac7669e9cb0de87",
+    "crates/adt-server/tests/service.rs": "8363d3aad3d5d755300785dc7738fb248c8e31ede36040e151ec8ecb83284ace",
+    "docs/architecture/service-contract.md": "1084be52f9c4d0b7aa0de081e0a1bce1f22ca8c79a35f62c35d1fa49be948959",
+    "openspec/changes/multi-profile-service/specs/author-evidence/spec.md": "7e37f8eb8e5b290191026e77e5dffadc54e55fdb4c670cbc59120e501519e880",
+    "openspec/changes/multi-profile-service/specs/digital-twin-service/spec.md": "7f49e6499622c91d88f1a3a278d2a06dfe026bae96512f30fd860cf2de0412e3",
+    "openspec/changes/multi-profile-service/specs/knowledge-projections/spec.md": "13669ccc26194fe1f7b150141a938eadec394d75ec44b77b3d9f01c7772d4f2f"
+  },
+  "digest_captured_at": "2026-10-26T12:04:22.227Z",
+  "digest_note": "Initial-review digest inventory. Immediately after hashing, store.rs lines 168-182 still contained unconditional healthy=false on persist errors. Parent has accepted the finding and announced a correction; confirmation of the changed artifacts is a separate review step.",
+  "reviewed_source_set_sha256": "c4b92979da6621a7a36a2bc6f4fde0feabdf9713436285f9fd1c8efbee89f531"
+}

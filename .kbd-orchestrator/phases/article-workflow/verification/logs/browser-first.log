@@ -1,0 +1,33 @@
+✔ ADT-06: real Axum / React profile, evidence, jobs and revocation flow (23231.908708ms)
+ℹ Real Axum + React + Chrome flow completed; screenshots /tmp/adt-multi-profile-service/.kbd-orchestrator/phases/article-workflow/verification/browser/browser-first; external adapters not contacted.
+✖ AR-05: real article preparation, import, evaluation, export and stale clearing (49407.062292ms)
+ℹ Article failure captures: /tmp/adt-multi-profile-service/.kbd-orchestrator/phases/article-workflow/verification/browser/browser-first
+✔ AX07 real Axum / React / compiled discovery: explicit host access and truthful inventory states (21544.259ms)
+ℹ Real Axum / React / compiled helper acceptance complete; synthetic inventory only; screenshots /tmp/adt-multi-profile-service/.kbd-orchestrator/phases/article-workflow/verification/browser/browser-first.
+✔ AX06 compiled CLI: inventory is redacted and running is not readiness (52.940375ms)
+✔ AX06 compiled CLI: explicit configuration wins; invalid configuration never falls back (383.068542ms)
+✔ AX06 compiled CLI: unique verified instance requires fresh matching profile authorization (585.532625ms)
+✔ AX06 compiled CLI: ambiguity and port conflict block automatic reuse (107.82025ms)
+✔ AX06 compiled CLI: missing, incomplete and unsupported inventories remain manual (295.496667ms)
+✔ AX06 compiled CLI: malformed and oversized input fail without disclosure (175.603875ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 8
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 49709.532542
+
+✖ failing tests:
+
+test at tests/service/article-browser.test.mjs:25:1
+✖ AR-05: real article preparation, import, evaluation, export and stale clearing (49407.062292ms)
+  locator.fill: Timeout 30000ms exceeded.
+  Call log:
+  [2m  - waiting for getByRole('region', { name: 'Article workbench', exact: true }).getByLabel('Opening: problem and stakes', { exact: true })[22m
+  
+      at TestContext.<anonymous> (/private/tmp/adt-multi-profile-service/tests/service/article-browser.test.mjs:149:78) {
+    name: 'TimeoutError',
+    log: [ "  - waiting for getByRole('region', { name: 'Article workbench', exact: true }).getByLabel('Opening: problem and stakes', { exact: true })" ]
+  }

@@ -1,0 +1,35 @@
+✔ ADT-06: real Axum / React profile, evidence, jobs and revocation flow (22759.232625ms)
+ℹ Real Axum + React + Chrome flow completed; screenshots /private/tmp/adt-multi-profile-service/.kbd-orchestrator/phases/article-composition/verification/2026-10-27T09-40-53.303Z/browser; external adapters not contacted.
+✔ AR-05: real article preparation, import, evaluation, export and stale clearing (22038.453042ms)
+ℹ Real article workflow verified with synthetic author assertions; no runtime/provider calls. Captures: /private/tmp/adt-multi-profile-service/.kbd-orchestrator/phases/article-composition/verification/2026-10-27T09-40-53.303Z/browser
+✖ AC-05: selected-evidence composition, export and uncertain outcome in real admin (56067.222583ms)
+ℹ Composition failure captures: /private/tmp/adt-multi-profile-service/.kbd-orchestrator/phases/article-composition/verification/2026-10-27T09-40-53.303Z/browser
+✔ AX07 real Axum / React / compiled discovery: explicit host access and truthful inventory states (18342.74475ms)
+ℹ Real Axum / React / compiled helper acceptance complete; synthetic inventory only; screenshots /private/tmp/adt-multi-profile-service/.kbd-orchestrator/phases/article-composition/verification/2026-10-27T09-40-53.303Z/browser.
+✔ AX06 compiled CLI: inventory is redacted and running is not readiness (62.621584ms)
+✔ AX06 compiled CLI: explicit configuration wins; invalid configuration never falls back (486.979ms)
+✔ AX06 compiled CLI: unique verified instance requires fresh matching profile authorization (605.797917ms)
+✔ AX06 compiled CLI: ambiguity and port conflict block automatic reuse (104.413417ms)
+✔ AX06 compiled CLI: missing, incomplete and unsupported inventories remain manual (312.868792ms)
+✔ AX06 compiled CLI: malformed and oversized input fail without disclosure (191.946959ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 9
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 56390.391625
+
+✖ failing tests:
+
+test at tests/service/composition-browser.test.mjs:26:1
+✖ AC-05: selected-evidence composition, export and uncertain outcome in real admin (56067.222583ms)
+  locator.waitFor: Timeout 30000ms exceeded.
+  Call log:
+  [2m  - waiting for getByRole('region', { name: 'Article workbench', exact: true }).getByRole('region', { name: 'Generate with selected evidence', exact: true }).getByRole('button', { name: 'Generate once', exact: true }) to be visible[22m
+  
+      at TestContext.<anonymous> (/private/tmp/adt-multi-profile-service/tests/service/composition-browser.test.mjs:153:18) {
+    name: 'TimeoutError',
+    log: [ "  - waiting for getByRole('region', { name: 'Article workbench', exact: true }).getByRole('region', { name: 'Generate with selected evidence', exact: true }).getByRole('button', { name: 'Generate once', exact: true }) to be visible" ]
+  }

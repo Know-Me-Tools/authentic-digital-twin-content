@@ -1,0 +1,20 @@
+{
+  "stage": "reflect",
+  "completedAt": "2026-10-26T14:23:18Z",
+  "outputs": [
+    "reflection.md",
+    "verification.md",
+    "boundary-results.json"
+  ],
+  "nextStage": null,
+  "summaryForNext": "81 local tests and independent confirmations passed; exact source manifest retained. Live runtime/DB and historical missing-start recovery remain unverified or blocked.",
+  "skipped": false,
+  "skipReason": null,
+  "identity": {
+    "projectId": "fc7e5931-e8c0-49de-9cd6-5a491afe5fe7",
+    "runId": "phase-3b-substrate-hardening-20261026T085321Z",
+    "phaseId": "adapter-execution-discovery",
+    "planRevision": 1,
+    "contractDigest": "33a25a9f7af923f0cef6d24401ae37bc0506fa60ed8c41f5333fdadf2aacf48f"
+  }
+}

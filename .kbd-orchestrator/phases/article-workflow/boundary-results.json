@@ -1,0 +1,129 @@
+{
+  "phase": "article-workflow",
+  "runId": "phase-3b-substrate-hardening-20261026T085321Z",
+  "contractDigest": "faa735405aa4f39fa52cf10c0ea01c2ff6358c4d4d36415ecab0d557bed8a39c",
+  "sourceDigests": {
+    "apps/admin/SURFACE.md": "20e8332690f7d108db72f0973a50097a650f5a81c9e19fefa1c93bdde9a5b0f7",
+    "apps/admin/dist/assets/index-C18jlsVU.css": "198d495db9e9119aa5584271f042c2f8cdc9cc2ddce8a674dbfb1544a69017c4",
+    "apps/admin/dist/assets/index-mzHmkucs.js": "109c42303a0bb4f88dda3393fb72a459bb5b1e96d790eee32adf0d97d009655e",
+    "apps/admin/dist/index.html": "50e147b91bd61ab8182b84cd65f30fc848de0b9327b65c7a472c4a0d0f2f9708",
+    "apps/admin/src/App.tsx": "51f4a3c3e48e9d5cdebf8d18a509171a3ed3dd7db6d39739599340084e91ba82",
+    "apps/admin/src/ArticleWorkbench.tsx": "6eba9690a9109913f4c7c003efd9fd943fa2f0e5adf3a39a0fba2f7e2cb47fb1",
+    "apps/admin/src/api.mts": "ed2e5bde688c1c6e3d090837d1caf843bc8343eeff8951d6e71ac23143eb8242",
+    "apps/admin/src/article-types.mts": "8c8aa9473e9ee22bf2196863699983d97cde599997a35ee24b81b69e5adff378",
+    "apps/admin/src/style.css": "800dd2d4fb59ca8a9b91100fcd10e3145400ab805a42928a95f1d73e5ae0607b",
+    "crates/adt-core/README.md": "6078d269c49062d944fa8d47ee1b29609405a582602327cdfbfd84c2453d13d3",
+    "crates/adt-core/src/article.rs": "d3a706155079c461be8d20ecf3be2a8574ddfaddfbb3fb3166d3c1e2bebe8740",
+    "crates/adt-core/src/lib.rs": "b2af9ef032be9edc6b798ae2e98bb6c7aff9f074a8b47aa1bab68e905da7fd81",
+    "crates/adt-core/src/store.rs": "acc8316633f1622283f2805739cbd641018a65846243ada099bf4c24904e3c7e",
+    "crates/adt-core/tests/article_flow.rs": "4b22b13f900fac9cec1f8a060ab6a0e58b1e2df7106f6643e0b1a0d54a7b24c0",
+    "crates/adt-server/src/article.rs": "c68aab953e2d37f6a8a0d074b0b7666fdf0f79d238642bb7451db2aa62d01a87",
+    "crates/adt-server/src/lib.rs": "79f38124d3ccfec23310f1a6b7235642d32e8b4e6bd87925a266fc445df438d3",
+    "crates/adt-server/src/mcp.rs": "5a6740e5d45e722cab7c0b852fd5776884b10f01f959632edea2b45cfb765a9f",
+    "crates/adt-server/src/rest.rs": "3b7bd296521262b2be013636c22d6e1aa7fdaf63ba9342de2d2aa3fb7486518e",
+    "crates/adt-server/tests/article.rs": "df683eb6b27bc9be830a2994b72ff6e8d1a1b64655ff661652f5cd65e71505ae",
+    "docs/agent-content-workflows.md": "2340b2cd5ecbac4d0bed2ffecb5f06830ac530659e608785fa647af375fce5ce",
+    "docs/article-writing.md": "bff1aeeb031440f5dc8b63689bddb55a77b1b76c912d0e26422ace8ce92b9629",
+    "docs/mcp/article-workflow.md": "32f9d8ac390587e6cd230ae86578e927942c31f678c4ba8fce2e0ae92734953c",
+    "docs/service.md": "ebed10fd4b98f4c98f7a71cc9d0553148f599232271ef4eed13725c2430e11cc",
+    "openspec/changes/archive/2026-10-26-article-workflow/.openspec.yaml": "63c33196de2338bdf6e21f3250c142e14ca5861ffa1e6f6d57f9775f783b11ac",
+    "openspec/changes/archive/2026-10-26-article-workflow/design.md": "d2204377c4213ecb444f612bc96813b952e8cd3287236510b3d6c405493801a1",
+    "openspec/changes/archive/2026-10-26-article-workflow/proposal.md": "ea467f2dd2431bee4c3deb79b37d4a6022dbd287c3647e9ad6a3f8b076d82a15",
+    "openspec/changes/archive/2026-10-26-article-workflow/specs/article-workflow/spec.md": "6366f5f54e8cb2ac9a2212b17b8c9c36389acd99d3a3ca72943ccbf4030869f9",
+    "openspec/changes/archive/2026-10-26-article-workflow/tasks.md": "8d16f62747da8fceac7bd060c2d2920ce67031b7d5cc9d8aef6877889f5c9310",
+    "openspec/specs/article-workflow/spec.md": "fcd26f0b927b2914cb14177f775cb9f630a455a79ceb53b91bab562c5b5a50cb",
+    "skills/authentic-digital-twin-content/SKILL.md": "374da20278aae28b1cc2f00fc5c154f0bc16a50bdde3d9989f36a348fa6d9bd3",
+    "skills/authentic-digital-twin-content/references/article-worked-example.md": "f0678eb1572262b0cbdce329fa25b0e731da1baaf3dae02d7c4fab0bda9331ad",
+    "skills/authentic-digital-twin-content/references/article-workflow.md": "4082ac6019a3cc3b88eb54e97bc3f129ff33482e1a7ea331f3e98b90ca2645b0",
+    "skills/authentic-digital-twin-content/templates/article-evaluation.template.md": "23575f3aa3e9e22e401095e2aced2ddd3ecb432077c9b2ecb0d413dc0e7b6035",
+    "skills/authentic-digital-twin-content/templates/article-packet.template.md": "000a1e97a37b06b1ea6271715bc1dc20d42ffc8031ec9ac660ec3264a5d871e8",
+    "skills/authentic-digital-twin-content/tooling/bundle-manifest.json": "74734aec8bacb1eb5d9ee30620c1da6d9a735a4322d39731b729386014f489f0",
+    "tests/service/article-browser.test.mjs": "798307bd3b0a9120350ecef714655244383fe3aae780eeade3eaedfa5bba73ef"
+  },
+  "scenarios": [
+    {
+      "id": "AR-01",
+      "status": "PASS",
+      "attempted": "Real authenticated Axum/Store/files plus built React/Chrome and portable skill scenario as applicable",
+      "observed": "Real Store/files and Axum select reviewed original training spans with consent/hash/offset/context, reject foreign/ineligible and held-out duplicates, and report inadequate corpus/register coverage.",
+      "evidence": ".kbd-orchestrator/phases/article-workflow/verification.md; .kbd-orchestrator/phases/article-workflow/verification/logs/receipts.ndjson; .kbd-orchestrator/phases/article-workflow/review/implementation/acceptance-confirmation.md"
+    },
+    {
+      "id": "AR-02",
+      "status": "PASS",
+      "attempted": "Real authenticated Axum/Store/files plus built React/Chrome and portable skill scenario as applicable",
+      "observed": "Authorized local prepare/import/evaluate/export persists across restart with disabled remote integrations. Citation references and claim substrings are checked; provenance and disclosure persist without truth/readiness certification.",
+      "evidence": ".kbd-orchestrator/phases/article-workflow/verification.md; .kbd-orchestrator/phases/article-workflow/verification/logs/receipts.ndjson; .kbd-orchestrator/phases/article-workflow/review/implementation/acceptance-confirmation.md"
+    },
+    {
+      "id": "AR-03",
+      "status": "PASS",
+      "attempted": "Real authenticated Axum/Store/files plus built React/Chrome and portable skill scenario as applicable",
+      "observed": "Draft/corpus-bound descriptive evaluation uses permitted held-out originals without exposing their text; revision changes hash and missing permission/coverage remains incomplete.",
+      "evidence": ".kbd-orchestrator/phases/article-workflow/verification.md; .kbd-orchestrator/phases/article-workflow/verification/logs/receipts.ndjson; .kbd-orchestrator/phases/article-workflow/review/implementation/acceptance-confirmation.md"
+    },
+    {
+      "id": "AR-04",
+      "status": "PASS",
+      "attempted": "Real authenticated Axum/Store/files plus built React/Chrome and portable skill scenario as applicable",
+      "observed": "Tenant/profile/version denials, atomic derived payload invalidation, revoked source snapshot removal, unrelated original preservation, no-store REST and metadata-only MCP/replay pass actual server tests.",
+      "evidence": ".kbd-orchestrator/phases/article-workflow/verification.md; .kbd-orchestrator/phases/article-workflow/verification/logs/receipts.ndjson; .kbd-orchestrator/phases/article-workflow/review/implementation/acceptance-confirmation.md"
+    },
+    {
+      "id": "AR-05",
+      "status": "PASS",
+      "attempted": "Real authenticated Axum/Store/files plus built React/Chrome and portable skill scenario as applicable",
+      "observed": "Built React/Chrome/real Axum completes packet/import/evaluation/download/revision/profile switch/revocation/stale clearing/sign-out; desktop/narrow captures inspected and prior admin/discovery regressions pass.",
+      "evidence": ".kbd-orchestrator/phases/article-workflow/verification.md; .kbd-orchestrator/phases/article-workflow/verification/logs/receipts.ndjson; .kbd-orchestrator/phases/article-workflow/review/implementation/acceptance-confirmation.md"
+    },
+    {
+      "id": "AR-06",
+      "status": "PASS",
+      "attempted": "Real authenticated Axum/Store/files plus built React/Chrome and portable skill scenario as applicable",
+      "observed": "Portable procedure/templates and synthetic worksheet remain attributable and insufficient-corpus-safe; isolated package installation, bundle hash verification and independent worksheet rejection exercise pass.",
+      "evidence": ".kbd-orchestrator/phases/article-workflow/verification.md; .kbd-orchestrator/phases/article-workflow/verification/logs/receipts.ndjson; .kbd-orchestrator/phases/article-workflow/review/implementation/acceptance-confirmation.md"
+    }
+  ],
+  "externalGates": [
+    {
+      "name": "Live UAR/provider inference, remote SurrealDB3.3.0/gateway isolation, EdgeQuake, semantic quality and downstream erasure",
+      "status": "NOT_RUN",
+      "reason": "Bounded local article workflow; no live credentials, private upload or runtime mutation."
+    },
+    {
+      "name": "Human voice acceptance, evaluator independence, factual entailment, independently executed article artifact, verified register coverage",
+      "status": "NOT_RUN",
+      "reason": "Descriptive metrics and operator reports do not establish these verdicts."
+    },
+    {
+      "name": "Windows/Linux execution, minimum toolchains, full accessibility audit",
+      "status": "NOT_RUN",
+      "reason": "Actual boundary ran on this macOS host with limited keyboard checks and capture inspection."
+    }
+  ],
+  "budgetConsumption": {
+    "source": "Elapsed time from phase timestamps; three correction groups. Full tool/token telemetry unavailable.",
+    "values": {
+      "timeMinutes": {
+        "value": 35,
+        "class": "estimate"
+      },
+      "toolCalls": {
+        "value": null,
+        "class": "unknown"
+      },
+      "repairAttempts": {
+        "value": 3,
+        "class": "measured"
+      },
+      "noProgress": {
+        "value": 0,
+        "class": "estimate"
+      },
+      "tokens": {
+        "value": null,
+        "class": "unknown"
+      }
+    }
+  }
+}

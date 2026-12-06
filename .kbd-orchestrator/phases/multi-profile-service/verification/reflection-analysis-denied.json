@@ -1,0 +1,7 @@
+{
+  "action": "analyze_reflect_phase",
+  "status": "DENIED_NOT_EXECUTED",
+  "reason": "Automatic approval review rejected external transmission of nonpublic project reflection, implementation findings, and security/test information without explicit destination authorization.",
+  "retry": false,
+  "localSelfCheck": "Delta-first structure, debt and observed goal evidence checked; not external certification."
+}

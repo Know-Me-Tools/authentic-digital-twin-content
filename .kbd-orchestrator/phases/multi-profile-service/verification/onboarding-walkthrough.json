@@ -1,0 +1,29 @@
+{
+  "at": "2026-10-26T12:27:06.402Z",
+  "classification": "AI-generated synthetic fixture; simulated assertions only; not authentic human evidence",
+  "procedure": "SKILL.md Mode C plus profile-onboarding.md, scaffold and reviewed-span handoff",
+  "selected_profile": "sample-mira",
+  "selected_substrate": "/var/folders/ln/0wnpd96j26z2qhvx9m6hwt2r0000gn/T/adt-onboarding-CBNIQi/sample-mira",
+  "other_profile": "sample-dev",
+  "other_substrate_empty": true,
+  "scaffold_files": 13,
+  "source_sha256": "2f8f6a5b4415bffa0336a183e4d1c1fccab39df08b2a69c1ca50668a72329a18",
+  "source_bytes": 41,
+  "observed_eligible_words": 3,
+  "observed_registers": 1,
+  "generation_gate": "BLOCKED: 3/2000 words and 1/2 registers",
+  "voice_extraction": "NOT RUN — intentionally blocked",
+  "human_acceptance": "NOT RUN",
+  "connectors": "NOT RUN — no accounts or collection authorized",
+  "remote_calls": 0,
+  "prior_private_import_files_unchanged": 33,
+  "scope_limit": "Manual synthetic procedure walkthrough. It does not certify live connector or agent extraction execution.",
+  "source_digests": {
+    "SKILL.md": "b025db5888b6b68d2bb00ba8fb9ed0068cb26c37a3de2e14d658dba21eb5c517",
+    "references/profile-onboarding.md": "bfcc1fec80cd3035b7f82dd4fde26766b127b51e16c1d91ad51539345688a3e6",
+    "references/substrate-template.md": "3461256e07e95bf621b0076a8b1c6303868b045d114113b308d1cd91134a9298",
+    "templates/00-INDEX.template.md": "ca56cce226950ee175709dc633cbc0072da2332af9ebc76bd6c4a2acfa3be1ac",
+    "templates/STATE.template.md": "54a1a7c09a9a01657c4c0a5f534e45e0839c2cc3cfb485d79bd566aa7509b54a",
+    "templates/evidence-handoff.template.md": "1ab72b31df1db5e75e23946d59b0aea4a482ec0328f1749fb3e79ed555f79cdf"
+  }
+}

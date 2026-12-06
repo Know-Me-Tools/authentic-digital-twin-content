@@ -1,0 +1,85 @@
+{
+  "results": [
+    {
+      "priority": "P0",
+      "name": "selected_composition_evaluation_export_and_exact_replay_survive_restart",
+      "command": [
+        "/Volumes/T7/rust/cargo-build/6a/db8ed46a10f941/debug/deps/composition-5644450c49ec44f4",
+        "--exact",
+        "selected_composition_evaluation_export_and_exact_replay_survive_restart",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "started_at": "2026-10-27T09:58:32.448Z",
+      "finished_at": "2026-10-27T09:58:34.799Z",
+      "exit_code": 0,
+      "production_entry": "real Axum process, Store/files and bounded HTTP synthetic collaborator",
+      "real_provider_calls": 0
+    },
+    {
+      "priority": "P0",
+      "name": "missing_permission_and_changed_binding_do_not_dispatch",
+      "command": [
+        "/Volumes/T7/rust/cargo-build/6a/db8ed46a10f941/debug/deps/composition-5644450c49ec44f4",
+        "--exact",
+        "missing_permission_and_changed_binding_do_not_dispatch",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "started_at": "2026-10-27T09:58:34.799Z",
+      "finished_at": "2026-10-27T09:58:35.003Z",
+      "exit_code": 0,
+      "production_entry": "real Axum process, Store/files and bounded HTTP synthetic collaborator",
+      "real_provider_calls": 0
+    },
+    {
+      "priority": "P0",
+      "name": "incomplete_tool_refusal_and_invalid_results_block_redispatch_after_restart",
+      "command": [
+        "/Volumes/T7/rust/cargo-build/6a/db8ed46a10f941/debug/deps/composition-5644450c49ec44f4",
+        "--exact",
+        "incomplete_tool_refusal_and_invalid_results_block_redispatch_after_restart",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "started_at": "2026-10-27T09:58:35.003Z",
+      "finished_at": "2026-10-27T09:58:35.526Z",
+      "exit_code": 0,
+      "production_entry": "real Axum process, Store/files and bounded HTTP synthetic collaborator",
+      "real_provider_calls": 0
+    },
+    {
+      "priority": "P0",
+      "name": "timeout_and_inflight_revocation_preserve_uncertainty_without_committing_a_draft",
+      "command": [
+        "/Volumes/T7/rust/cargo-build/6a/db8ed46a10f941/debug/deps/composition-5644450c49ec44f4",
+        "--exact",
+        "timeout_and_inflight_revocation_preserve_uncertainty_without_committing_a_draft",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "started_at": "2026-10-27T09:58:35.526Z",
+      "finished_at": "2026-10-27T09:58:36.002Z",
+      "exit_code": 0,
+      "production_entry": "real Axum process, Store/files and bounded HTTP synthetic collaborator",
+      "real_provider_calls": 0
+    },
+    {
+      "priority": "P0",
+      "name": "composition_route_enforces_credential_timing_byte_bounds_and_no_retry",
+      "command": [
+        "/Volumes/T7/rust/cargo-build/6a/db8ed46a10f941/debug/deps/composition-5644450c49ec44f4",
+        "--exact",
+        "composition_route_enforces_credential_timing_byte_bounds_and_no_retry",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "started_at": "2026-10-27T09:58:36.002Z",
+      "finished_at": "2026-10-27T09:58:36.811Z",
+      "exit_code": 0,
+      "production_entry": "real Axum process, Store/files and bounded HTTP synthetic collaborator",
+      "real_provider_calls": 0
+    }
+  ],
+  "complete": true
+}

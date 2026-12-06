@@ -1,0 +1,88 @@
+    Checking tower v0.5.2
+    Checking hyper v1.12.0
+    Checking url v2.5.7
+    Checking tokio-util v0.7.20
+    Checking adt-core v0.1.0 (/private/tmp/adt-multi-profile-service/crates/adt-core)
+    Checking tokio-stream v0.1.19
+    Checking tower-http v0.6.11
+    Checking adt-adapters v0.1.0 (/private/tmp/adt-multi-profile-service/crates/adt-adapters)
+    Checking hyper-util v0.1.21
+    Checking reqwest v0.13.5
+    Checking axum v0.8.9
+    Checking rmcp v3.7.0
+    Checking adt-server v0.1.0 (/private/tmp/adt-multi-profile-service/crates/adt-server)
+error: field assignment outside of initializer for an instance created with Default::default()
+   --> crates/adt-server/src/mcp.rs:157:9
+    |
+157 |         result.tools = tools();
+    |         ^^^^^^^^^^^^^^^^^^^^^^^
+    |
+note: consider initializing the variable with `rmcp::model::ListToolsResult { tools: tools(), ..Default::default() }` and removing relevant reassignments
+   --> crates/adt-server/src/mcp.rs:156:9
+    |
+156 |         let mut result = ListToolsResult::default();
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#field_reassign_with_default
+    = note: `-D clippy::field-reassign-with-default` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::field_reassign_with_default)]`
+
+error: this `if` statement can be collapsed
+   --> crates/adt-server/src/persistence.rs:166:13
+    |
+166 | /             if entry.path().extension().is_some_and(|e| e == "json") {
+167 | |                 if let Some(number) = entry
+168 | |                     .path()
+169 | |                     .file_stem()
+...   |
+175 | |             }
+    | |_____________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#collapsible_if
+    = note: `-D clippy::collapsible-if` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::collapsible_if)]`
+help: collapse nested if block
+    |
+166 ~             if entry.path().extension().is_some_and(|e| e == "json")
+167 ~                 && let Some(number) = entry
+168 |                     .path()
+...
+173 |                     sequence = sequence.max(number);
+174 ~                 }
+    |
+
+error: the `Err`-variant returned from this function is very large
+  --> crates/adt-server/src/rest.rs:53:54
+   |
+53 | fn body<T>(input: Result<Json<T>, JsonRejection>) -> Result<T, Response> {
+   |                                                      ^^^^^^^^^^^^^^^^^^^ the `Err`-variant is at least 128 bytes
+   |
+   = help: try reducing the size of `http::Response<axum::body::Body>`, for example by boxing large elements or replacing it with `Box<http::Response<axum::body::Body>>`
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#result_large_err
+   = note: `-D clippy::result-large-err` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(clippy::result_large_err)]`
+
+error: this `if` statement can be collapsed
+   --> crates/adt-server/src/lib.rs:156:5
+    |
+156 | /     if let Some(origin) = request.headers().get(header::ORIGIN) {
+157 | |         if !origin.to_str().ok().is_some_and(|origin| {
+158 | |             state
+159 | |                 .0
+...   |
+171 | |     }
+    | |_____^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#collapsible_if
+help: collapse nested if block
+    |
+156 ~     if let Some(origin) = request.headers().get(header::ORIGIN)
+157 ~         && !origin.to_str().ok().is_some_and(|origin| {
+158 |             state
+...
+169 |             );
+170 ~         }
+    |
+
+error: could not compile `adt-server` (lib) due to 4 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `adt-server` (lib test) due to 4 previous errors

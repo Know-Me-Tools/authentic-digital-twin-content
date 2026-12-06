@@ -1,0 +1,111 @@
+{
+  "recorded_at": "2026-10-26T12:29:14.555Z",
+  "receipt_basis": "Observed tool process exit statuses and captured outputs; previous failing attempts preserved",
+  "records": [
+    {
+      "name": "cargo-initial",
+      "command": "cargo test --workspace",
+      "exit_code": 101,
+      "evidence": ".kbd-orchestrator/phases/multi-profile-service/verification/logs/cargo-initial.log",
+      "sha256": "f61861108362c6b76a1d86896a7469b814bf49628b89f81d4336e3023c278b77"
+    },
+    {
+      "name": "cargo-review-corrected",
+      "command": "cargo test --workspace",
+      "exit_code": 101,
+      "evidence": ".kbd-orchestrator/phases/multi-profile-service/verification/logs/cargo-review-corrected.log",
+      "sha256": "09ab7fb29b7457734f427f75c76802faaa303a162a1e6481d42051e7201aee17"
+    },
+    {
+      "name": "mcp-lifecycle-corrected",
+      "command": "cargo test -p adt-server --test service",
+      "exit_code": 101,
+      "evidence": ".kbd-orchestrator/phases/multi-profile-service/verification/logs/mcp-lifecycle-corrected.log",
+      "sha256": "c4b6d429709b17c659f0db3635293ab9c20cfde186b11c22376734f74c37d090"
+    },
+    {
+      "name": "mcp-confirmed",
+      "command": "cargo test -p adt-server --test service",
+      "exit_code": 0,
+      "evidence": ".kbd-orchestrator/phases/multi-profile-service/verification/logs/mcp-confirmed.log",
+      "sha256": "994732ac80c53626969956cf3410645b3339ab8b2b7694329be23a34bf3f9f88"
+    },
+    {
+      "name": "workspace-final",
+      "command": "cargo test --workspace",
+      "exit_code": 0,
+      "evidence": ".kbd-orchestrator/phases/multi-profile-service/verification/logs/workspace-final.log",
+      "sha256": "0a6dfee33a17ca69aa2d0767c200db3f0cb26e4ae2ead143052a3410cecb76d8"
+    },
+    {
+      "name": "clippy-initial",
+      "command": "cargo clippy --workspace --all-targets -- -D warnings",
+      "exit_code": 101,
+      "evidence": ".kbd-orchestrator/phases/multi-profile-service/verification/logs/clippy-initial.log",
+      "sha256": "10ec869cf972761758b8be0f8a09656413cde7250274b2ee49cad091d86daee4"
+    },
+    {
+      "name": "clippy-core-corrected",
+      "command": "cargo clippy --workspace --all-targets -- -D warnings",
+      "exit_code": 101,
+      "evidence": ".kbd-orchestrator/phases/multi-profile-service/verification/logs/clippy-core-corrected.log",
+      "sha256": "f880873ff2448a0d805a50f500d841007924542046e77be5122fb1d95010f663"
+    },
+    {
+      "name": "clippy-final",
+      "command": "cargo clippy --workspace --all-targets -- -D warnings",
+      "exit_code": 0,
+      "evidence": ".kbd-orchestrator/phases/multi-profile-service/verification/logs/clippy-final.log",
+      "sha256": "eded4641816362728b7cef2132871028cba33abd3c6e30f570bfae22a0d2ac0e"
+    },
+    {
+      "name": "fmt-final",
+      "command": "cargo fmt --all -- --check",
+      "exit_code": 0,
+      "evidence": ".kbd-orchestrator/phases/multi-profile-service/verification/logs/fmt-final.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "admin-final",
+      "command": "npm --prefix apps/admin run build",
+      "exit_code": 0,
+      "evidence": ".kbd-orchestrator/phases/multi-profile-service/verification/logs/admin-final.log",
+      "sha256": "78dd5dd583abfea587295797d5628d33f6b91edc4ba05c4dde0b5d85ae109192"
+    },
+    {
+      "name": "browser-loader",
+      "command": "node --test tests/service/admin-browser.test.mjs",
+      "exit_code": 1,
+      "evidence": ".kbd-orchestrator/phases/multi-profile-service/verification/logs/browser-loader.log",
+      "sha256": "771f7666bb4f84d55c9e879af2318b1815e75b09d846ebf0badf6d0cb9d72d4a"
+    },
+    {
+      "name": "browser-select",
+      "command": "node --test tests/service/admin-browser.test.mjs",
+      "exit_code": 1,
+      "evidence": ".kbd-orchestrator/phases/multi-profile-service/verification/logs/browser-select.log",
+      "sha256": "2ac8c655958f75b569f820193c0c1da66b49ae538a67cfe53d4a8eba9e2114e1"
+    },
+    {
+      "name": "browser-textarea",
+      "command": "node --test tests/service/admin-browser.test.mjs",
+      "exit_code": 1,
+      "evidence": ".kbd-orchestrator/phases/multi-profile-service/verification/logs/browser-textarea.log",
+      "sha256": "4320228ee5c767380a9e2ef503c0c01ba9f9dadc465d3a88f5ca94deb20a17bb"
+    },
+    {
+      "name": "browser-final",
+      "command": "node --test tests/service/admin-browser.test.mjs",
+      "exit_code": 0,
+      "evidence": ".kbd-orchestrator/phases/multi-profile-service/verification/logs/browser-final.log",
+      "sha256": "7f26f449572e75146ace3b7a3780907ce6540c7e96b9f684b0ea2c85182f7826"
+    },
+    {
+      "name": "portable-final",
+      "command": "node --test tests/portability/hooks.test.mjs tests/portability/line-endings.test.mjs tests/team-bundle/installer.test.mjs",
+      "exit_code": 0,
+      "evidence": ".kbd-orchestrator/phases/multi-profile-service/verification/logs/portable-final.log",
+      "sha256": "1280100a95267306ad3d9d512a1b1b970df47043b085cef2dbf1365ce5e6d5a3"
+    }
+  ]
+}

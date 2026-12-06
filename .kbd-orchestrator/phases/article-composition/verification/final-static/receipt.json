@@ -1,0 +1,41 @@
+[
+  {
+    "name": "format",
+    "command": [
+      "cargo",
+      "fmt",
+      "--all",
+      "--",
+      "--check"
+    ],
+    "started_at": "2026-10-27T09:59:01.847Z",
+    "finished_at": "2026-10-27T09:59:02.300Z",
+    "exit_code": 0
+  },
+  {
+    "name": "clippy",
+    "command": [
+      "cargo",
+      "clippy",
+      "--workspace",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "started_at": "2026-10-27T09:59:02.303Z",
+    "finished_at": "2026-10-27T09:59:05.018Z",
+    "exit_code": 0
+  },
+  {
+    "name": "diff",
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "started_at": "2026-10-27T09:59:05.019Z",
+    "finished_at": "2026-10-27T09:59:05.075Z",
+    "exit_code": 0
+  }
+]

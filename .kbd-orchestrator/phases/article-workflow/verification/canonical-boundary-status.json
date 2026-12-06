@@ -1,0 +1,99 @@
+{
+  "observed_at": "2026-10-26T23:24:42.662Z",
+  "command": "prometheus kbd status --json",
+  "projectId": "fc7e5931-e8c0-49de-9cd6-5a491afe5fe7",
+  "runId": "phase-3b-substrate-hardening-20261026T085321Z",
+  "revision": 151,
+  "lifecycle": "ready",
+  "activePath": {
+    "phasePath": [
+      "article-workflow"
+    ],
+    "phaseId": "article-workflow",
+    "stageId": "execute",
+    "changeId": "article-workflow",
+    "taskId": "2",
+    "commit": "82ad0f43ec7c601697b68c1bf85090fd8508c9ae"
+  },
+  "phase": {
+    "id": "article-workflow",
+    "slug": "article-workflow",
+    "title": "Local evidence-grounded article workflow",
+    "parentPhaseId": null,
+    "status": "in_progress",
+    "stages": {
+      "assess": {
+        "id": "assess",
+        "title": "Assess local article path and source authority",
+        "sequence": 0,
+        "status": "complete"
+      },
+      "execute": {
+        "id": "execute",
+        "title": "Implement local article workflow",
+        "sequence": 2,
+        "status": "in_progress"
+      },
+      "plan": {
+        "id": "plan",
+        "title": "Freeze local article workflow and finite acceptance",
+        "sequence": 1,
+        "status": "complete"
+      }
+    },
+    "changes": {
+      "article-workflow": {
+        "id": "article-workflow",
+        "title": "Local attributable article preparation and evaluation",
+        "sequence": 0,
+        "status": "in_progress",
+        "implementationStatus": "in_progress",
+        "tasks": {
+          "1": {
+            "id": "1",
+            "title": "1.1 Freeze reviewed article contracts and finite KBD acceptance; verify adoption and strict OpenSpec validation.",
+            "sequence": 0,
+            "status": "complete",
+            "summary": null
+          },
+          "2": {
+            "id": "2",
+            "title": "2.1 Implement canonical article preparation, draft/evaluation/export and invalidation with core fixtures/docs; verify AR-01 through AR-04 at the boundary.",
+            "sequence": 1,
+            "status": "in_progress",
+            "summary": null
+          },
+          "3": {
+            "id": "3",
+            "title": "2.2 Implement authorized REST and metadata-only MCP with real-server synthetic integration coverage and API docs; verify AR-01 through AR-04 at the boundary.",
+            "sequence": 2,
+            "status": "in_progress",
+            "summary": null
+          },
+          "4": {
+            "id": "4",
+            "title": "2.3 Implement the existing-design React article workbench and browser coverage; verify AR-05 at the boundary.",
+            "sequence": 3,
+            "status": "in_progress",
+            "summary": null
+          },
+          "5": {
+            "id": "5",
+            "title": "2.4 Implement portable article procedure, templates and synthetic worked example with scoped rhetoric guidance; verify AR-06 at the boundary.",
+            "sequence": 4,
+            "status": "in_progress",
+            "summary": null
+          },
+          "6": {
+            "id": "6",
+            "title": "3.1 Run the complete production-path gate and independent reviews, record actual limitations and preserve the verified local delivery; verify all six adopted scenarios.",
+            "sequence": 5,
+            "status": "pending",
+            "summary": null
+          }
+        }
+      }
+    },
+    "legacyReadOnly": false
+  }
+}

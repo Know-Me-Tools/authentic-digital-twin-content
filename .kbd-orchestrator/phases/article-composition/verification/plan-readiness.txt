@@ -1,0 +1,3 @@
+kbd_stage_gate: execute blocked — phase readiness validation failed (exit 2).
+BLOCKED missing=adoption(no canonical adoption decision for .kbd-orchestrator/phases/article-composition//adopted-contract.json)
+Remediation: satisfy the package readiness checker (adopted contract, identity, digest, coverage, quality gates) before dispatch.

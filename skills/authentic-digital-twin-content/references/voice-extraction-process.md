@@ -2,13 +2,18 @@
 
 How the skill builds an author's substrate from raw inputs. Use this when running the skill in **Bootstrap mode** — when no substrate yet exists for the author.
 
-The process produces twelve documents in a `digital-twin-<author-name>/` directory. The output is durable substrate that downstream content generation reads on every run.
+The process produces 13 files (index, state ledger and eleven numbered documents)
+in the selected profile's private directory. Complete [profile onboarding](profile-onboarding.md)
+first. The output is durable, versioned substrate that downstream generation reads.
 
 ---
 
 ## Required inputs
 
-Before extraction starts, the author must supply the inputs in this table. The skill should not begin extraction with fewer than the required inputs — substrate built on insufficient material produces voice-flat output that wastes the author's review cycles.
+Collect and review authorized sources before extraction. Intake/scaffolding may
+remain incomplete; do not claim readiness or enter Generate mode before the required
+gates pass. Personality assessments are optional supplied evidence, never inferred
+or borrowed from another profile.
 
 | Input | Required? | Minimum | Purpose |
 |---|---|---|---|
@@ -27,7 +32,7 @@ The 2,000-word minimum traces to Eder (2017) stylometric reliability work. The t
 
 ## The eleven extraction documents
 
-The substrate consists of twelve files: an index (`00-INDEX.md`), a state ledger (`STATE.md`), and eleven numbered substrate documents. Each substrate document captures a different slice of the voice signal.
+The substrate consists of 13 files: an index (`00-INDEX.md`), a state ledger (`STATE.md`), and eleven numbered substrate documents. Each substrate document captures a different slice of the voice signal.
 
 | # | Document | What it captures |
 |---|---|---|
@@ -71,7 +76,9 @@ The personality profile (01) and the raw samples (02) are the only documents tha
 
 ## Natural-vs-effortful heuristic classification
 
-After writing document 11 (decision heuristics), classify each heuristic as **natural** or **effortful**:
+After writing document 11 (decision heuristics), record the selected author's
+source-backed classifications when supported. A missing assessment or unsupported
+causal inference remains unknown. The reference uses **natural** or **effortful**:
 
 - **Natural heuristic:** amplifies the author's dominant traits — the behavior flows automatically from their personality profile. The twin can apply it implicitly via substrate reading.
 - **Effortful heuristic:** compensates for a trait gap — the behavior runs counter to the author's natural profile and the author applies it inconsistently as a result. The twin must enforce it explicitly, because the author does not do so reliably.
@@ -84,7 +91,9 @@ After writing document 11 (decision heuristics), classify each heuristic as **na
 
 **Reference implementation — Travis James substrate:** 5 effortful heuristics (4 — Phase Discipline, 7 — Don't Pivot Silently, 9 — Champion Over Cold Outreach, 11 — Cedar Governance, 16 — Acknowledge Before Analyzing), all grounded in CliftonStrengths bottom-tercile themes (Empathy #34, Deliberative #33, Developer #32, Discipline #26). 11 natural heuristics flow from Strategic Thinking domain dominance (Futuristic #1, Activator #3, Achiever #4, Focus #6, Strategic #7, Analytical #8) and Enneagram 8 directness.
 
-For new author substrates, the same classification applies — the specific heuristics and themes will differ, but the mechanism (cross-reference heuristics against the personality framework's low-scoring or absent themes) is universal.
+For new profiles, do not transfer these heuristic numbers or assessment conclusions.
+Ask for evidence or author clarification where needed; personality scores alone do
+not establish a writing rule or a diagnosis. Record inferred patterns as hypotheses.
 
 ---
 
@@ -104,7 +113,9 @@ The Travis James substrate in `docs/digital-twin-travis/` is the worked example.
 - **Collaboration style (~2,000 words):** Delegation pattern. Communication scripts (direct and softer registers). Conflict and repair. Working cadence. What the author tolerates. What the author rejects. When to ask vs. just do it.
 - **Decision heuristics (~3,500 words):** Sixteen heuristics. Per-heuristic: decision pattern (approved / rejected), tension acknowledged, framework grounding. Natural-vs-effortful classification.
 
-Total substrate: roughly 22,000 words across eleven documents for Travis James. The skill should target similar coverage when bootstrapping a new author.
+These are historical example sizes, not targets for new authors. Do not pad a new
+profile with generated prose to resemble the example's volume. Evidence sufficiency,
+supported register coverage and the author's feedback determine remaining work.
 
 ---
 
@@ -112,7 +123,13 @@ Total substrate: roughly 22,000 words across eleven documents for Travis James. 
 
 After extraction, run three reliability checks before declaring the substrate complete.
 
-**Gate 1 — Sample volume (unchanged from v1).** The combined word count of documents 02 and 03 must be at least 2,000 words. Below that, the substrate is unreliable as stylometric input. Below 5,000 words, the substrate is reliable for known registers but may fail on unseen registers.
+**Gate 1 — Sample volume (2,000-word threshold retained).** Count only active,
+confirmed reviewed `human_original` training spans with `voice_analysis` permission
+represented by documents 02 and 03. Use whitespace-separated words in valid UTF-8
+byte spans anchored to exact source hashes. Quotes, AI text, edited-AI passages,
+unreviewed/uncovered spans, headings, annotations, duplicate imports and held-out
+samples contribute zero. Record source IDs/hashes, method and count in `STATE.md`.
+Below 2,000 eligible words, Gate 1 fails. Passing it does not certify voice fidelity.
 
 **Gate 2 — Register coverage (updated in v2).** The samples must span at least two registers from the full register list: written formal, written casual, written directional, written social, ultra-short, correspondence, spoken/conversational, technical. A substrate with only one register produces a twin that flattens to that register every time. Common register pairs for adequate baseline coverage:
 - written formal + written casual
@@ -147,7 +164,13 @@ A correctly extracted substrate has these properties:
 
 ## Persistence
 
-After extraction, the substrate may be ingested into the surreal-memory MCP server for graph-based retrieval. The graph schema lives in `surreal-memory-schema.md`. Ingestion is recommended but not required — the skill operates correctly with filesystem-only substrate, provided all twelve files are present in the directory.
+Files remain canonical; all 13 substrate files must record their actual status.
+The optional graph schema is described in `surreal-memory-schema.md`. Connected
+services do not authorize uploads. Use explicit destination consent and verified
+profile mappings, report capability/receipt state, and keep local work usable with
+adapters disabled. A local eligibility rebuild is not a semantic graph build.
+Apply the revocation/versioning procedure in [profile onboarding](profile-onboarding.md)
+to sources and all derivatives; incomplete remote purge remains unresolved.
 
 ---
 
@@ -159,6 +182,7 @@ The substrate is not frozen. Re-extract when:
 - The author adopts a new register (e.g., starts writing in a new domain)
 - The author flags published content as "off voice" — re-examine 03 and 05 against the off-voice piece
 - Six to twelve months elapse — natural drift in vocabulary and topic anchors
+- Source content, permissions or review changes; source deletion invalidates dependent rules and evaluations immediately
 
 Re-extraction does not require regenerating all eleven documents. The most-affected documents update; the dependency chain in the extraction-order table identifies downstream documents that may also need touch-up.
 

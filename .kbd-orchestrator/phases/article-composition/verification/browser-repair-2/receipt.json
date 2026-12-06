@@ -1,0 +1,13 @@
+{
+  "started_at": "2026-10-27T09:52:30.367Z",
+  "finished_at": "2026-10-27T09:52:36.254Z",
+  "command": [
+    "/Users/gqadonis/.the-boss/commands/node",
+    "--test",
+    "tests/service/composition-browser.test.mjs"
+  ],
+  "exit_code": 0,
+  "repair": "Use real keyboard modality for focus-visible assertion",
+  "production_changes": false,
+  "real_provider_calls": 0
+}

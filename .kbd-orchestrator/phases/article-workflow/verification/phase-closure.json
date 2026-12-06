@@ -1,0 +1,17 @@
+{
+  "recordedAt": "2026-10-26T23:36:20.549Z",
+  "evaluator": "PASS, six bound scenarios",
+  "guard": {
+    "outcome": "pass",
+    "authoritativeRevision": 170,
+    "sourceRevision": 169,
+    "position": "article-workflow",
+    "findings": [],
+    "outstandingObligations": {},
+    "exactSignal": "Completed phase 9 out of 9: Local evidence-grounded article workflow",
+    "repairedProjections": [],
+    "receiptId": "5443daabef22df9af1a17c6d12e8a3aaf2d96a3085200ca1d47fd5f33385f56f",
+    "precommit": false
+  },
+  "scope": "Local synthetic article workflow acceptance. Live compatibility and human voice NOT RUN; historical earlier phase remains blocked."
+}

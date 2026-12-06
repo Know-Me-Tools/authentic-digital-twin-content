@@ -1,0 +1,18 @@
+{
+  "stage": "assess",
+  "completedAt": "2026-10-26T11:37:08Z",
+  "outputs": [
+    "assessment.md"
+  ],
+  "nextStage": "analyze",
+  "summaryForNext": "Source-backed assessment complete; remote execution remains unauthorized.",
+  "skipped": false,
+  "skipReason": null,
+  "identity": {
+    "projectId": "fc7e5931-e8c0-49de-9cd6-5a491afe5fe7",
+    "runId": "phase-3b-substrate-hardening-20261026T085321Z",
+    "phaseId": "multi-profile-service",
+    "planRevision": 1,
+    "contractDigest": "4b2d1beb27c447ed2e81e782bf016630076f4c9c01839fc09308fc8a64939ff2"
+  }
+}

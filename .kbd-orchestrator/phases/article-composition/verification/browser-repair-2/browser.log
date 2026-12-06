@@ -1,0 +1,10 @@
+✔ AC-05: selected-evidence composition, export and uncertain outcome in real admin (5429.924917ms)
+ℹ Real React/Axum composition flow with synthetic HTTP responder; no live model inference. Captures: /private/tmp/adt-multi-profile-service/.kbd-orchestrator/phases/article-composition/verification/browser-repair-2/captures
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5819.883375

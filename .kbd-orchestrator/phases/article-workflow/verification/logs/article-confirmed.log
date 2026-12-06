@@ -1,0 +1,10 @@
+✔ AR-05: real article preparation, import, evaluation, export and stale clearing (5521.305416ms)
+ℹ Real article workflow verified with synthetic author assertions; no runtime/provider calls. Captures: /tmp/adt-multi-profile-service/.kbd-orchestrator/phases/article-workflow/verification/browser/article-confirmed
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5750.644375

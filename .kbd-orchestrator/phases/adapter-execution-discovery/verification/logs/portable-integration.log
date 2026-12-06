@@ -1,0 +1,203 @@
+✔ release gate covers ordinary and Windows executable commands; local work passes (331.3535ms)
+✔ release gate requires current canonical lifecycle and provenance; explicit opt-in remains available (438.0395ms)
+✔ malformed or absent hook input fails open with no false verification (126.052ms)
+✔ writer record allows same session, reports another holder, and permits stale takeover (169.163375ms)
+✔ review checker absence stays explicitly unverified and retains pending marker (88.001833ms)
+✔ review invokes .mjs checker without a shell; failure retains marker and pass removes it (275.295625ms)
+✔ recursive stop does not endlessly block and leaves review pending (55.631083ms)
+✔ reanchor prints bounded current projection facts without arbitrary payload (56.6755ms)
+✔ reanchor refuses legacy or revision-mismatched projections instead of interpreting their fields (148.503542ms)
+✔ all hook settings use direct exec arguments and resolve paths containing spaces (1.497292ms)
+✔ Git checkout keeps hashed text LF even with core.autocrlf=true (200.689083ms)
+✖ isolated skill installs all native formats, original/companion skills, and Zed instructions; rerun is idempotent (189.7865ms)
+✔ differing same-role definition refuses before any partial installation (788.570541ms)
+✔ check mode is read-only for a fresh destination (1016.83625ms)
+✔ differing scoped Git attributes fail preflight and preserve root policy (761.484209ms)
+✔ tampered bundle path and payload fail before destination writes (205.563292ms)
+✔ destination symlink escape is rejected instead of followed (258.227666ms)
+✔ portable MiniMax launcher scopes data without a shell or real client invocation (121.386458ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 17
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3486.217125
+
+✖ failing tests:
+
+test at tests/team-bundle/installer.test.mjs:47:1
+✖ isolated skill installs all native formats, original/companion skills, and Zed instructions; rerun is idempotent (189.7865ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+  + Buffer(247) [Uint8Array] [
+  - Buffer(392) [Uint8Array] [
+      35,
+      32,
+      83,
+      116,
+      97,
+  ...
+      10,
+  -   10,
+  -   35,
+  -   32,
+  -   86,
+  -   101,
+  -   114,
+  -   105,
+  -   102,
+  -   105,
+  -   99,
+  -   97,
+  -   116,
+  -   105,
+  -   111,
+  -   110,
+  -   32,
+  -   116,
+  -   114,
+  -   97,
+  -   110,
+  -   115,
+  -   99,
+  -   114,
+  -   105,
+  -   112,
+  -   116,
+  -   115,
+  -   32,
+  -   112,
+  -   114,
+  -   101,
+  -   115,
+  -   101,
+  -   114,
+  -   118,
+  -   101,
+  -   32,
+  -   101,
+  -   120,
+  -   97,
+  -   99,
+  -   116,
+  -   32,
+  -   99,
+  -   111,
+  -   109,
+  -   109,
+  -   97,
+  -   110,
+  -   100,
+  -   45,
+  -   111,
+  -   117,
+  -   116,
+  -   112,
+  -   117,
+  -   116,
+  -   32,
+  -   98,
+  -   121,
+  -   116,
+  -   101,
+  -   115,
+  -   32,
+  -   97,
+  -   110,
+  -   100,
+  -   32,
+  -   114,
+  -   101,
+  -   99,
+  -   101,
+  -   105,
+  -   112,
+  -   116,
+  -   32,
+  -   104,
+  -   97,
+  -   115,
+  -   104,
+  -   101,
+  -   115,
+  -   46,
+  -   10,
+  -   46,
+  -   107,
+  -   98,
+  -   100,
+  -   45,
+  -   111,
+  -   114,
+  -   99,
+  -   104,
+  -   101,
+  -   115,
+  -   116,
+  -   114,
+  -   97,
+  -   116,
+  -   111,
+  -   114,
+  -   47,
+  -   112,
+  -   104,
+  -   97,
+  -   115,
+  -   101,
+  -   115,
+  -   47,
+  -   42,
+  -   47,
+  -   118,
+  -   101,
+  -   114,
+  -   105,
+  -   102,
+  -   105,
+  -   99,
+  -   97,
+  -   116,
+  -   105,
+  -   111,
+  -   110,
+  -   47,
+  -   42,
+  -   42,
+  -   47,
+  -   42,
+  -   46,
+  -   108,
+  -   111,
+  -   103,
+  -   32,
+  -   45,
+  -   119,
+  -   104,
+  -   105,
+  -   116,
+  -   101,
+  -   115,
+  -   112,
+  -   97,
+  -   99,
+  -   101,
+  -   10
+    ]
+  
+      at TestContext.<anonymous> (file:///private/tmp/adt-multi-profile-service/tests/team-bundle/installer.test.mjs:50:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: <Buffer 23 20 53 74 61 62 6c 65 20 62 79 74 65 73 20 66 6f 72 20 68 61 73 68 65 64 20 73 6b 69 6c 6c 20 62 75 6e 64 6c 65 73 20 61 6e 64 20 54 79 70 65 53 63 ... 197 more bytes>,
+    expected: <Buffer 23 20 53 74 61 62 6c 65 20 62 79 74 65 73 20 66 6f 72 20 68 61 73 68 65 64 20 73 6b 69 6c 6c 20 62 75 6e 64 6c 65 73 20 61 6e 64 20 54 79 70 65 53 63 ... 342 more bytes>,
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

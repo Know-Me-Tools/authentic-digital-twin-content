@@ -1,0 +1,207 @@
+- link "Skip to workspace":
+  - /url: "#main"
+- banner:
+  - text: Authentic
+  - strong: Digital Twin
+  - button "Sign out"
+- complementary "Profiles":
+  - heading "Profiles" [level=2]
+  - text: "2"
+  - button "+ New profile"
+  - navigation "Author profiles":
+    - button "Mira article — synthetic":
+      - strong: Mira article — synthetic
+    - button "Sol article — synthetic":
+      - strong: Sol article — synthetic
+- main:
+  - paragraph: Author workspace
+  - heading "Mira article — synthetic" [level=1]
+  - paragraph: AI-generated synthetic acceptance fixtures, never authentic owner samples.
+  - text: Corpus v3
+  - strong: "3"
+  - text: active sources
+  - strong: "1"
+  - text: held out
+  - strong: "0"
+  - text: rebuild jobs
+  - region "Evidence collection":
+    - heading "Evidence" [level=2]
+    - paragraph: Original sources and their provenance.
+    - button "Add evidence"
+    - article:
+      - heading "synthetic-second-register" [level=3]
+      - paragraph: private note · small team coordinators
+      - button "Remove evidence synthetic-second-register": Remove
+      - text: human original training 1 reviewed passages
+      - group: Inspect source and provenance
+    - article:
+      - heading "synthetic-held-out" [level=3]
+      - paragraph: public article · small team coordinators
+      - button "Remove evidence synthetic-held-out": Remove
+      - text: human original held out 1 reviewed passages
+      - group: Inspect source and provenance
+    - article:
+      - heading "synthetic-article-original" [level=3]
+      - paragraph: public article · small team coordinators
+      - button "Remove evidence synthetic-article-original": Remove
+      - text: human original training 1 reviewed passages
+      - group: Inspect source and provenance
+  - complementary "Rebuild activity":
+    - paragraph: Derived evidence
+    - heading "Rebuild inventory" [level=2]
+    - paragraph: Recalculate eligible source passages for this corpus version. Semantic graphs and content generation require verified external services.
+    - button "Rebuild inventory"
+    - paragraph: Rebuilds record durable progress. Changes to the source corpus invalidate stale work.
+    - heading "Activity" [level=2]
+    - button "Refresh"
+    - paragraph: No rebuilds yet. Your first job will appear here.
+  - region "Article workbench":
+    - paragraph: From evidence to a usable article
+    - heading "Article workbench" [level=2]
+    - button "Refresh articles and corpus"
+    - paragraph: Prepare a writing packet, bring in your draft, and review its sources and usable result. This local workflow does not call a generator or publish anything.
+    - status: Export downloaded. Removing a source later cannot recall copies you have downloaded.
+    - group: 1. Prepare a writing packet
+    - heading "Saved articles" [level=3]
+    - list:
+      - listitem:
+        - button "Open article 9ce80aff-a2dd-4413-8422-7f73a5dd94e4": Corpus v3 · revision 1 · drafted · Oct 26, 2026, 6:25 PM
+    - 'region "Writing packet: A checklist people can actually use"':
+      - 'heading "Writing packet: A checklist people can actually use" [level=3]'
+      - term: Corpus
+      - definition:
+        - text: v3 ·
+        - code: 24b6828d9fe8c37d8804a2b3746f7df6e1cdbf4bf2cc5c562ac21fb9c55cae2c
+      - term: Original words
+      - definition: 2380 selected / 2710 eligible in corpus
+      - term: Word gate
+      - definition: Threshold met; authenticity still unverified
+      - term: Register gate
+      - definition: unverified · 2 recorded channels
+      - term: Situation fit
+      - definition: Matching channel and audience found
+      - list:
+        - listitem: Channel diversity does not certify two writing registers; register gate remains unverified
+        - listitem: Reviewed original authorship is an operator assertion; authentic voice requires the author's verdict
+        - listitem: Current explicit instructions take precedence over context-supported tendencies; no universal rhetorical pattern is inferred
+      - group:
+        - text: Read selected source excerpts
+        - article:
+          - 'heading "Source 1: synthetic-article-original" [level=3]'
+          - paragraph: public article · small team coordinators · Explicit selection; exact channel and audience match
+          - text: A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete. A shared checklist makes responsibilities visible. Give each task one owner and a due date. Ask the team to record what they observed before marking the task complete.
+          - paragraph:
+            - text: UTF-8 bytes 0–14280 ·
+            - code: 441eef76064de1d51f474728bdb7685d4c1adacda09f714c2e9db2fa07727ab1
+    - group:
+      - text: 2. Import or revise the draft
+      - paragraph: Bring in text written outside this service. Importing a draft does not turn it into original writing evidence. Revising it replaces the prior draft and its evaluation.
+      - group:
+        - text: "Opening: problem and stakes"
+        - 'textbox "Opening: problem and stakes"': The handoff stalls because everyone expects someone else to move it. A shared checklist makes responsibilities visible.
+        - text: "Draft mechanism: make the theory accessible"
+        - 'textbox "Draft mechanism: make the theory accessible"': A named owner reduces ambiguity. An observable completion condition lets the next person check the handoff instead of guessing.
+        - text: "Conclusion: connect to the usable result"
+        - 'textbox "Conclusion: connect to the usable result"': Copy the worksheet, assign one owner, and record an observed result before handing the task over.
+        - group "Attach claims to selected evidence":
+          - text: Attach claims to selected evidence
+          - paragraph: A valid reference proves which passage was cited. Review whether that passage actually supports the claim.
+          - text: Citation section
+          - combobox "Citation section":
+            - option "Opening" [selected]
+            - option "Mechanism"
+            - option "Conclusion"
+          - text: Citation source
+          - combobox "Citation source":
+            - 'option "Source 1: synthetic-article-original · bytes 0–14280" [selected]'
+          - text: Exact claim from that section
+          - textbox "Exact claim from that section"
+          - button "Add citation"
+          - list:
+            - listitem:
+              - strong: opening
+              - text: ": A shared checklist makes responsibilities visible."
+              - button "Remove citation 1": Remove
+        - group:
+          - text: Usable artifact and its verification Artifact description
+          - textbox "Artifact description": Handoff worksheet
+          - text: Artifact content or code
+          - textbox "Artifact content or code": "| Task | Owner | Due | Completion evidence | | Prepare note | Mira | Friday | Recipient confirms receipt |"
+          - text: How to use it
+          - textbox "How to use it": Copy the table into a shared document. Fill one row per handoff and confirm the owner agrees.
+          - text: Expected result
+          - textbox "Expected result": Each row has one owner and observable completion evidence.
+          - text: Operator-reported verification
+          - combobox "Operator-reported verification":
+            - option "Not run"
+            - option "Pass — reported by operator" [selected]
+            - option "Fail — reported by operator"
+            - option "Inconclusive"
+          - text: Verification method
+          - textbox "Verification method": Manually completed the synthetic worksheet and checked each field.
+          - text: Observed verification result
+          - textbox "Observed verification result": The single row has a named owner, due date and observable receipt condition.
+          - paragraph: These are your recorded observations. The service does not execute submitted code or confirm production readiness. Missing evidence stays incomplete.
+        - text: Draft authorship
+        - combobox "Draft authorship":
+          - option "AI-generated" [selected]
+          - option "Unknown contribution"
+        - text: Writing tool, if known
+        - textbox "Writing tool, if known"
+        - text: Provider, if known
+        - textbox "Provider, if known"
+        - text: Model, if known
+        - textbox "Model, if known"
+        - paragraph: Leave unknown provenance empty. A caller assertion does not establish human authorship.
+        - button "Save draft revision"
+        - text: At least one valid source citation is required.
+    - region "3. Review and export":
+      - heading "3. Review and export" [level=3]
+      - paragraph: Checks describe this draft and corpus. They cannot establish factual truth, authentic voice, or production readiness.
+      - button "View draft evaluation"
+      - button "Download Markdown"
+      - button "Download provenance manifest"
+      - 'heading "Evaluation: structural checks passed" [level=3]'
+      - text: "Human voice: pending"
+      - paragraph:
+        - text: Draft revision 1 · corpus v3 ·
+        - code: c8cc2bf5225d76504865ce5d1384fb96b430301783d362aaa41ef627e062d136
+      - list:
+        - listitem:
+          - strong: structured article — pass
+          - paragraph: Opening, mechanism and conclusion supplied; relation to reader problem/stakes requires human review
+        - listitem:
+          - strong: citation integrity — pass
+          - paragraph: Exact source spans and draft claim occurrences match; factual entailment is not checked
+        - listitem:
+          - strong: original word gate — pass
+          - paragraph: Threshold is 2000 unique eligible original training words; authorship remains asserted
+        - listitem:
+          - strong: register and situation — unverified
+          - paragraph: Channel/audience matching is descriptive; two-register coverage and situational quality require review
+        - listitem:
+          - strong: held out coverage — pass
+          - paragraph: Only distinct evaluation-permitted reviewed original held-out spans contribute; no excerpt is returned
+        - listitem:
+          - strong: usable artifact fields — pass
+          - paragraph: Description, content, use instructions and expected result must be supplied; usability is not executed
+        - listitem:
+          - strong: artifact verification — pass
+          - paragraph: Operator-reported result only; service did not execute commands or verify production readiness
+      - heading "Descriptive comparison, not a fidelity score" [level=3]
+      - paragraph: "1 eligible held-out samples. Evaluator independence: unverified. No held-out passages are returned."
+      - term: Draft words
+      - definition: "52"
+      - term: Held-out words
+      - definition: "21"
+      - term: Mean sentence length
+      - definition: Draft 10.4 · held out 7.0 words
+      - term: Artifact verification
+      - definition: operator reported
+      - list:
+        - listitem: Descriptive whitespace-word and punctuation-sentence metrics are not a voice fidelity score
+        - listitem: No human authorship, factual truth, production readiness or author voice acceptance is certified
+        - listitem: Provider/model/tool and artifact verification are operator assertions, not independently observed
+        - listitem: Existing raw evidence access and externally imported text prevent a guarantee of evaluator independence or uncontaminated drafts
+        - listitem: The service supplies no held-out excerpts; exported copies cannot be recalled by local revocation
+  - group: Integration status Configuration does not establish compatibility

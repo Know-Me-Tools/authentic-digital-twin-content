@@ -1,0 +1,337 @@
+{
+  "recordedAt": "2026-10-26T14:22:12.800Z",
+  "branch": "codex/adt-multi-profile-service",
+  "baseCommit": "c0e20d59c5b53196afb6adb0096ea1d75dbd3a01",
+  "commitReference": "The local commit containing this manifest; resolved in the target-project copy receipt.",
+  "fileCount": 54,
+  "files": [
+    {
+      "path": "Cargo.lock",
+      "bytes": 55136,
+      "sha256": "bd3ce5d1c45a82ac4af7665eae54f9b48fe9296c8b8a87f7e326b52378545551",
+      "purpose": "Exact workspace dependencies and resolved lock"
+    },
+    {
+      "path": "Cargo.toml",
+      "bytes": 1134,
+      "sha256": "04fa38fbee5fe269a3a791250d769cab91254c717b1c4cec977972f4125e9b2d",
+      "purpose": "Exact workspace dependencies and resolved lock"
+    },
+    {
+      "path": "README.md",
+      "bytes": 9011,
+      "sha256": "37eb2f0e68103255e6d17971633ec357b0f68a49e9a54f8d1d03d801951c6077",
+      "purpose": "Operator/API/architecture documentation with actual limits"
+    },
+    {
+      "path": "apps/admin/SURFACE.md",
+      "bytes": 3863,
+      "sha256": "fe8580fa8c9340d27a57d13e6c228da2bf2e8aad78d45889f2cfc564645877ab",
+      "purpose": "React discovery surface or its compiled distributable assets"
+    },
+    {
+      "path": "apps/admin/dist/assets/index-3_DaFuhM.js",
+      "bytes": 250713,
+      "sha256": "7714359697eace0f021cf2b93edb5b7562acd403ee48266128a0cbcc69430b7b",
+      "purpose": "React discovery surface or its compiled distributable assets"
+    },
+    {
+      "path": "apps/admin/dist/assets/index-DM4xOWBt.css",
+      "bytes": 15310,
+      "sha256": "77f8fba05b6b2ee41b3f427e728832e2277773be0e9153e76839464ef091fd4b",
+      "purpose": "React discovery surface or its compiled distributable assets"
+    },
+    {
+      "path": "apps/admin/dist/index.html",
+      "bytes": 474,
+      "sha256": "4cf4fed0805cc0aa6dc23df08e544b487ed3027ddaa727e6f6d30ada45740421",
+      "purpose": "React discovery surface or its compiled distributable assets"
+    },
+    {
+      "path": "apps/admin/src/App.tsx",
+      "bytes": 19904,
+      "sha256": "e5bd78bde263a5df943126096ffd7bd46d829e8360e52e5421382a39d61c1ba7",
+      "purpose": "React discovery surface or its compiled distributable assets"
+    },
+    {
+      "path": "apps/admin/src/ServiceDiscovery.tsx",
+      "bytes": 5144,
+      "sha256": "88da94e085dd3e00a069386b57dc44660f6a55047492d1649cbd68beb68893f9",
+      "purpose": "React discovery surface or its compiled distributable assets"
+    },
+    {
+      "path": "apps/admin/src/api.mts",
+      "bytes": 5209,
+      "sha256": "ba35f25ba8da595fb79bb4ba7399a8310b58889a3e1c57955a58f65f650fd24e",
+      "purpose": "React discovery surface or its compiled distributable assets"
+    },
+    {
+      "path": "apps/admin/src/style.css",
+      "bytes": 17804,
+      "sha256": "ea14740a7139af26dbbbc1047a06f062eb0ec075a3d1ff032e0d9d5649cda648",
+      "purpose": "React discovery surface or its compiled distributable assets"
+    },
+    {
+      "path": "config/service.example.json",
+      "bytes": 639,
+      "sha256": "1391237f1e9f672798d149b74e8b88d8ba3225ed9480e38a2894ff1191f353cc",
+      "purpose": "Default-disabled service configuration"
+    },
+    {
+      "path": "crates/adt-adapters/Cargo.toml",
+      "bytes": 352,
+      "sha256": "d578e22176f4e668c22a3a123ada01a1b55c79a8dfb6e0f6824e089dd469cfcc",
+      "purpose": "Explicit bounded HTTP/UAR/memory clients and synthetic contract coverage"
+    },
+    {
+      "path": "crates/adt-adapters/src/config.rs",
+      "bytes": 10985,
+      "sha256": "eb4cd4e1720c44feb7217eb4727e14f5c7d803606fe2e6740d07ce02c7494ff5",
+      "purpose": "Explicit bounded HTTP/UAR/memory clients and synthetic contract coverage"
+    },
+    {
+      "path": "crates/adt-adapters/src/http.rs",
+      "bytes": 15218,
+      "sha256": "60f70ed6d321a69d55a590c101c90b27a66ac27de09b05dd7509903865d3c57f",
+      "purpose": "Explicit bounded HTTP/UAR/memory clients and synthetic contract coverage"
+    },
+    {
+      "path": "crates/adt-adapters/src/lib.rs",
+      "bytes": 1720,
+      "sha256": "19edfde202254161bde33c95dc7288033ce9beb9bfd6e4a0d89c007198dc1648",
+      "purpose": "Explicit bounded HTTP/UAR/memory clients and synthetic contract coverage"
+    },
+    {
+      "path": "crates/adt-adapters/src/memory.rs",
+      "bytes": 12578,
+      "sha256": "d9691aed0c42bc343eafed387ff199da534998e47da47a9a6c3f22fb48b4bf53",
+      "purpose": "Explicit bounded HTTP/UAR/memory clients and synthetic contract coverage"
+    },
+    {
+      "path": "crates/adt-adapters/src/uar.rs",
+      "bytes": 25371,
+      "sha256": "9af74dbd22fdc6147dbb6dff94875dd877dd45ceb5c85568f92f038cc8d90b07",
+      "purpose": "Explicit bounded HTTP/UAR/memory clients and synthetic contract coverage"
+    },
+    {
+      "path": "crates/adt-adapters/tests/contracts.rs",
+      "bytes": 9211,
+      "sha256": "c3bfa6034c04fe3041c85bd81749260246a6dbbf31efc633714166276be3eaaf",
+      "purpose": "Explicit bounded HTTP/UAR/memory clients and synthetic contract coverage"
+    },
+    {
+      "path": "crates/adt-adapters/tests/http_client.rs",
+      "bytes": 9384,
+      "sha256": "9ac52689d1a581f5e872bd963672a0b5b64699c33faef2314e6f390a8576d3dd",
+      "purpose": "Explicit bounded HTTP/UAR/memory clients and synthetic contract coverage"
+    },
+    {
+      "path": "crates/adt-adapters/tests/memory_client.rs",
+      "bytes": 15392,
+      "sha256": "95561f29a4b0c604aa9a9e3a95f73d9e5ebef8d1d93efccb0570cad454e7e0b1",
+      "purpose": "Explicit bounded HTTP/UAR/memory clients and synthetic contract coverage"
+    },
+    {
+      "path": "crates/adt-core/README.md",
+      "bytes": 9086,
+      "sha256": "d1517ce8dd4882b49915a7929731e1491f47d665a2ed301687107a87ef6e7915",
+      "purpose": "Durable external-operation lifecycle, identity, revocation and core acceptance"
+    },
+    {
+      "path": "crates/adt-core/src/external.rs",
+      "bytes": 60582,
+      "sha256": "215d2e7c56f4934bc17c621bd28d01a774ccd6a46602b870e8dd1bf8fd838d19",
+      "purpose": "Durable external-operation lifecycle, identity, revocation and core acceptance"
+    },
+    {
+      "path": "crates/adt-core/src/lib.rs",
+      "bytes": 1718,
+      "sha256": "702e11340c9d37d021b63849977e808580806f08c5b6390987eabb1591128085",
+      "purpose": "Durable external-operation lifecycle, identity, revocation and core acceptance"
+    },
+    {
+      "path": "crates/adt-core/src/store.rs",
+      "bytes": 31033,
+      "sha256": "7cabb0d815424907a238c368af1011606167a7358bd5983cd3b8ca88605acc68",
+      "purpose": "Durable external-operation lifecycle, identity, revocation and core acceptance"
+    },
+    {
+      "path": "crates/adt-core/tests/external_flow.rs",
+      "bytes": 29582,
+      "sha256": "68e9c68a34a28636d834fdb3d251ae65bd3dcc1d9502106f206fc201b3131256",
+      "purpose": "Durable external-operation lifecycle, identity, revocation and core acceptance"
+    },
+    {
+      "path": "crates/adt-server/src/config.rs",
+      "bytes": 3622,
+      "sha256": "fd604d6ccace4611b3a335abec59f46c3907c244dec760d0635b86cd23cbda76",
+      "purpose": "Authenticated host execution, discovery and real HTTP/MCP acceptance"
+    },
+    {
+      "path": "crates/adt-server/src/discovery.rs",
+      "bytes": 4096,
+      "sha256": "a2ff6e5a24451eb9e9db7e22a350e3c76985bfe3b7ba5dc86ced10f7146aaa99",
+      "purpose": "Authenticated host execution, discovery and real HTTP/MCP acceptance"
+    },
+    {
+      "path": "crates/adt-server/src/execution.rs",
+      "bytes": 52161,
+      "sha256": "9ae1836f7f56c0f91223bb2880f3e46b2d19992b67c151c81f87ca6934d976ce",
+      "purpose": "Authenticated host execution, discovery and real HTTP/MCP acceptance"
+    },
+    {
+      "path": "crates/adt-server/src/lib.rs",
+      "bytes": 9888,
+      "sha256": "13c70b9996da6944c53b30489ce49d0088866fd866ee72679d990d5147fec3c1",
+      "purpose": "Authenticated host execution, discovery and real HTTP/MCP acceptance"
+    },
+    {
+      "path": "crates/adt-server/src/mcp.rs",
+      "bytes": 16771,
+      "sha256": "816491e9d713910fc0cca5303b7950936b3360b95992945e39f9d524c18b30e3",
+      "purpose": "Authenticated host execution, discovery and real HTTP/MCP acceptance"
+    },
+    {
+      "path": "crates/adt-server/src/rest.rs",
+      "bytes": 12964,
+      "sha256": "332e804d01cdb83e40c60e883cf063dd4a380c737e9fed6b161b1834c545141d",
+      "purpose": "Authenticated host execution, discovery and real HTTP/MCP acceptance"
+    },
+    {
+      "path": "crates/adt-server/tests/external.rs",
+      "bytes": 43638,
+      "sha256": "b0d90f0414323b5fae805abb9107b9ba30585fe1698d9eec409f9bcf99f6be09",
+      "purpose": "Authenticated host execution, discovery and real HTTP/MCP acceptance"
+    },
+    {
+      "path": "docs/mcp/service.md",
+      "bytes": 10657,
+      "sha256": "5056b47180ba79bda0cf2f86eec1d818222643e013e582f4d68e173404fdcb9a",
+      "purpose": "Operator/API/architecture documentation with actual limits"
+    },
+    {
+      "path": "docs/service.md",
+      "bytes": 7245,
+      "sha256": "15482d421bdcc2997ffd210a9d5834131646e892e4d304cceb63decaa004d330",
+      "purpose": "Operator/API/architecture documentation with actual limits"
+    },
+    {
+      "path": "docs/storage/adapters.md",
+      "bytes": 9087,
+      "sha256": "f5043576d1ab5e49dd696d7de6c5f618638bdae43ca0b8ccb7edb3e33ceac549",
+      "purpose": "Operator/API/architecture documentation with actual limits"
+    },
+    {
+      "path": "docs/storage/memory-executor.md",
+      "bytes": 5660,
+      "sha256": "4c6b70a15aad3c241f0fb49afca6d28ff2d6600c079cb571332cfa7ca004d0e9",
+      "purpose": "Operator/API/architecture documentation with actual limits"
+    },
+    {
+      "path": "openspec/changes/archive/2026-10-26-adapter-execution-discovery/design.md",
+      "bytes": 11639,
+      "sha256": "a4f396a5d6c361748508c0d4ecf5299a64225af824b841d1a715da3ae5432234",
+      "purpose": "Archived change or synchronized capability specification"
+    },
+    {
+      "path": "openspec/changes/archive/2026-10-26-adapter-execution-discovery/proposal.md",
+      "bytes": 626,
+      "sha256": "8d8d7e3b95d19abe81309fc1c8f012a3844359060061796d0feb5ea9432fe012",
+      "purpose": "Archived change or synchronized capability specification"
+    },
+    {
+      "path": "openspec/changes/archive/2026-10-26-adapter-execution-discovery/specs/adapter-execution/spec.md",
+      "bytes": 1373,
+      "sha256": "26124c9292818e25613e459972d849b053a78056660af316f0ab069f3828a54b",
+      "purpose": "Archived change or synchronized capability specification"
+    },
+    {
+      "path": "openspec/changes/archive/2026-10-26-adapter-execution-discovery/specs/service-discovery/spec.md",
+      "bytes": 1194,
+      "sha256": "55655e65571858b45393405cb54cb418ec0cc68e207c3893e8c7fe888a3deaeb",
+      "purpose": "Archived change or synchronized capability specification"
+    },
+    {
+      "path": "openspec/changes/archive/2026-10-26-adapter-execution-discovery/tasks.md",
+      "bytes": 679,
+      "sha256": "e7fcb1b19648a9eef6e28365b925e210bfcafa0f4bb4f4ca007613cb4f86c116",
+      "purpose": "Archived change or synchronized capability specification"
+    },
+    {
+      "path": "openspec/specs/adapter-execution/spec.md",
+      "bytes": 1402,
+      "sha256": "b55199ada315a3f264d7df63fa4a7993c7a710418ca464b77edf4f8133b6f38e",
+      "purpose": "Archived change or synchronized capability specification"
+    },
+    {
+      "path": "openspec/specs/service-discovery/spec.md",
+      "bytes": 1223,
+      "sha256": "0730b1cf408a3be09b827d221b5f34edd617766da41ce42a8b218a85b172841f",
+      "purpose": "Archived change or synchronized capability specification"
+    },
+    {
+      "path": "scripts/service-discovery/README.md",
+      "bytes": 5389,
+      "sha256": "b307ba5e3594610345f36157c4c18ba6212bda7c07c851649d8c3cdbe09fbf80",
+      "purpose": "Portable typed read-only discovery helper and operating guide"
+    },
+    {
+      "path": "scripts/service-discovery/build.mjs",
+      "bytes": 1329,
+      "sha256": "f564846a31209a6df5e1fd28ddadd185b712af8ee244fbe1f517cc5518ded540",
+      "purpose": "Portable typed read-only discovery helper and operating guide"
+    },
+    {
+      "path": "scripts/service-discovery/discover.mjs",
+      "bytes": 15867,
+      "sha256": "034f6111a8d984935d04486ea2842224fb1a2347441541756c3f9e45197ed2b5",
+      "purpose": "Portable typed read-only discovery helper and operating guide"
+    },
+    {
+      "path": "scripts/service-discovery/src/discover.mts",
+      "bytes": 17413,
+      "sha256": "5be4f4c254f87038ddd3e62085b8cd3db13ec6813485c95c9a6fea717d783c81",
+      "purpose": "Portable typed read-only discovery helper and operating guide"
+    },
+    {
+      "path": "scripts/service-discovery/tsconfig.json",
+      "bytes": 358,
+      "sha256": "0f6203bdde7398184716dbae3f08fb1420771560d59a7d31ae364a0b0686aeb3",
+      "purpose": "Portable typed read-only discovery helper and operating guide"
+    },
+    {
+      "path": "scripts/service/acceptance.mjs",
+      "bytes": 4247,
+      "sha256": "abc02dac38881d77db80091f5f4a929cf55ddc2104df0f6a0af8ff8e498dca61",
+      "purpose": "Serial boundary runner and durable verification artifacts"
+    },
+    {
+      "path": "scripts/service/src/acceptance.mts",
+      "bytes": 4386,
+      "sha256": "9cda11fdc96a4b50b73a724a5c8b5728f3163bd71ee941d9c05d61cb64359105",
+      "purpose": "Serial boundary runner and durable verification artifacts"
+    },
+    {
+      "path": "tests/service/discovery-browser.test.mjs",
+      "bytes": 9816,
+      "sha256": "c5023225354ba2107dd34166dcb969a8645516743b4534ecbcede2861b070a57",
+      "purpose": "Browser, discovery or portable-installation regression acceptance"
+    },
+    {
+      "path": "tests/service/discovery.test.mjs",
+      "bytes": 7759,
+      "sha256": "a441fc750ebc861df33e78c7d759da8a3d5740df9571d0af32df6c4f9535a8d5",
+      "purpose": "Browser, discovery or portable-installation regression acceptance"
+    },
+    {
+      "path": "tests/team-bundle/installer.test.mjs",
+      "bytes": 13493,
+      "sha256": "3b40f5f59be09f3345533a24e2f88bd0329d7edb549f693f2323c2c4dacc70d9",
+      "purpose": "Browser, discovery or portable-installation regression acceptance"
+    }
+  ],
+  "deletedPaths": [
+    "apps/admin/dist/assets/index-CaDQiVLJ.js"
+  ],
+  "scope": "Changed production, test, docs and specification files. Canonical KBD, raw command logs and append-only learning records have separate receipts; private imports are excluded."
+}

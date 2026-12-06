@@ -1,0 +1,166 @@
+{
+  "recorded_at": "2026-10-27T09:30:39.496Z",
+  "revision": 199,
+  "activePath": {
+    "phasePath": [
+      "article-composition"
+    ],
+    "phaseId": "article-composition",
+    "stageId": "execute",
+    "changeId": "article-composition",
+    "taskId": "2",
+    "commit": "dad77da6613959112997968c0959027f1b8c5940"
+  },
+  "tasks": {
+    "1": {
+      "id": "1",
+      "title": "1.1 Freeze contract, interfaces, OpenSpec and canonical readiness with actual start receipts.",
+      "sequence": 0,
+      "status": "complete",
+      "summary": "Approved frozen contract, independent plan review, strict OpenSpec validation, canonical adoption and official Execute readiness passed."
+    },
+    "2": {
+      "id": "2",
+      "title": "2.1 Implement source-scoped composition attempt identity, authorization, result application and invalidation.",
+      "sequence": 1,
+      "status": "in_progress",
+      "summary": null
+    },
+    "3": {
+      "id": "3",
+      "title": "3.1 Implement disabled-default bounded stateless adapter and authenticated preview/dispatch/status API.",
+      "sequence": 2,
+      "status": "in_progress",
+      "summary": null
+    },
+    "4": {
+      "id": "4",
+      "title": "4.1 Extend article workbench for explicit preview/composition and existing evaluation/export.",
+      "sequence": 3,
+      "status": "in_progress",
+      "summary": null
+    },
+    "5": {
+      "id": "5",
+      "title": "5.1 Run the complete local boundary, independent review and bounded repairs; record verified limitations and preserve the deliverable.",
+      "sequence": 4,
+      "status": "pending",
+      "summary": null
+    }
+  },
+  "receipts": {
+    "change:article-composition": {
+      "id": "b0b026eac8c977d949570bcc71e49c41dc6008992b73832c2b5ba9cd8e356605",
+      "boundary": "change",
+      "edge": "before",
+      "subject": "article-composition",
+      "phaseId": "article-composition",
+      "changeId": "article-composition",
+      "taskId": null,
+      "sourceRevision": 190,
+      "position": "article-composition › article-composition",
+      "exactSignal": "Starting change 1 out of 1: Bounded selected-evidence article composition",
+      "outcome": "pass",
+      "findings": [],
+      "repairedProjections": [],
+      "observedAt": "2026-10-27T09:30:13.189005Z"
+    },
+    "phase:article-composition": {
+      "id": "34bdf9fd3b1d628882622bfd40e34d11b086528d2a80b68d331819dee3618e4b",
+      "boundary": "phase",
+      "edge": "before",
+      "subject": "article-composition",
+      "phaseId": "article-composition",
+      "changeId": null,
+      "taskId": null,
+      "sourceRevision": 174,
+      "position": "article-composition",
+      "exactSignal": "Starting phase 10 out of 10: Bounded selected-evidence article composition",
+      "outcome": "repaired",
+      "findings": [],
+      "repairedProjections": [
+        "current-waypoint.json",
+        "phases/adapter-execution-discovery/progress.json",
+        "phases/adapter-execution-discovery/tasks.md",
+        "phases/article-composition/progress.json",
+        "phases/article-workflow/progress.json",
+        "phases/article-workflow/tasks.md",
+        "phases/multi-profile-service/progress.json",
+        "phases/multi-profile-service/tasks.md",
+        "phases/phase-1-distribution-compliance/progress.json",
+        "phases/phase-2-substrate-enrichment/progress.json",
+        "phases/phase-3-voice-validation/progress.json",
+        "phases/phase-3b-substrate-hardening/progress.json",
+        "phases/phase-4/progress.json",
+        "phases/phase-5/progress.json",
+        "position-reminder.txt",
+        "position.json"
+      ],
+      "observedAt": "2026-10-27T09:22:40.558529Z"
+    },
+    "task:article-composition/1": {
+      "id": "a3b31e4ac9c46c7922ef92c9dee93a7994131b4fed239cfd5430100823a40a72",
+      "boundary": "task",
+      "edge": "after",
+      "subject": "article-composition/1",
+      "phaseId": "article-composition",
+      "changeId": "article-composition",
+      "taskId": "1",
+      "sourceRevision": 192,
+      "position": "article-composition › article-composition › 1",
+      "exactSignal": "Completed task 1 out of 5: 1.1 Freeze contract, interfaces, OpenSpec and canonical readiness with actual start receipts.",
+      "outcome": "pass",
+      "findings": [],
+      "repairedProjections": [],
+      "observedAt": "2026-10-27T09:30:14.524912Z"
+    },
+    "task:article-composition/2": {
+      "id": "4f38fe55f98997fb35e2d112cc7104805c5cf913a2f12650b1737f91b44d9f2b",
+      "boundary": "task",
+      "edge": "before",
+      "subject": "article-composition/2",
+      "phaseId": "article-composition",
+      "changeId": "article-composition",
+      "taskId": "2",
+      "sourceRevision": 194,
+      "position": "article-composition › article-composition › 2",
+      "exactSignal": "Starting task 2 out of 5: 2.1 Implement source-scoped composition attempt identity, authorization, result application and invalidation.",
+      "outcome": "pass",
+      "findings": [],
+      "repairedProjections": [],
+      "observedAt": "2026-10-27T09:30:36.439387Z"
+    },
+    "task:article-composition/3": {
+      "id": "93233416562c54fe45ce84f6a5107e261b12a44f4f67a36b5d3b886969ae93b6",
+      "boundary": "task",
+      "edge": "before",
+      "subject": "article-composition/3",
+      "phaseId": "article-composition",
+      "changeId": "article-composition",
+      "taskId": "3",
+      "sourceRevision": 196,
+      "position": "article-composition › article-composition › 3",
+      "exactSignal": "Starting task 3 out of 5: 3.1 Implement disabled-default bounded stateless adapter and authenticated preview/dispatch/status API.",
+      "outcome": "pass",
+      "findings": [],
+      "repairedProjections": [],
+      "observedAt": "2026-10-27T09:30:37.688082Z"
+    },
+    "task:article-composition/4": {
+      "id": "5bc0e01a8d5b214b55d4fee5b2be99fa7edb29bde9fd3be5bcdc94658faf0bfb",
+      "boundary": "task",
+      "edge": "before",
+      "subject": "article-composition/4",
+      "phaseId": "article-composition",
+      "changeId": "article-composition",
+      "taskId": "4",
+      "sourceRevision": 198,
+      "position": "article-composition › article-composition › 4",
+      "exactSignal": "Starting task 4 out of 5: 4.1 Extend article workbench for explicit preview/composition and existing evaluation/export.",
+      "outcome": "pass",
+      "findings": [],
+      "repairedProjections": [],
+      "observedAt": "2026-10-27T09:30:38.860313Z"
+    }
+  }
+}

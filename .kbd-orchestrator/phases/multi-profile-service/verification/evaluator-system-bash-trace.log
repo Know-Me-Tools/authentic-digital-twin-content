@@ -1,0 +1,3605 @@
++ set -euo pipefail
++ PHASE=
++ EVIDENCE=
++ STATUS_FILE=
++ SINK=
++ '[' 2 -gt 0 ']'
++ case "$1" in
++ PHASE=multi-profile-service
++ shift 2
++ '[' 0 -gt 0 ']'
++ '[' -n multi-profile-service ']'
++ command -v jq
++ ROOT=/private/tmp/adt-multi-profile-service
++ '[' -n /private/tmp/adt-multi-profile-service ']'
++ '[' /private/tmp/adt-multi-profile-service '!=' / ']'
++ '[' '!' -d /private/tmp/adt-multi-profile-service/.kbd-orchestrator ']'
++ '[' -d /private/tmp/adt-multi-profile-service/.kbd-orchestrator ']'
++ PHASE_DIR=/private/tmp/adt-multi-profile-service/.kbd-orchestrator/phases/multi-profile-service
++ '[' -d /private/tmp/adt-multi-profile-service/.kbd-orchestrator/phases/multi-profile-service ']'
++ CONTRACT=/private/tmp/adt-multi-profile-service/.kbd-orchestrator/phases/multi-profile-service/adopted-contract.json
++ '[' -f /private/tmp/adt-multi-profile-service/.kbd-orchestrator/phases/multi-profile-service/adopted-contract.json ']'
++ '[' -n '' ']'
++ EVIDENCE=/private/tmp/adt-multi-profile-service/.kbd-orchestrator/phases/multi-profile-service/boundary-results.json
++ '[' -n '' ']'
+++ prometheus kbd --path /private/tmp/adt-multi-profile-service status --json
++ STATUS_JSON='{
+  "schemaVersion": "2",
+  "projectId": "fc7e5931-e8c0-49de-9cd6-5a491afe5fe7",
+  "runId": "phase-3b-substrate-hardening-20261026T085321Z",
+  "revision": 60,
+  "frontier": {
+    "464b5e51-b329-43fd-93b7-ba899d827cd0": 56,
+    "f480dc0e-b72c-4dda-88fc-06aeedbfa3f8": 4
+  },
+  "replicaHeads": {
+    "464b5e51-b329-43fd-93b7-ba899d827cd0": {
+      "eventId": "a370f880-16d3-466a-8810-bf16dfa7a1a4",
+      "integrityHash": "69bfee9c0e9c46c5932deff0fcdb4f6e62c0114fa6a4d848f88bd23887d34c89",
+      "lamport": 56
+    },
+    "f480dc0e-b72c-4dda-88fc-06aeedbfa3f8": {
+      "eventId": "dbc68f1c-f476-45a9-a328-0a10ee71b187",
+      "integrityHash": "f18c2816ce4b6661d76adbce342d66c9dac4af2f5ce9e18c4ed0bcd3f020115c",
+      "lamport": 4
+    }
+  },
+  "lastEventId": "a370f880-16d3-466a-8810-bf16dfa7a1a4",
+  "lastEventHash": "69bfee9c0e9c46c5932deff0fcdb4f6e62c0114fa6a4d848f88bd23887d34c89",
+  "lastEventAt": "2026-10-26T12:41:19.329698Z",
+  "phaseDefinitionOrder": [
+    "phase-1-distribution-compliance",
+    "phase-2-substrate-enrichment",
+    "phase-3-voice-validation",
+    "phase-3b-substrate-hardening",
+    "phase-4",
+    "phase-5",
+    "multi-profile-service"
+  ],
+  "lifecycle": "ready",
+  "planRevision": 1,
+  "checkpoint": null,
+  "exactNextWork": "Assess multi-profile HTTP service and onboarding against source APIs",
+  "activePath": {
+    "phasePath": [
+      "multi-profile-service"
+    ],
+    "phaseId": "multi-profile-service",
+    "stageId": "reflect",
+    "changeId": null,
+    "taskId": null,
+    "commit": "9b1c86d1381aa57f86e4765bbebdba9f8b38ce89"
+  },
+  "phases": {
+    "multi-profile-service": {
+      "id": "multi-profile-service",
+      "slug": "multi-profile-service",
+      "title": "Reusable multi-profile digital twin service",
+      "parentPhaseId": null,
+      "status": "pending",
+      "stages": {
+        "assess": {
+          "id": "assess",
+          "title": "Source and capability assessment",
+          "sequence": 0,
+          "status": "complete"
+        },
+        "execute": {
+          "id": "execute",
+          "title": "Execute local vertical slice",
+          "sequence": 3,
+          "status": "complete"
+        },
+        "plan": {
+          "id": "plan",
+          "title": "Reviewed finite implementation plan",
+          "sequence": 3,
+          "status": "complete"
+        },
+        "reflect": {
+          "id": "reflect",
+          "title": "Reflect on verified local vertical slice",
+          "sequence": 4,
+          "status": "in_progress"
+        }
+      },
+      "changes": {
+        "multi-profile-service": {
+          "id": "multi-profile-service",
+          "title": "Multi-profile evidence administration vertical slice",
+          "sequence": 0,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {
+            "1": {
+              "id": "1",
+              "title": "1.1 Freeze reviewed service and evidence contracts, source-backed architecture and adopted acceptance scenarios; verify OpenSpec validation and KBD readiness.",
+              "sequence": 0,
+              "status": "complete",
+              "summary": null
+            },
+            "2": {
+              "id": "2",
+              "title": "2.1 Implement durable scoped profile/evidence/jobs with reviewed spans, revocation and version fences, plus synthetic integration cases and API documentation; verify through ADT-01 to ADT-04 and ADT-08 at the boundary.",
+              "sequence": 1,
+              "status": "complete",
+              "summary": "Implemented and verified at local integration boundary; see phase verification.md and independent confirmation receipts."
+            },
+            "3": {
+              "id": "3",
+              "title": "2.2 Implement Axum REST and HTTP-only MCP with authenticated persistent session/event recovery and metadata-only replay, plus protocol integration tests and revision matrix; verify ADT-01, ADT-04 and ADT-05 at the boundary.",
+              "sequence": 2,
+              "status": "complete",
+              "summary": "Implemented and verified at local integration boundary; see phase verification.md and independent confirmation receipts."
+            },
+            "4": {
+              "id": "4",
+              "title": "2.3 Implement React 19 administration and its browser acceptance scenarios, accessibility states and surface brief; verify the real server flow in ADT-06 at the boundary.",
+              "sequence": 3,
+              "status": "complete",
+              "summary": "Implemented and verified at local integration boundary; see phase verification.md and independent confirmation receipts."
+            },
+            "5": {
+              "id": "5",
+              "title": "2.4 Implement explicit optional UAR/remote-memory/EdgeQuake adapter contracts, configuration validation and capability receipts with tests/docs; verify local ADT-07 and preserve remote compatibility as NOT RUN.",
+              "sequence": 4,
+              "status": "complete",
+              "summary": "Implemented and verified at local integration boundary; see phase verification.md and independent confirmation receipts."
+            },
+            "6": {
+              "id": "6",
+              "title": "2.5 Update portable multi-profile onboarding, authorized source/team handoffs, span eligibility and held-out evaluation guidance with synthetic worked scenarios; verify ADT-08 and distributable source consistency at the boundary.",
+              "sequence": 5,
+              "status": "complete",
+              "summary": "Implemented and verified at local integration boundary; see phase verification.md and independent confirmation receipts."
+            },
+            "7": {
+              "id": "7",
+              "title": "3.1 Integrate manifests, shared contracts, static admin assets, configuration examples and a portable acceptance entrypoint; verify all planned production files form one usable service before boundary execution.",
+              "sequence": 6,
+              "status": "complete",
+              "summary": "Implemented and verified at local integration boundary; see phase verification.md and independent confirmation receipts."
+            },
+            "8": {
+              "id": "8",
+              "title": "3.2 Run the consolidated production-path acceptance and independent security/evaluation/UI review; record observed results, bounded corrections, remaining external gates and KBD reflection.",
+              "sequence": 7,
+              "status": "complete",
+              "summary": "Implemented and verified at local integration boundary; see phase verification.md and independent confirmation receipts."
+            }
+          }
+        }
+      },
+      "legacyReadOnly": false
+    },
+    "phase-1-distribution-compliance": {
+      "id": "phase-1-distribution-compliance",
+      "slug": "phase-1-distribution-compliance",
+      "title": "phase-1-distribution-compliance",
+      "parentPhaseId": null,
+      "status": "complete",
+      "stages": {},
+      "changes": {
+        "change-A-spec-compliance": {
+          "id": "change-A-spec-compliance",
+          "title": "change-A-spec-compliance",
+          "sequence": 0,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-B-plugin-packaging": {
+          "id": "change-B-plugin-packaging",
+          "title": "change-B-plugin-packaging",
+          "sequence": 1,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-C-registration-docs": {
+          "id": "change-C-registration-docs",
+          "title": "change-C-registration-docs",
+          "sequence": 2,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-D-communication-scope": {
+          "id": "change-D-communication-scope",
+          "title": "change-D-communication-scope",
+          "sequence": 3,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        }
+      },
+      "legacyReadOnly": false
+    },
+    "phase-2-substrate-enrichment": {
+      "id": "phase-2-substrate-enrichment",
+      "slug": "phase-2-substrate-enrichment",
+      "title": "phase-2-substrate-enrichment",
+      "parentPhaseId": null,
+      "status": "complete",
+      "stages": {},
+      "changes": {
+        "change-E-release-cut": {
+          "id": "change-E-release-cut",
+          "title": "change-E-release-cut",
+          "sequence": 0,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-F-substrate-extension": {
+          "id": "change-F-substrate-extension",
+          "title": "change-F-substrate-extension",
+          "sequence": 1,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-G-tier2-worked-example": {
+          "id": "change-G-tier2-worked-example",
+          "title": "change-G-tier2-worked-example",
+          "sequence": 2,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-H-tier3-worked-example": {
+          "id": "change-H-tier3-worked-example",
+          "title": "change-H-tier3-worked-example",
+          "sequence": 3,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        }
+      },
+      "legacyReadOnly": false
+    },
+    "phase-3-voice-validation": {
+      "id": "phase-3-voice-validation",
+      "slug": "phase-3-voice-validation",
+      "title": "phase-3-voice-validation",
+      "parentPhaseId": null,
+      "status": "complete",
+      "stages": {},
+      "changes": {
+        "change-I-agentskills-submission": {
+          "id": "change-I-agentskills-submission",
+          "title": "change-I-agentskills-submission",
+          "sequence": 0,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-J-tier1-format-demo": {
+          "id": "change-J-tier1-format-demo",
+          "title": "change-J-tier1-format-demo",
+          "sequence": 1,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-K-readme-polish": {
+          "id": "change-K-readme-polish",
+          "title": "change-K-readme-polish",
+          "sequence": 2,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        }
+      },
+      "legacyReadOnly": false
+    },
+    "phase-3b-substrate-hardening": {
+      "id": "phase-3b-substrate-hardening",
+      "slug": "phase-3b-substrate-hardening",
+      "title": "phase-3b-substrate-hardening",
+      "parentPhaseId": null,
+      "status": "blocked",
+      "stages": {},
+      "changes": {
+        "change-N-correspondence-re-extraction": {
+          "id": "change-N-correspondence-re-extraction",
+          "title": "change-N-correspondence-re-extraction",
+          "sequence": 0,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-O-ultra-short-re-extraction": {
+          "id": "change-O-ultra-short-re-extraction",
+          "title": "change-O-ultra-short-re-extraction",
+          "sequence": 1,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-P-spoken-re-extraction": {
+          "id": "change-P-spoken-re-extraction",
+          "title": "change-P-spoken-re-extraction",
+          "sequence": 2,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-Q-worked-example-review-and-corrections": {
+          "id": "change-Q-worked-example-review-and-corrections",
+          "title": "change-Q-worked-example-review-and-corrections",
+          "sequence": 3,
+          "status": "blocked",
+          "implementationStatus": "blocked",
+          "tasks": {}
+        }
+      },
+      "legacyReadOnly": false
+    },
+    "phase-4": {
+      "id": "phase-4",
+      "slug": "phase-4",
+      "title": "phase-4",
+      "parentPhaseId": null,
+      "status": "complete",
+      "stages": {},
+      "changes": {
+        "change-L-effortful-heuristic-enforcement": {
+          "id": "change-L-effortful-heuristic-enforcement",
+          "title": "change-L-effortful-heuristic-enforcement",
+          "sequence": 0,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-M-shadow-pattern-detector": {
+          "id": "change-M-shadow-pattern-detector",
+          "title": "change-M-shadow-pattern-detector",
+          "sequence": 1,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        }
+      },
+      "legacyReadOnly": false
+    },
+    "phase-5": {
+      "id": "phase-5",
+      "slug": "phase-5",
+      "title": "phase-5",
+      "parentPhaseId": null,
+      "status": "complete",
+      "stages": {},
+      "changes": {
+        "change-R-effortful-heuristic-classification-in-voice-extraction-process": {
+          "id": "change-R-effortful-heuristic-classification-in-voice-extraction-process",
+          "title": "change-R-effortful-heuristic-classification-in-voice-extraction-process",
+          "sequence": 0,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-S-retest-cadence-protocol-in-voice-extraction-process": {
+          "id": "change-S-retest-cadence-protocol-in-voice-extraction-process",
+          "title": "change-S-retest-cadence-protocol-in-voice-extraction-process",
+          "sequence": 1,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-T-shadow-pattern-detector-reference-file": {
+          "id": "change-T-shadow-pattern-detector-reference-file",
+          "title": "change-T-shadow-pattern-detector-reference-file",
+          "sequence": 2,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-U-generic-pattern-framing-in-skill-md": {
+          "id": "change-U-generic-pattern-framing-in-skill-md",
+          "title": "change-U-generic-pattern-framing-in-skill-md",
+          "sequence": 3,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        }
+      },
+      "legacyReadOnly": false
+    }
+  },
+  "completion": {
+    "implementation": {
+      "completed": 21,
+      "total": 22,
+      "status": "blocked",
+      "summary": null,
+      "blockers": []
+    },
+    "evidence": {
+      "completed": 0,
+      "total": 0,
+      "status": "pending",
+      "summary": null,
+      "blockers": []
+    },
+    "certification": {
+      "completed": 0,
+      "total": 0,
+      "status": "pending",
+      "summary": null,
+      "blockers": []
+    },
+    "publication": {
+      "completed": 0,
+      "total": 0,
+      "status": "pending",
+      "summary": null,
+      "blockers": []
+    }
+  },
+  "decisions": {
+    "contract-adoption-multi-profile-service-4b2d1beb": {
+      "id": "contract-adoption-multi-profile-service-4b2d1beb",
+      "summary": "ADOPTED-CONTRACT path=.kbd-orchestrator/phases/multi-profile-service/adopted-contract.json sha256=4b2d1beb27c447ed2e81e782bf016630076f4c9c01839fc09308fc8a64939ff2 planRevision=1 adoptionSource=Owner explicitly requested KBD planning followed by agent-team execution for multi-profile Axum HTTP MCP, React 19, remote SurrealDB 3.3.0 and optional integrations in delegated transcript 2026-10-26. owner=Owner scope; Codex integrator for bounded local implementation scenarios=ADT-01,ADT-02,ADT-03,ADT-04,ADT-05,ADT-06,ADT-07,ADT-08",
+      "planRevision": 1,
+      "supersedes": null
+    },
+    "contract-adoption-multi-profile-service-7870d11c": {
+      "id": "contract-adoption-multi-profile-service-7870d11c",
+      "summary": "ADOPTED-CONTRACT path=.kbd-orchestrator/phases/multi-profile-service/adopted-contract.json sha256=7870d11ccc242ecd34614f59d1f572731deba779a82951ffb2b3f561203da8ee planRevision=1 adoptionSource=Owner explicitly requested KBD planning followed by agent-team execution for multi-profile Axum HTTP MCP, React 19, remote SurrealDB 3.3.0 and optional integrations in delegated transcript 2026-10-26. owner=Owner scope; Codex integrator for bounded local implementation scenarios=ADT-01,ADT-02,ADT-03,ADT-04,ADT-05,ADT-06,ADT-07,ADT-08",
+      "planRevision": 1,
+      "supersedes": "contract-adoption-multi-profile-service-4b2d1beb"
+    },
+    "kbd-init-1-13-1-canonical-cutover": {
+      "id": "kbd-init-1-13-1-canonical-cutover",
+      "summary": "Migrated all six phase ledgers to canonical runtime from preserved source records: twenty changes DONE and Change Q BLOCKED on Travis review. Old stage flags remain in preserved phase documents and migration backup. Historical checklists converted to current schema-1 native tasks without inventing completion; twelve completed changes have stale unchecked boxes, which must not be registered as new runtime work or reopen implementation. Use typed commands only; no legacy/shadow writers. Skill pack 1.13.1, init 1.1.0, orchestrator 2.0.0; runtime 1.11.3 uses registered platform-data journal storage. OpenSpec 1.15.0 refresh verified latest and changed no authored paths.",
+      "planRevision": 1,
+      "supersedes": null
+    }
+  },
+  "blockers": {
+    "bottleneck-c8e3103240689450bfd136a17d1a781f7871401705d56ccb88cdb9f41f3c0e92": {
+      "id": "bottleneck-c8e3103240689450bfd136a17d1a781f7871401705d56ccb88cdb9f41f3c0e92",
+      "summary": "Task After boundary multi-profile-service/2 blocked: 11 compatibility projection(s) differ from canonical revision 41",
+      "resolved": true,
+      "resolution": "boundary multi-profile-service/2 passed at source revision 43"
+    },
+    "travis-worked-example-review": {
+      "id": "travis-worked-example-review",
+      "summary": "Change Q remains blocked on Travis review of the Tier 2 and Tier 3 worked examples; metadata migration does not supply that verdict.",
+      "resolved": false,
+      "resolution": null
+    }
+  },
+  "latestBoundaryReceipts": {
+    "change:multi-profile-service": {
+      "id": "bd555a4499238c076f3afbf1f7ee4cda124ae709cd5cee7652c1335ebdfd9862",
+      "boundary": "change",
+      "edge": "after",
+      "subject": "multi-profile-service",
+      "phaseId": "multi-profile-service",
+      "changeId": "multi-profile-service",
+      "taskId": null,
+      "sourceRevision": 57,
+      "position": "multi-profile-service › multi-profile-service",
+      "exactSignal": "Completed change 1 out of 1: Multi-profile evidence administration vertical slice",
+      "outcome": "pass",
+      "findings": [],
+      "repairedProjections": [],
+      "observedAt": "2026-10-26T12:38:50.665657Z"
+    },
+    "task:multi-profile-service/1": {
+      "id": "49fa204cc8ab2f85fd6049723e4b25ee8c99c260c4507f6a7acc99cac7c9d468",
+      "boundary": "task",
+      "edge": "after",
+      "subject": "multi-profile-service/1",
+      "phaseId": "multi-profile-service",
+      "changeId": "multi-profile-service",
+      "taskId": "1",
+      "sourceRevision": 25,
+      "position": "multi-profile-service › multi-profile-service › 1",
+      "exactSignal": "Completed task 1 out of 8: 1.1 Freeze reviewed service and evidence contracts, source-backed architecture and adopted acceptance scenarios; verify OpenSpec validation and KBD readiness.",
+      "outcome": "pass",
+      "findings": [],
+      "repairedProjections": [],
+      "observedAt": "2026-10-26T11:41:05.874179Z"
+    },
+    "task:multi-profile-service/2": {
+      "id": "72aef7964cc593b3f0c1593d95f6bd6604e166bdf1200fab151b111f004ff5b2",
+      "boundary": "task",
+      "edge": "after",
+      "subject": "multi-profile-service/2",
+      "phaseId": "multi-profile-service",
+      "changeId": "multi-profile-service",
+      "taskId": "2",
+      "sourceRevision": 43,
+      "position": "multi-profile-service › multi-profile-service › 2",
+      "exactSignal": "Completed task 2 out of 8: 2.1 Implement durable scoped profile/evidence/jobs with reviewed spans, revocation and version fences, plus synthetic integration cases and API documentation; verify through ADT-01 to ADT-04 and ADT-08 at the boundary.",
+      "outcome": "pass",
+      "findings": [],
+      "repairedProjections": [],
+      "observedAt": "2026-10-26T12:33:47.510789Z"
+    },
+    "task:multi-profile-service/3": {
+      "id": "5e34f3aa38b1cd973c09957603ecc8e3339c5790b13f9faa46fdd14b1eb47353",
+      "boundary": "task",
+      "edge": "after",
+      "subject": "multi-profile-service/3",
+      "phaseId": "multi-profile-service",
+      "changeId": "multi-profile-service",
+      "taskId": "3",
+      "sourceRevision": 46,
+      "position": "multi-profile-service › multi-profile-service › 3",
+      "exactSignal": "Completed task 3 out of 8: 2.2 Implement Axum REST and HTTP-only MCP with authenticated persistent session/event recovery and metadata-only replay, plus protocol integration tests and revision matrix; verify ADT-01, ADT-04 and ADT-05 at the boundary.",
+      "outcome": "pass",
+      "findings": [],
+      "repairedProjections": [],
+      "observedAt": "2026-10-26T12:33:48.884838Z"
+    },
+    "task:multi-profile-service/4": {
+      "id": "3b3154747e9912c3664305ab9240c983fd620f1cc7f8ab74999fa2e85d02c417",
+      "boundary": "task",
+      "edge": "after",
+      "subject": "multi-profile-service/4",
+      "phaseId": "multi-profile-service",
+      "changeId": "multi-profile-service",
+      "taskId": "4",
+      "sourceRevision": 48,
+      "position": "multi-profile-service › multi-profile-service › 4",
+      "exactSignal": "Completed task 4 out of 8: 2.3 Implement React 19 administration and its browser acceptance scenarios, accessibility states and surface brief; verify the real server flow in ADT-06 at the boundary.",
+      "outcome": "pass",
+      "findings": [],
+      "repairedProjections": [],
+      "observedAt": "2026-10-26T12:33:49.813663Z"
+    },
+    "task:multi-profile-service/5": {
+      "id": "c76bf9cc7c4c8ef5f080b15fec1eea83b9d23fe0c2e3419c545b0b69a3d7a699",
+      "boundary": "task",
+      "edge": "after",
+      "subject": "multi-profile-service/5",
+      "phaseId": "multi-profile-service",
+      "changeId": "multi-profile-service",
+      "taskId": "5",
+      "sourceRevision": 50,
+      "position": "multi-profile-service › multi-profile-service › 5",
+      "exactSignal": "Completed task 5 out of 8: 2.4 Implement explicit optional UAR/remote-memory/EdgeQuake adapter contracts, configuration validation and capability receipts with tests/docs; verify local ADT-07 and preserve remote compatibility as NOT RUN.",
+      "outcome": "pass",
+      "findings": [],
+      "repairedProjections": [],
+      "observedAt": "2026-10-26T12:33:50.733437Z"
+    },
+    "task:multi-profile-service/6": {
+      "id": "4456be13d82d0203bcfc6e16cee102addb13671669129afb3b792ec1912847c3",
+      "boundary": "task",
+      "edge": "after",
+      "subject": "multi-profile-service/6",
+      "phaseId": "multi-profile-service",
+      "changeId": "multi-profile-service",
+      "taskId": "6",
+      "sourceRevision": 52,
+      "position": "multi-profile-service › multi-profile-service › 6",
+      "exactSignal": "Completed task 6 out of 8: 2.5 Update portable multi-profile onboarding, authorized source/team handoffs, span eligibility and held-out evaluation guidance with synthetic worked scenarios; verify ADT-08 and distributable source consistency at the boundary.",
+      "outcome": "pass",
+      "findings": [],
+      "repairedProjections": [],
+      "observedAt": "2026-10-26T12:33:51.758656Z"
+    },
+    "task:multi-profile-service/7": {
+      "id": "32c32a91abda56277e167c563d796206fb3a650cd9c3d6e00e23bb96aa5ec0f9",
+      "boundary": "task",
+      "edge": "after",
+      "subject": "multi-profile-service/7",
+      "phaseId": "multi-profile-service",
+      "changeId": "multi-profile-service",
+      "taskId": "7",
+      "sourceRevision": 54,
+      "position": "multi-profile-service › multi-profile-service › 7",
+      "exactSignal": "Completed task 7 out of 8: 3.1 Integrate manifests, shared contracts, static admin assets, configuration examples and a portable acceptance entrypoint; verify all planned production files form one usable service before boundary execution.",
+      "outcome": "pass",
+      "findings": [],
+      "repairedProjections": [],
+      "observedAt": "2026-10-26T12:33:52.698203Z"
+    },
+    "task:multi-profile-service/8": {
+      "id": "a89966ffeb88945a4a551f31d945d92ba853e6f9582357b54cf6e8189ba60959",
+      "boundary": "task",
+      "edge": "after",
+      "subject": "multi-profile-service/8",
+      "phaseId": "multi-profile-service",
+      "changeId": "multi-profile-service",
+      "taskId": "8",
+      "sourceRevision": 56,
+      "position": "multi-profile-service › multi-profile-service › 8",
+      "exactSignal": "Completed task 8 out of 8: 3.2 Run the consolidated production-path acceptance and independent security/evaluation/UI review; record observed results, bounded corrections, remaining external gates and KBD reflection.",
+      "outcome": "pass",
+      "findings": [],
+      "repairedProjections": [],
+      "observedAt": "2026-10-26T12:33:53.696728Z"
+    }
+  },
+  "claims": {},
+  "submodulePins": {},
+  "replicaView": {
+    "replicaId": "464b5e51-b329-43fd-93b7-ba899d827cd0",
+    "localHead": "9b1c86d1381aa57f86e4765bbebdba9f8b38ce89",
+    "activePathStatus": "current",
+    "submodules": {}
+  },
+  "conflicts": {},
+  "devices": {
+    "ed25519:2c27c749aebaedf4ffa5dfe5b5021f360eb1356153f34a2f490883cfa7c32349": {
+      "deviceId": "unknown-device",
+      "keyId": "ed25519:2c27c749aebaedf4ffa5dfe5b5021f360eb1356153f34a2f490883cfa7c32349",
+      "publicKey": "871iU0Bs/8a3DP+tqTdJ4mW+QH5tyT7Qu8BA7zzadzc=",
+      "status": "active",
+      "enrolledAtRevision": 1,
+      "revokedAtRevision": null
+    }
+  },
+  "operatorKeyIds": [
+    "ed25519:2c27c749aebaedf4ffa5dfe5b5021f360eb1356153f34a2f490883cfa7c32349"
+  ],
+  "commandRevisions": {
+    "029ebae8-5f34-4d5d-a91a-0c886bbbcf1c": 37,
+    "03c6feaa-baa7-4167-a9ed-0a5614eebdd1": 53,
+    "0d4cfb7b-0ba1-449b-932a-a2e82d44e9b8": 47,
+    "0f22b8d5-4ebf-4584-908f-013746db2724": 23,
+    "16d96d73-6d5f-483c-b3c2-ae4f1a792223": 33,
+    "1a6c392a-a4be-4ddd-8db2-5d96edf44d9e": 31,
+    "2f794ea7-2fa3-4d27-818f-aa76d3af9250": 26,
+    "4929d607-a608-4184-b4b6-406a1aa6b309": 39,
+    "5cd41fcd-fa45-41f4-946a-5b083f196362": 57,
+    "600802ff-93b8-43ee-8922-42a33388364a": 44,
+    "65de45a5-6fc1-432f-9942-0aa2113f3d12": 1,
+    "7f7f6bc8-1ab7-440b-8532-b06c14a40fe3": 27,
+    "8adab3dd-ebd6-4c69-b730-1d132e564afe": 58,
+    "a5f9f6e2-d43b-479a-a021-c0f056e4d7a4": 42,
+    "adt-assess-complete-20261026": 8,
+    "adt-budget-estimate-revision-20261026": 41,
+    "adt-execute-complete-20261026": 59,
+    "adt-execute-enter-20261026": 21,
+    "adt-multi-profile-assess-enter-20261026": 7,
+    "adt-multi-profile-phase-activate-20261026": 6,
+    "adt-multi-profile-phase-create-20261026": 5,
+    "adt-plan-complete-20261026": 20,
+    "adt-plan-enter-20261026": 9,
+    "adt-reflect-enter-20261026": 60,
+    "adt-service-change-register-20261026": 10,
+    "adt-service-task-1-register-20261026": 11,
+    "adt-service-task-2-register-20261026": 12,
+    "adt-service-task-3-register-20261026": 13,
+    "adt-service-task-4-register-20261026": 14,
+    "adt-service-task-5-register-20261026": 15,
+    "adt-service-task-6-register-20261026": 16,
+    "adt-service-task-7-register-20261026": 17,
+    "adt-service-task-8-register-20261026": 18,
+    "adt-task1-complete-20261026": 25,
+    "adt-task1-in-progress-20261026": 24,
+    "adt-task2-start-20261026": 28,
+    "adt-task2-verified-complete-20261026": 43,
+    "adt-task3-start-20261026": 30,
+    "adt-task3-verified-complete-20261026": 46,
+    "adt-task4-start-20261026": 32,
+    "adt-task4-verified-complete-20261026": 48,
+    "adt-task5-start-20261026": 34,
+    "adt-task5-verified-complete-20261026": 50,
+    "adt-task6-start-20261026": 36,
+    "adt-task6-verified-complete-20261026": 52,
+    "adt-task7-start-20261026": 38,
+    "adt-task7-verified-complete-20261026": 54,
+    "adt-task8-start-20261026": 40,
+    "adt-task8-verified-complete-20261026": 56,
+    "c3aaf15c-dfe7-4167-84a4-b326ac64c399": 49,
+    "cc983017-a3c7-4a89-be24-f50923a03f2f": 22,
+    "contract-adopt-multi-profile-service-4b2d1beb": 19,
+    "d0ece374-8639-4c2f-aa08-c8872c3be7e0": 35,
+    "e75dd352-5d05-42a6-a5cf-d978f20b4101": 51,
+    "eadec304-6089-49f7-ad19-449a3a8d9524": 29,
+    "f4179240-e59c-473b-96f7-082c53a63c03": 45,
+    "f8f388e5-9853-4600-9983-c644d5857f7a": 55,
+    "kbd-init-1-13-1-canonical-cutover": 4,
+    "kbd-init-1-13-1-travis-review": 3,
+    "legacy-import-v2-phase-3b-substrate-hardening-20261026T085321Z": 2
+  }
+}'
++ '[' -f /private/tmp/adt-multi-profile-service/.kbd-orchestrator/phases/multi-profile-service/boundary-results.json ']'
++ jq empty /private/tmp/adt-multi-profile-service/.kbd-orchestrator/phases/multi-profile-service/boundary-results.json
+++ jq -r '.phase // empty' /private/tmp/adt-multi-profile-service/.kbd-orchestrator/phases/multi-profile-service/boundary-results.json
++ EV_PHASE=multi-profile-service
++ '[' multi-profile-service = multi-profile-service ']'
+++ jq -r '.runId // empty' /private/tmp/adt-multi-profile-service/.kbd-orchestrator/phases/multi-profile-service/boundary-results.json
++ EV_RUN=phase-3b-substrate-hardening-20261026T085321Z
+++ jq -r '.runId // empty'
+++ printf %s '{
+  "schemaVersion": "2",
+  "projectId": "fc7e5931-e8c0-49de-9cd6-5a491afe5fe7",
+  "runId": "phase-3b-substrate-hardening-20261026T085321Z",
+  "revision": 60,
+  "frontier": {
+    "464b5e51-b329-43fd-93b7-ba899d827cd0": 56,
+    "f480dc0e-b72c-4dda-88fc-06aeedbfa3f8": 4
+  },
+  "replicaHeads": {
+    "464b5e51-b329-43fd-93b7-ba899d827cd0": {
+      "eventId": "a370f880-16d3-466a-8810-bf16dfa7a1a4",
+      "integrityHash": "69bfee9c0e9c46c5932deff0fcdb4f6e62c0114fa6a4d848f88bd23887d34c89",
+      "lamport": 56
+    },
+    "f480dc0e-b72c-4dda-88fc-06aeedbfa3f8": {
+      "eventId": "dbc68f1c-f476-45a9-a328-0a10ee71b187",
+      "integrityHash": "f18c2816ce4b6661d76adbce342d66c9dac4af2f5ce9e18c4ed0bcd3f020115c",
+      "lamport": 4
+    }
+  },
+  "lastEventId": "a370f880-16d3-466a-8810-bf16dfa7a1a4",
+  "lastEventHash": "69bfee9c0e9c46c5932deff0fcdb4f6e62c0114fa6a4d848f88bd23887d34c89",
+  "lastEventAt": "2026-10-26T12:41:19.329698Z",
+  "phaseDefinitionOrder": [
+    "phase-1-distribution-compliance",
+    "phase-2-substrate-enrichment",
+    "phase-3-voice-validation",
+    "phase-3b-substrate-hardening",
+    "phase-4",
+    "phase-5",
+    "multi-profile-service"
+  ],
+  "lifecycle": "ready",
+  "planRevision": 1,
+  "checkpoint": null,
+  "exactNextWork": "Assess multi-profile HTTP service and onboarding against source APIs",
+  "activePath": {
+    "phasePath": [
+      "multi-profile-service"
+    ],
+    "phaseId": "multi-profile-service",
+    "stageId": "reflect",
+    "changeId": null,
+    "taskId": null,
+    "commit": "9b1c86d1381aa57f86e4765bbebdba9f8b38ce89"
+  },
+  "phases": {
+    "multi-profile-service": {
+      "id": "multi-profile-service",
+      "slug": "multi-profile-service",
+      "title": "Reusable multi-profile digital twin service",
+      "parentPhaseId": null,
+      "status": "pending",
+      "stages": {
+        "assess": {
+          "id": "assess",
+          "title": "Source and capability assessment",
+          "sequence": 0,
+          "status": "complete"
+        },
+        "execute": {
+          "id": "execute",
+          "title": "Execute local vertical slice",
+          "sequence": 3,
+          "status": "complete"
+        },
+        "plan": {
+          "id": "plan",
+          "title": "Reviewed finite implementation plan",
+          "sequence": 3,
+          "status": "complete"
+        },
+        "reflect": {
+          "id": "reflect",
+          "title": "Reflect on verified local vertical slice",
+          "sequence": 4,
+          "status": "in_progress"
+        }
+      },
+      "changes": {
+        "multi-profile-service": {
+          "id": "multi-profile-service",
+          "title": "Multi-profile evidence administration vertical slice",
+          "sequence": 0,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {
+            "1": {
+              "id": "1",
+              "title": "1.1 Freeze reviewed service and evidence contracts, source-backed architecture and adopted acceptance scenarios; verify OpenSpec validation and KBD readiness.",
+              "sequence": 0,
+              "status": "complete",
+              "summary": null
+            },
+            "2": {
+              "id": "2",
+              "title": "2.1 Implement durable scoped profile/evidence/jobs with reviewed spans, revocation and version fences, plus synthetic integration cases and API documentation; verify through ADT-01 to ADT-04 and ADT-08 at the boundary.",
+              "sequence": 1,
+              "status": "complete",
+              "summary": "Implemented and verified at local integration boundary; see phase verification.md and independent confirmation receipts."
+            },
+            "3": {
+              "id": "3",
+              "title": "2.2 Implement Axum REST and HTTP-only MCP with authenticated persistent session/event recovery and metadata-only replay, plus protocol integration tests and revision matrix; verify ADT-01, ADT-04 and ADT-05 at the boundary.",
+              "sequence": 2,
+              "status": "complete",
+              "summary": "Implemented and verified at local integration boundary; see phase verification.md and independent confirmation receipts."
+            },
+            "4": {
+              "id": "4",
+              "title": "2.3 Implement React 19 administration and its browser acceptance scenarios, accessibility states and surface brief; verify the real server flow in ADT-06 at the boundary.",
+              "sequence": 3,
+              "status": "complete",
+              "summary": "Implemented and verified at local integration boundary; see phase verification.md and independent confirmation receipts."
+            },
+            "5": {
+              "id": "5",
+              "title": "2.4 Implement explicit optional UAR/remote-memory/EdgeQuake adapter contracts, configuration validation and capability receipts with tests/docs; verify local ADT-07 and preserve remote compatibility as NOT RUN.",
+              "sequence": 4,
+              "status": "complete",
+              "summary": "Implemented and verified at local integration boundary; see phase verification.md and independent confirmation receipts."
+            },
+            "6": {
+              "id": "6",
+              "title": "2.5 Update portable multi-profile onboarding, authorized source/team handoffs, span eligibility and held-out evaluation guidance with synthetic worked scenarios; verify ADT-08 and distributable source consistency at the boundary.",
+              "sequence": 5,
+              "status": "complete",
+              "summary": "Implemented and verified at local integration boundary; see phase verification.md and independent confirmation receipts."
+            },
+            "7": {
+              "id": "7",
+              "title": "3.1 Integrate manifests, shared contracts, static admin assets, configuration examples and a portable acceptance entrypoint; verify all planned production files form one usable service before boundary execution.",
+              "sequence": 6,
+              "status": "complete",
+              "summary": "Implemented and verified at local integration boundary; see phase verification.md and independent confirmation receipts."
+            },
+            "8": {
+              "id": "8",
+              "title": "3.2 Run the consolidated production-path acceptance and independent security/evaluation/UI review; record observed results, bounded corrections, remaining external gates and KBD reflection.",
+              "sequence": 7,
+              "status": "complete",
+              "summary": "Implemented and verified at local integration boundary; see phase verification.md and independent confirmation receipts."
+            }
+          }
+        }
+      },
+      "legacyReadOnly": false
+    },
+    "phase-1-distribution-compliance": {
+      "id": "phase-1-distribution-compliance",
+      "slug": "phase-1-distribution-compliance",
+      "title": "phase-1-distribution-compliance",
+      "parentPhaseId": null,
+      "status": "complete",
+      "stages": {},
+      "changes": {
+        "change-A-spec-compliance": {
+          "id": "change-A-spec-compliance",
+          "title": "change-A-spec-compliance",
+          "sequence": 0,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-B-plugin-packaging": {
+          "id": "change-B-plugin-packaging",
+          "title": "change-B-plugin-packaging",
+          "sequence": 1,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-C-registration-docs": {
+          "id": "change-C-registration-docs",
+          "title": "change-C-registration-docs",
+          "sequence": 2,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-D-communication-scope": {
+          "id": "change-D-communication-scope",
+          "title": "change-D-communication-scope",
+          "sequence": 3,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        }
+      },
+      "legacyReadOnly": false
+    },
+    "phase-2-substrate-enrichment": {
+      "id": "phase-2-substrate-enrichment",
+      "slug": "phase-2-substrate-enrichment",
+      "title": "phase-2-substrate-enrichment",
+      "parentPhaseId": null,
+      "status": "complete",
+      "stages": {},
+      "changes": {
+        "change-E-release-cut": {
+          "id": "change-E-release-cut",
+          "title": "change-E-release-cut",
+          "sequence": 0,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-F-substrate-extension": {
+          "id": "change-F-substrate-extension",
+          "title": "change-F-substrate-extension",
+          "sequence": 1,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-G-tier2-worked-example": {
+          "id": "change-G-tier2-worked-example",
+          "title": "change-G-tier2-worked-example",
+          "sequence": 2,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-H-tier3-worked-example": {
+          "id": "change-H-tier3-worked-example",
+          "title": "change-H-tier3-worked-example",
+          "sequence": 3,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        }
+      },
+      "legacyReadOnly": false
+    },
+    "phase-3-voice-validation": {
+      "id": "phase-3-voice-validation",
+      "slug": "phase-3-voice-validation",
+      "title": "phase-3-voice-validation",
+      "parentPhaseId": null,
+      "status": "complete",
+      "stages": {},
+      "changes": {
+        "change-I-agentskills-submission": {
+          "id": "change-I-agentskills-submission",
+          "title": "change-I-agentskills-submission",
+          "sequence": 0,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-J-tier1-format-demo": {
+          "id": "change-J-tier1-format-demo",
+          "title": "change-J-tier1-format-demo",
+          "sequence": 1,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-K-readme-polish": {
+          "id": "change-K-readme-polish",
+          "title": "change-K-readme-polish",
+          "sequence": 2,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        }
+      },
+      "legacyReadOnly": false
+    },
+    "phase-3b-substrate-hardening": {
+      "id": "phase-3b-substrate-hardening",
+      "slug": "phase-3b-substrate-hardening",
+      "title": "phase-3b-substrate-hardening",
+      "parentPhaseId": null,
+      "status": "blocked",
+      "stages": {},
+      "changes": {
+        "change-N-correspondence-re-extraction": {
+          "id": "change-N-correspondence-re-extraction",
+          "title": "change-N-correspondence-re-extraction",
+          "sequence": 0,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-O-ultra-short-re-extraction": {
+          "id": "change-O-ultra-short-re-extraction",
+          "title": "change-O-ultra-short-re-extraction",
+          "sequence": 1,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-P-spoken-re-extraction": {
+          "id": "change-P-spoken-re-extraction",
+          "title": "change-P-spoken-re-extraction",
+          "sequence": 2,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-Q-worked-example-review-and-corrections": {
+          "id": "change-Q-worked-example-review-and-corrections",
+          "title": "change-Q-worked-example-review-and-corrections",
+          "sequence": 3,
+          "status": "blocked",
+          "implementationStatus": "blocked",
+          "tasks": {}
+        }
+      },
+      "legacyReadOnly": false
+    },
+    "phase-4": {
+      "id": "phase-4",
+      "slug": "phase-4",
+      "title": "phase-4",
+      "parentPhaseId": null,
+      "status": "complete",
+      "stages": {},
+      "changes": {
+        "change-L-effortful-heuristic-enforcement": {
+          "id": "change-L-effortful-heuristic-enforcement",
+          "title": "change-L-effortful-heuristic-enforcement",
+          "sequence": 0,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-M-shadow-pattern-detector": {
+          "id": "change-M-shadow-pattern-detector",
+          "title": "change-M-shadow-pattern-detector",
+          "sequence": 1,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        }
+      },
+      "legacyReadOnly": false
+    },
+    "phase-5": {
+      "id": "phase-5",
+      "slug": "phase-5",
+      "title": "phase-5",
+      "parentPhaseId": null,
+      "status": "complete",
+      "stages": {},
+      "changes": {
+        "change-R-effortful-heuristic-classification-in-voice-extraction-process": {
+          "id": "change-R-effortful-heuristic-classification-in-voice-extraction-process",
+          "title": "change-R-effortful-heuristic-classification-in-voice-extraction-process",
+          "sequence": 0,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-S-retest-cadence-protocol-in-voice-extraction-process": {
+          "id": "change-S-retest-cadence-protocol-in-voice-extraction-process",
+          "title": "change-S-retest-cadence-protocol-in-voice-extraction-process",
+          "sequence": 1,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-T-shadow-pattern-detector-reference-file": {
+          "id": "change-T-shadow-pattern-detector-reference-file",
+          "title": "change-T-shadow-pattern-detector-reference-file",
+          "sequence": 2,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-U-generic-pattern-framing-in-skill-md": {
+          "id": "change-U-generic-pattern-framing-in-skill-md",
+          "title": "change-U-generic-pattern-framing-in-skill-md",
+          "sequence": 3,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        }
+      },
+      "legacyReadOnly": false
+    }
+  },
+  "completion": {
+    "implementation": {
+      "completed": 21,
+      "total": 22,
+      "status": "blocked",
+      "summary": null,
+      "blockers": []
+    },
+    "evidence": {
+      "completed": 0,
+      "total": 0,
+      "status": "pending",
+      "summary": null,
+      "blockers": []
+    },
+    "certification": {
+      "completed": 0,
+      "total": 0,
+      "status": "pending",
+      "summary": null,
+      "blockers": []
+    },
+    "publication": {
+      "completed": 0,
+      "total": 0,
+      "status": "pending",
+      "summary": null,
+      "blockers": []
+    }
+  },
+  "decisions": {
+    "contract-adoption-multi-profile-service-4b2d1beb": {
+      "id": "contract-adoption-multi-profile-service-4b2d1beb",
+      "summary": "ADOPTED-CONTRACT path=.kbd-orchestrator/phases/multi-profile-service/adopted-contract.json sha256=4b2d1beb27c447ed2e81e782bf016630076f4c9c01839fc09308fc8a64939ff2 planRevision=1 adoptionSource=Owner explicitly requested KBD planning followed by agent-team execution for multi-profile Axum HTTP MCP, React 19, remote SurrealDB 3.3.0 and optional integrations in delegated transcript 2026-10-26. owner=Owner scope; Codex integrator for bounded local implementation scenarios=ADT-01,ADT-02,ADT-03,ADT-04,ADT-05,ADT-06,ADT-07,ADT-08",
+      "planRevision": 1,
+      "supersedes": null
+    },
+    "contract-adoption-multi-profile-service-7870d11c": {
+      "id": "contract-adoption-multi-profile-service-7870d11c",
+      "summary": "ADOPTED-CONTRACT path=.kbd-orchestrator/phases/multi-profile-service/adopted-contract.json sha256=7870d11ccc242ecd34614f59d1f572731deba779a82951ffb2b3f561203da8ee planRevision=1 adoptionSource=Owner explicitly requested KBD planning followed by agent-team execution for multi-profile Axum HTTP MCP, React 19, remote SurrealDB 3.3.0 and optional integrations in delegated transcript 2026-10-26. owner=Owner scope; Codex integrator for bounded local implementation scenarios=ADT-01,ADT-02,ADT-03,ADT-04,ADT-05,ADT-06,ADT-07,ADT-08",
+      "planRevision": 1,
+      "supersedes": "contract-adoption-multi-profile-service-4b2d1beb"
+    },
+    "kbd-init-1-13-1-canonical-cutover": {
+      "id": "kbd-init-1-13-1-canonical-cutover",
+      "summary": "Migrated all six phase ledgers to canonical runtime from preserved source records: twenty changes DONE and Change Q BLOCKED on Travis review. Old stage flags remain in preserved phase documents and migration backup. Historical checklists converted to current schema-1 native tasks without inventing completion; twelve completed changes have stale unchecked boxes, which must not be registered as new runtime work or reopen implementation. Use typed commands only; no legacy/shadow writers. Skill pack 1.13.1, init 1.1.0, orchestrator 2.0.0; runtime 1.11.3 uses registered platform-data journal storage. OpenSpec 1.15.0 refresh verified latest and changed no authored paths.",
+      "planRevision": 1,
+      "supersedes": null
+    }
+  },
+  "blockers": {
+    "bottleneck-c8e3103240689450bfd136a17d1a781f7871401705d56ccb88cdb9f41f3c0e92": {
+      "id": "bottleneck-c8e3103240689450bfd136a17d1a781f7871401705d56ccb88cdb9f41f3c0e92",
+      "summary": "Task After boundary multi-profile-service/2 blocked: 11 compatibility projection(s) differ from canonical revision 41",
+      "resolved": true,
+      "resolution": "boundary multi-profile-service/2 passed at source revision 43"
+    },
+    "travis-worked-example-review": {
+      "id": "travis-worked-example-review",
+      "summary": "Change Q remains blocked on Travis review of the Tier 2 and Tier 3 worked examples; metadata migration does not supply that verdict.",
+      "resolved": false,
+      "resolution": null
+    }
+  },
+  "latestBoundaryReceipts": {
+    "change:multi-profile-service": {
+      "id": "bd555a4499238c076f3afbf1f7ee4cda124ae709cd5cee7652c1335ebdfd9862",
+      "boundary": "change",
+      "edge": "after",
+      "subject": "multi-profile-service",
+      "phaseId": "multi-profile-service",
+      "changeId": "multi-profile-service",
+      "taskId": null,
+      "sourceRevision": 57,
+      "position": "multi-profile-service › multi-profile-service",
+      "exactSignal": "Completed change 1 out of 1: Multi-profile evidence administration vertical slice",
+      "outcome": "pass",
+      "findings": [],
+      "repairedProjections": [],
+      "observedAt": "2026-10-26T12:38:50.665657Z"
+    },
+    "task:multi-profile-service/1": {
+      "id": "49fa204cc8ab2f85fd6049723e4b25ee8c99c260c4507f6a7acc99cac7c9d468",
+      "boundary": "task",
+      "edge": "after",
+      "subject": "multi-profile-service/1",
+      "phaseId": "multi-profile-service",
+      "changeId": "multi-profile-service",
+      "taskId": "1",
+      "sourceRevision": 25,
+      "position": "multi-profile-service › multi-profile-service › 1",
+      "exactSignal": "Completed task 1 out of 8: 1.1 Freeze reviewed service and evidence contracts, source-backed architecture and adopted acceptance scenarios; verify OpenSpec validation and KBD readiness.",
+      "outcome": "pass",
+      "findings": [],
+      "repairedProjections": [],
+      "observedAt": "2026-10-26T11:41:05.874179Z"
+    },
+    "task:multi-profile-service/2": {
+      "id": "72aef7964cc593b3f0c1593d95f6bd6604e166bdf1200fab151b111f004ff5b2",
+      "boundary": "task",
+      "edge": "after",
+      "subject": "multi-profile-service/2",
+      "phaseId": "multi-profile-service",
+      "changeId": "multi-profile-service",
+      "taskId": "2",
+      "sourceRevision": 43,
+      "position": "multi-profile-service › multi-profile-service › 2",
+      "exactSignal": "Completed task 2 out of 8: 2.1 Implement durable scoped profile/evidence/jobs with reviewed spans, revocation and version fences, plus synthetic integration cases and API documentation; verify through ADT-01 to ADT-04 and ADT-08 at the boundary.",
+      "outcome": "pass",
+      "findings": [],
+      "repairedProjections": [],
+      "observedAt": "2026-10-26T12:33:47.510789Z"
+    },
+    "task:multi-profile-service/3": {
+      "id": "5e34f3aa38b1cd973c09957603ecc8e3339c5790b13f9faa46fdd14b1eb47353",
+      "boundary": "task",
+      "edge": "after",
+      "subject": "multi-profile-service/3",
+      "phaseId": "multi-profile-service",
+      "changeId": "multi-profile-service",
+      "taskId": "3",
+      "sourceRevision": 46,
+      "position": "multi-profile-service › multi-profile-service › 3",
+      "exactSignal": "Completed task 3 out of 8: 2.2 Implement Axum REST and HTTP-only MCP with authenticated persistent session/event recovery and metadata-only replay, plus protocol integration tests and revision matrix; verify ADT-01, ADT-04 and ADT-05 at the boundary.",
+      "outcome": "pass",
+      "findings": [],
+      "repairedProjections": [],
+      "observedAt": "2026-10-26T12:33:48.884838Z"
+    },
+    "task:multi-profile-service/4": {
+      "id": "3b3154747e9912c3664305ab9240c983fd620f1cc7f8ab74999fa2e85d02c417",
+      "boundary": "task",
+      "edge": "after",
+      "subject": "multi-profile-service/4",
+      "phaseId": "multi-profile-service",
+      "changeId": "multi-profile-service",
+      "taskId": "4",
+      "sourceRevision": 48,
+      "position": "multi-profile-service › multi-profile-service › 4",
+      "exactSignal": "Completed task 4 out of 8: 2.3 Implement React 19 administration and its browser acceptance scenarios, accessibility states and surface brief; verify the real server flow in ADT-06 at the boundary.",
+      "outcome": "pass",
+      "findings": [],
+      "repairedProjections": [],
+      "observedAt": "2026-10-26T12:33:49.813663Z"
+    },
+    "task:multi-profile-service/5": {
+      "id": "c76bf9cc7c4c8ef5f080b15fec1eea83b9d23fe0c2e3419c545b0b69a3d7a699",
+      "boundary": "task",
+      "edge": "after",
+      "subject": "multi-profile-service/5",
+      "phaseId": "multi-profile-service",
+      "changeId": "multi-profile-service",
+      "taskId": "5",
+      "sourceRevision": 50,
+      "position": "multi-profile-service › multi-profile-service › 5",
+      "exactSignal": "Completed task 5 out of 8: 2.4 Implement explicit optional UAR/remote-memory/EdgeQuake adapter contracts, configuration validation and capability receipts with tests/docs; verify local ADT-07 and preserve remote compatibility as NOT RUN.",
+      "outcome": "pass",
+      "findings": [],
+      "repairedProjections": [],
+      "observedAt": "2026-10-26T12:33:50.733437Z"
+    },
+    "task:multi-profile-service/6": {
+      "id": "4456be13d82d0203bcfc6e16cee102addb13671669129afb3b792ec1912847c3",
+      "boundary": "task",
+      "edge": "after",
+      "subject": "multi-profile-service/6",
+      "phaseId": "multi-profile-service",
+      "changeId": "multi-profile-service",
+      "taskId": "6",
+      "sourceRevision": 52,
+      "position": "multi-profile-service › multi-profile-service › 6",
+      "exactSignal": "Completed task 6 out of 8: 2.5 Update portable multi-profile onboarding, authorized source/team handoffs, span eligibility and held-out evaluation guidance with synthetic worked scenarios; verify ADT-08 and distributable source consistency at the boundary.",
+      "outcome": "pass",
+      "findings": [],
+      "repairedProjections": [],
+      "observedAt": "2026-10-26T12:33:51.758656Z"
+    },
+    "task:multi-profile-service/7": {
+      "id": "32c32a91abda56277e167c563d796206fb3a650cd9c3d6e00e23bb96aa5ec0f9",
+      "boundary": "task",
+      "edge": "after",
+      "subject": "multi-profile-service/7",
+      "phaseId": "multi-profile-service",
+      "changeId": "multi-profile-service",
+      "taskId": "7",
+      "sourceRevision": 54,
+      "position": "multi-profile-service › multi-profile-service › 7",
+      "exactSignal": "Completed task 7 out of 8: 3.1 Integrate manifests, shared contracts, static admin assets, configuration examples and a portable acceptance entrypoint; verify all planned production files form one usable service before boundary execution.",
+      "outcome": "pass",
+      "findings": [],
+      "repairedProjections": [],
+      "observedAt": "2026-10-26T12:33:52.698203Z"
+    },
+    "task:multi-profile-service/8": {
+      "id": "a89966ffeb88945a4a551f31d945d92ba853e6f9582357b54cf6e8189ba60959",
+      "boundary": "task",
+      "edge": "after",
+      "subject": "multi-profile-service/8",
+      "phaseId": "multi-profile-service",
+      "changeId": "multi-profile-service",
+      "taskId": "8",
+      "sourceRevision": 56,
+      "position": "multi-profile-service › multi-profile-service › 8",
+      "exactSignal": "Completed task 8 out of 8: 3.2 Run the consolidated production-path acceptance and independent security/evaluation/UI review; record observed results, bounded corrections, remaining external gates and KBD reflection.",
+      "outcome": "pass",
+      "findings": [],
+      "repairedProjections": [],
+      "observedAt": "2026-10-26T12:33:53.696728Z"
+    }
+  },
+  "claims": {},
+  "submodulePins": {},
+  "replicaView": {
+    "replicaId": "464b5e51-b329-43fd-93b7-ba899d827cd0",
+    "localHead": "9b1c86d1381aa57f86e4765bbebdba9f8b38ce89",
+    "activePathStatus": "current",
+    "submodules": {}
+  },
+  "conflicts": {},
+  "devices": {
+    "ed25519:2c27c749aebaedf4ffa5dfe5b5021f360eb1356153f34a2f490883cfa7c32349": {
+      "deviceId": "unknown-device",
+      "keyId": "ed25519:2c27c749aebaedf4ffa5dfe5b5021f360eb1356153f34a2f490883cfa7c32349",
+      "publicKey": "871iU0Bs/8a3DP+tqTdJ4mW+QH5tyT7Qu8BA7zzadzc=",
+      "status": "active",
+      "enrolledAtRevision": 1,
+      "revokedAtRevision": null
+    }
+  },
+  "operatorKeyIds": [
+    "ed25519:2c27c749aebaedf4ffa5dfe5b5021f360eb1356153f34a2f490883cfa7c32349"
+  ],
+  "commandRevisions": {
+    "029ebae8-5f34-4d5d-a91a-0c886bbbcf1c": 37,
+    "03c6feaa-baa7-4167-a9ed-0a5614eebdd1": 53,
+    "0d4cfb7b-0ba1-449b-932a-a2e82d44e9b8": 47,
+    "0f22b8d5-4ebf-4584-908f-013746db2724": 23,
+    "16d96d73-6d5f-483c-b3c2-ae4f1a792223": 33,
+    "1a6c392a-a4be-4ddd-8db2-5d96edf44d9e": 31,
+    "2f794ea7-2fa3-4d27-818f-aa76d3af9250": 26,
+    "4929d607-a608-4184-b4b6-406a1aa6b309": 39,
+    "5cd41fcd-fa45-41f4-946a-5b083f196362": 57,
+    "600802ff-93b8-43ee-8922-42a33388364a": 44,
+    "65de45a5-6fc1-432f-9942-0aa2113f3d12": 1,
+    "7f7f6bc8-1ab7-440b-8532-b06c14a40fe3": 27,
+    "8adab3dd-ebd6-4c69-b730-1d132e564afe": 58,
+    "a5f9f6e2-d43b-479a-a021-c0f056e4d7a4": 42,
+    "adt-assess-complete-20261026": 8,
+    "adt-budget-estimate-revision-20261026": 41,
+    "adt-execute-complete-20261026": 59,
+    "adt-execute-enter-20261026": 21,
+    "adt-multi-profile-assess-enter-20261026": 7,
+    "adt-multi-profile-phase-activate-20261026": 6,
+    "adt-multi-profile-phase-create-20261026": 5,
+    "adt-plan-complete-20261026": 20,
+    "adt-plan-enter-20261026": 9,
+    "adt-reflect-enter-20261026": 60,
+    "adt-service-change-register-20261026": 10,
+    "adt-service-task-1-register-20261026": 11,
+    "adt-service-task-2-register-20261026": 12,
+    "adt-service-task-3-register-20261026": 13,
+    "adt-service-task-4-register-20261026": 14,
+    "adt-service-task-5-register-20261026": 15,
+    "adt-service-task-6-register-20261026": 16,
+    "adt-service-task-7-register-20261026": 17,
+    "adt-service-task-8-register-20261026": 18,
+    "adt-task1-complete-20261026": 25,
+    "adt-task1-in-progress-20261026": 24,
+    "adt-task2-start-20261026": 28,
+    "adt-task2-verified-complete-20261026": 43,
+    "adt-task3-start-20261026": 30,
+    "adt-task3-verified-complete-20261026": 46,
+    "adt-task4-start-20261026": 32,
+    "adt-task4-verified-complete-20261026": 48,
+    "adt-task5-start-20261026": 34,
+    "adt-task5-verified-complete-20261026": 50,
+    "adt-task6-start-20261026": 36,
+    "adt-task6-verified-complete-20261026": 52,
+    "adt-task7-start-20261026": 38,
+    "adt-task7-verified-complete-20261026": 54,
+    "adt-task8-start-20261026": 40,
+    "adt-task8-verified-complete-20261026": 56,
+    "c3aaf15c-dfe7-4167-84a4-b326ac64c399": 49,
+    "cc983017-a3c7-4a89-be24-f50923a03f2f": 22,
+    "contract-adopt-multi-profile-service-4b2d1beb": 19,
+    "d0ece374-8639-4c2f-aa08-c8872c3be7e0": 35,
+    "e75dd352-5d05-42a6-a5cf-d978f20b4101": 51,
+    "eadec304-6089-49f7-ad19-449a3a8d9524": 29,
+    "f4179240-e59c-473b-96f7-082c53a63c03": 45,
+    "f8f388e5-9853-4600-9983-c644d5857f7a": 55,
+    "kbd-init-1-13-1-canonical-cutover": 4,
+    "kbd-init-1-13-1-travis-review": 3,
+    "legacy-import-v2-phase-3b-substrate-hardening-20261026T085321Z": 2
+  }
+}'
++ S_RUN=phase-3b-substrate-hardening-20261026T085321Z
++ '[' -n phase-3b-substrate-hardening-20261026T085321Z ']'
++ '[' phase-3b-substrate-hardening-20261026T085321Z = phase-3b-substrate-hardening-20261026T085321Z ']'
++ REL=.kbd-orchestrator/phases/multi-profile-service/adopted-contract.json
+++ jq -r --arg path .kbd-orchestrator/phases/multi-profile-service/adopted-contract.json '
+  [(.decisions // {}) | to_entries[] | select(.value.summary | contains("ADOPTED-CONTRACT path=" + $path + " "))] as $a
+  | [$a[] | select(.value as $d | [$a[] | select(.value.supersedes == $d.id)] | length == 0)]
+  | if length == 1 then .[0].value.summary | (try (capture("sha256=(?<d>[0-9a-f]{64})") | .d) catch "") else "" end'
+++ printf %s '{
+  "schemaVersion": "2",
+  "projectId": "fc7e5931-e8c0-49de-9cd6-5a491afe5fe7",
+  "runId": "phase-3b-substrate-hardening-20261026T085321Z",
+  "revision": 60,
+  "frontier": {
+    "464b5e51-b329-43fd-93b7-ba899d827cd0": 56,
+    "f480dc0e-b72c-4dda-88fc-06aeedbfa3f8": 4
+  },
+  "replicaHeads": {
+    "464b5e51-b329-43fd-93b7-ba899d827cd0": {
+      "eventId": "a370f880-16d3-466a-8810-bf16dfa7a1a4",
+      "integrityHash": "69bfee9c0e9c46c5932deff0fcdb4f6e62c0114fa6a4d848f88bd23887d34c89",
+      "lamport": 56
+    },
+    "f480dc0e-b72c-4dda-88fc-06aeedbfa3f8": {
+      "eventId": "dbc68f1c-f476-45a9-a328-0a10ee71b187",
+      "integrityHash": "f18c2816ce4b6661d76adbce342d66c9dac4af2f5ce9e18c4ed0bcd3f020115c",
+      "lamport": 4
+    }
+  },
+  "lastEventId": "a370f880-16d3-466a-8810-bf16dfa7a1a4",
+  "lastEventHash": "69bfee9c0e9c46c5932deff0fcdb4f6e62c0114fa6a4d848f88bd23887d34c89",
+  "lastEventAt": "2026-10-26T12:41:19.329698Z",
+  "phaseDefinitionOrder": [
+    "phase-1-distribution-compliance",
+    "phase-2-substrate-enrichment",
+    "phase-3-voice-validation",
+    "phase-3b-substrate-hardening",
+    "phase-4",
+    "phase-5",
+    "multi-profile-service"
+  ],
+  "lifecycle": "ready",
+  "planRevision": 1,
+  "checkpoint": null,
+  "exactNextWork": "Assess multi-profile HTTP service and onboarding against source APIs",
+  "activePath": {
+    "phasePath": [
+      "multi-profile-service"
+    ],
+    "phaseId": "multi-profile-service",
+    "stageId": "reflect",
+    "changeId": null,
+    "taskId": null,
+    "commit": "9b1c86d1381aa57f86e4765bbebdba9f8b38ce89"
+  },
+  "phases": {
+    "multi-profile-service": {
+      "id": "multi-profile-service",
+      "slug": "multi-profile-service",
+      "title": "Reusable multi-profile digital twin service",
+      "parentPhaseId": null,
+      "status": "pending",
+      "stages": {
+        "assess": {
+          "id": "assess",
+          "title": "Source and capability assessment",
+          "sequence": 0,
+          "status": "complete"
+        },
+        "execute": {
+          "id": "execute",
+          "title": "Execute local vertical slice",
+          "sequence": 3,
+          "status": "complete"
+        },
+        "plan": {
+          "id": "plan",
+          "title": "Reviewed finite implementation plan",
+          "sequence": 3,
+          "status": "complete"
+        },
+        "reflect": {
+          "id": "reflect",
+          "title": "Reflect on verified local vertical slice",
+          "sequence": 4,
+          "status": "in_progress"
+        }
+      },
+      "changes": {
+        "multi-profile-service": {
+          "id": "multi-profile-service",
+          "title": "Multi-profile evidence administration vertical slice",
+          "sequence": 0,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {
+            "1": {
+              "id": "1",
+              "title": "1.1 Freeze reviewed service and evidence contracts, source-backed architecture and adopted acceptance scenarios; verify OpenSpec validation and KBD readiness.",
+              "sequence": 0,
+              "status": "complete",
+              "summary": null
+            },
+            "2": {
+              "id": "2",
+              "title": "2.1 Implement durable scoped profile/evidence/jobs with reviewed spans, revocation and version fences, plus synthetic integration cases and API documentation; verify through ADT-01 to ADT-04 and ADT-08 at the boundary.",
+              "sequence": 1,
+              "status": "complete",
+              "summary": "Implemented and verified at local integration boundary; see phase verification.md and independent confirmation receipts."
+            },
+            "3": {
+              "id": "3",
+              "title": "2.2 Implement Axum REST and HTTP-only MCP with authenticated persistent session/event recovery and metadata-only replay, plus protocol integration tests and revision matrix; verify ADT-01, ADT-04 and ADT-05 at the boundary.",
+              "sequence": 2,
+              "status": "complete",
+              "summary": "Implemented and verified at local integration boundary; see phase verification.md and independent confirmation receipts."
+            },
+            "4": {
+              "id": "4",
+              "title": "2.3 Implement React 19 administration and its browser acceptance scenarios, accessibility states and surface brief; verify the real server flow in ADT-06 at the boundary.",
+              "sequence": 3,
+              "status": "complete",
+              "summary": "Implemented and verified at local integration boundary; see phase verification.md and independent confirmation receipts."
+            },
+            "5": {
+              "id": "5",
+              "title": "2.4 Implement explicit optional UAR/remote-memory/EdgeQuake adapter contracts, configuration validation and capability receipts with tests/docs; verify local ADT-07 and preserve remote compatibility as NOT RUN.",
+              "sequence": 4,
+              "status": "complete",
+              "summary": "Implemented and verified at local integration boundary; see phase verification.md and independent confirmation receipts."
+            },
+            "6": {
+              "id": "6",
+              "title": "2.5 Update portable multi-profile onboarding, authorized source/team handoffs, span eligibility and held-out evaluation guidance with synthetic worked scenarios; verify ADT-08 and distributable source consistency at the boundary.",
+              "sequence": 5,
+              "status": "complete",
+              "summary": "Implemented and verified at local integration boundary; see phase verification.md and independent confirmation receipts."
+            },
+            "7": {
+              "id": "7",
+              "title": "3.1 Integrate manifests, shared contracts, static admin assets, configuration examples and a portable acceptance entrypoint; verify all planned production files form one usable service before boundary execution.",
+              "sequence": 6,
+              "status": "complete",
+              "summary": "Implemented and verified at local integration boundary; see phase verification.md and independent confirmation receipts."
+            },
+            "8": {
+              "id": "8",
+              "title": "3.2 Run the consolidated production-path acceptance and independent security/evaluation/UI review; record observed results, bounded corrections, remaining external gates and KBD reflection.",
+              "sequence": 7,
+              "status": "complete",
+              "summary": "Implemented and verified at local integration boundary; see phase verification.md and independent confirmation receipts."
+            }
+          }
+        }
+      },
+      "legacyReadOnly": false
+    },
+    "phase-1-distribution-compliance": {
+      "id": "phase-1-distribution-compliance",
+      "slug": "phase-1-distribution-compliance",
+      "title": "phase-1-distribution-compliance",
+      "parentPhaseId": null,
+      "status": "complete",
+      "stages": {},
+      "changes": {
+        "change-A-spec-compliance": {
+          "id": "change-A-spec-compliance",
+          "title": "change-A-spec-compliance",
+          "sequence": 0,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-B-plugin-packaging": {
+          "id": "change-B-plugin-packaging",
+          "title": "change-B-plugin-packaging",
+          "sequence": 1,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-C-registration-docs": {
+          "id": "change-C-registration-docs",
+          "title": "change-C-registration-docs",
+          "sequence": 2,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-D-communication-scope": {
+          "id": "change-D-communication-scope",
+          "title": "change-D-communication-scope",
+          "sequence": 3,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        }
+      },
+      "legacyReadOnly": false
+    },
+    "phase-2-substrate-enrichment": {
+      "id": "phase-2-substrate-enrichment",
+      "slug": "phase-2-substrate-enrichment",
+      "title": "phase-2-substrate-enrichment",
+      "parentPhaseId": null,
+      "status": "complete",
+      "stages": {},
+      "changes": {
+        "change-E-release-cut": {
+          "id": "change-E-release-cut",
+          "title": "change-E-release-cut",
+          "sequence": 0,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-F-substrate-extension": {
+          "id": "change-F-substrate-extension",
+          "title": "change-F-substrate-extension",
+          "sequence": 1,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-G-tier2-worked-example": {
+          "id": "change-G-tier2-worked-example",
+          "title": "change-G-tier2-worked-example",
+          "sequence": 2,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-H-tier3-worked-example": {
+          "id": "change-H-tier3-worked-example",
+          "title": "change-H-tier3-worked-example",
+          "sequence": 3,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        }
+      },
+      "legacyReadOnly": false
+    },
+    "phase-3-voice-validation": {
+      "id": "phase-3-voice-validation",
+      "slug": "phase-3-voice-validation",
+      "title": "phase-3-voice-validation",
+      "parentPhaseId": null,
+      "status": "complete",
+      "stages": {},
+      "changes": {
+        "change-I-agentskills-submission": {
+          "id": "change-I-agentskills-submission",
+          "title": "change-I-agentskills-submission",
+          "sequence": 0,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-J-tier1-format-demo": {
+          "id": "change-J-tier1-format-demo",
+          "title": "change-J-tier1-format-demo",
+          "sequence": 1,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-K-readme-polish": {
+          "id": "change-K-readme-polish",
+          "title": "change-K-readme-polish",
+          "sequence": 2,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        }
+      },
+      "legacyReadOnly": false
+    },
+    "phase-3b-substrate-hardening": {
+      "id": "phase-3b-substrate-hardening",
+      "slug": "phase-3b-substrate-hardening",
+      "title": "phase-3b-substrate-hardening",
+      "parentPhaseId": null,
+      "status": "blocked",
+      "stages": {},
+      "changes": {
+        "change-N-correspondence-re-extraction": {
+          "id": "change-N-correspondence-re-extraction",
+          "title": "change-N-correspondence-re-extraction",
+          "sequence": 0,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-O-ultra-short-re-extraction": {
+          "id": "change-O-ultra-short-re-extraction",
+          "title": "change-O-ultra-short-re-extraction",
+          "sequence": 1,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-P-spoken-re-extraction": {
+          "id": "change-P-spoken-re-extraction",
+          "title": "change-P-spoken-re-extraction",
+          "sequence": 2,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-Q-worked-example-review-and-corrections": {
+          "id": "change-Q-worked-example-review-and-corrections",
+          "title": "change-Q-worked-example-review-and-corrections",
+          "sequence": 3,
+          "status": "blocked",
+          "implementationStatus": "blocked",
+          "tasks": {}
+        }
+      },
+      "legacyReadOnly": false
+    },
+    "phase-4": {
+      "id": "phase-4",
+      "slug": "phase-4",
+      "title": "phase-4",
+      "parentPhaseId": null,
+      "status": "complete",
+      "stages": {},
+      "changes": {
+        "change-L-effortful-heuristic-enforcement": {
+          "id": "change-L-effortful-heuristic-enforcement",
+          "title": "change-L-effortful-heuristic-enforcement",
+          "sequence": 0,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-M-shadow-pattern-detector": {
+          "id": "change-M-shadow-pattern-detector",
+          "title": "change-M-shadow-pattern-detector",
+          "sequence": 1,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        }
+      },
+      "legacyReadOnly": false
+    },
+    "phase-5": {
+      "id": "phase-5",
+      "slug": "phase-5",
+      "title": "phase-5",
+      "parentPhaseId": null,
+      "status": "complete",
+      "stages": {},
+      "changes": {
+        "change-R-effortful-heuristic-classification-in-voice-extraction-process": {
+          "id": "change-R-effortful-heuristic-classification-in-voice-extraction-process",
+          "title": "change-R-effortful-heuristic-classification-in-voice-extraction-process",
+          "sequence": 0,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-S-retest-cadence-protocol-in-voice-extraction-process": {
+          "id": "change-S-retest-cadence-protocol-in-voice-extraction-process",
+          "title": "change-S-retest-cadence-protocol-in-voice-extraction-process",
+          "sequence": 1,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-T-shadow-pattern-detector-reference-file": {
+          "id": "change-T-shadow-pattern-detector-reference-file",
+          "title": "change-T-shadow-pattern-detector-reference-file",
+          "sequence": 2,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-U-generic-pattern-framing-in-skill-md": {
+          "id": "change-U-generic-pattern-framing-in-skill-md",
+          "title": "change-U-generic-pattern-framing-in-skill-md",
+          "sequence": 3,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        }
+      },
+      "legacyReadOnly": false
+    }
+  },
+  "completion": {
+    "implementation": {
+      "completed": 21,
+      "total": 22,
+      "status": "blocked",
+      "summary": null,
+      "blockers": []
+    },
+    "evidence": {
+      "completed": 0,
+      "total": 0,
+      "status": "pending",
+      "summary": null,
+      "blockers": []
+    },
+    "certification": {
+      "completed": 0,
+      "total": 0,
+      "status": "pending",
+      "summary": null,
+      "blockers": []
+    },
+    "publication": {
+      "completed": 0,
+      "total": 0,
+      "status": "pending",
+      "summary": null,
+      "blockers": []
+    }
+  },
+  "decisions": {
+    "contract-adoption-multi-profile-service-4b2d1beb": {
+      "id": "contract-adoption-multi-profile-service-4b2d1beb",
+      "summary": "ADOPTED-CONTRACT path=.kbd-orchestrator/phases/multi-profile-service/adopted-contract.json sha256=4b2d1beb27c447ed2e81e782bf016630076f4c9c01839fc09308fc8a64939ff2 planRevision=1 adoptionSource=Owner explicitly requested KBD planning followed by agent-team execution for multi-profile Axum HTTP MCP, React 19, remote SurrealDB 3.3.0 and optional integrations in delegated transcript 2026-10-26. owner=Owner scope; Codex integrator for bounded local implementation scenarios=ADT-01,ADT-02,ADT-03,ADT-04,ADT-05,ADT-06,ADT-07,ADT-08",
+      "planRevision": 1,
+      "supersedes": null
+    },
+    "contract-adoption-multi-profile-service-7870d11c": {
+      "id": "contract-adoption-multi-profile-service-7870d11c",
+      "summary": "ADOPTED-CONTRACT path=.kbd-orchestrator/phases/multi-profile-service/adopted-contract.json sha256=7870d11ccc242ecd34614f59d1f572731deba779a82951ffb2b3f561203da8ee planRevision=1 adoptionSource=Owner explicitly requested KBD planning followed by agent-team execution for multi-profile Axum HTTP MCP, React 19, remote SurrealDB 3.3.0 and optional integrations in delegated transcript 2026-10-26. owner=Owner scope; Codex integrator for bounded local implementation scenarios=ADT-01,ADT-02,ADT-03,ADT-04,ADT-05,ADT-06,ADT-07,ADT-08",
+      "planRevision": 1,
+      "supersedes": "contract-adoption-multi-profile-service-4b2d1beb"
+    },
+    "kbd-init-1-13-1-canonical-cutover": {
+      "id": "kbd-init-1-13-1-canonical-cutover",
+      "summary": "Migrated all six phase ledgers to canonical runtime from preserved source records: twenty changes DONE and Change Q BLOCKED on Travis review. Old stage flags remain in preserved phase documents and migration backup. Historical checklists converted to current schema-1 native tasks without inventing completion; twelve completed changes have stale unchecked boxes, which must not be registered as new runtime work or reopen implementation. Use typed commands only; no legacy/shadow writers. Skill pack 1.13.1, init 1.1.0, orchestrator 2.0.0; runtime 1.11.3 uses registered platform-data journal storage. OpenSpec 1.15.0 refresh verified latest and changed no authored paths.",
+      "planRevision": 1,
+      "supersedes": null
+    }
+  },
+  "blockers": {
+    "bottleneck-c8e3103240689450bfd136a17d1a781f7871401705d56ccb88cdb9f41f3c0e92": {
+      "id": "bottleneck-c8e3103240689450bfd136a17d1a781f7871401705d56ccb88cdb9f41f3c0e92",
+      "summary": "Task After boundary multi-profile-service/2 blocked: 11 compatibility projection(s) differ from canonical revision 41",
+      "resolved": true,
+      "resolution": "boundary multi-profile-service/2 passed at source revision 43"
+    },
+    "travis-worked-example-review": {
+      "id": "travis-worked-example-review",
+      "summary": "Change Q remains blocked on Travis review of the Tier 2 and Tier 3 worked examples; metadata migration does not supply that verdict.",
+      "resolved": false,
+      "resolution": null
+    }
+  },
+  "latestBoundaryReceipts": {
+    "change:multi-profile-service": {
+      "id": "bd555a4499238c076f3afbf1f7ee4cda124ae709cd5cee7652c1335ebdfd9862",
+      "boundary": "change",
+      "edge": "after",
+      "subject": "multi-profile-service",
+      "phaseId": "multi-profile-service",
+      "changeId": "multi-profile-service",
+      "taskId": null,
+      "sourceRevision": 57,
+      "position": "multi-profile-service › multi-profile-service",
+      "exactSignal": "Completed change 1 out of 1: Multi-profile evidence administration vertical slice",
+      "outcome": "pass",
+      "findings": [],
+      "repairedProjections": [],
+      "observedAt": "2026-10-26T12:38:50.665657Z"
+    },
+    "task:multi-profile-service/1": {
+      "id": "49fa204cc8ab2f85fd6049723e4b25ee8c99c260c4507f6a7acc99cac7c9d468",
+      "boundary": "task",
+      "edge": "after",
+      "subject": "multi-profile-service/1",
+      "phaseId": "multi-profile-service",
+      "changeId": "multi-profile-service",
+      "taskId": "1",
+      "sourceRevision": 25,
+      "position": "multi-profile-service › multi-profile-service › 1",
+      "exactSignal": "Completed task 1 out of 8: 1.1 Freeze reviewed service and evidence contracts, source-backed architecture and adopted acceptance scenarios; verify OpenSpec validation and KBD readiness.",
+      "outcome": "pass",
+      "findings": [],
+      "repairedProjections": [],
+      "observedAt": "2026-10-26T11:41:05.874179Z"
+    },
+    "task:multi-profile-service/2": {
+      "id": "72aef7964cc593b3f0c1593d95f6bd6604e166bdf1200fab151b111f004ff5b2",
+      "boundary": "task",
+      "edge": "after",
+      "subject": "multi-profile-service/2",
+      "phaseId": "multi-profile-service",
+      "changeId": "multi-profile-service",
+      "taskId": "2",
+      "sourceRevision": 43,
+      "position": "multi-profile-service › multi-profile-service › 2",
+      "exactSignal": "Completed task 2 out of 8: 2.1 Implement durable scoped profile/evidence/jobs with reviewed spans, revocation and version fences, plus synthetic integration cases and API documentation; verify through ADT-01 to ADT-04 and ADT-08 at the boundary.",
+      "outcome": "pass",
+      "findings": [],
+      "repairedProjections": [],
+      "observedAt": "2026-10-26T12:33:47.510789Z"
+    },
+    "task:multi-profile-service/3": {
+      "id": "5e34f3aa38b1cd973c09957603ecc8e3339c5790b13f9faa46fdd14b1eb47353",
+      "boundary": "task",
+      "edge": "after",
+      "subject": "multi-profile-service/3",
+      "phaseId": "multi-profile-service",
+      "changeId": "multi-profile-service",
+      "taskId": "3",
+      "sourceRevision": 46,
+      "position": "multi-profile-service › multi-profile-service › 3",
+      "exactSignal": "Completed task 3 out of 8: 2.2 Implement Axum REST and HTTP-only MCP with authenticated persistent session/event recovery and metadata-only replay, plus protocol integration tests and revision matrix; verify ADT-01, ADT-04 and ADT-05 at the boundary.",
+      "outcome": "pass",
+      "findings": [],
+      "repairedProjections": [],
+      "observedAt": "2026-10-26T12:33:48.884838Z"
+    },
+    "task:multi-profile-service/4": {
+      "id": "3b3154747e9912c3664305ab9240c983fd620f1cc7f8ab74999fa2e85d02c417",
+      "boundary": "task",
+      "edge": "after",
+      "subject": "multi-profile-service/4",
+      "phaseId": "multi-profile-service",
+      "changeId": "multi-profile-service",
+      "taskId": "4",
+      "sourceRevision": 48,
+      "position": "multi-profile-service › multi-profile-service › 4",
+      "exactSignal": "Completed task 4 out of 8: 2.3 Implement React 19 administration and its browser acceptance scenarios, accessibility states and surface brief; verify the real server flow in ADT-06 at the boundary.",
+      "outcome": "pass",
+      "findings": [],
+      "repairedProjections": [],
+      "observedAt": "2026-10-26T12:33:49.813663Z"
+    },
+    "task:multi-profile-service/5": {
+      "id": "c76bf9cc7c4c8ef5f080b15fec1eea83b9d23fe0c2e3419c545b0b69a3d7a699",
+      "boundary": "task",
+      "edge": "after",
+      "subject": "multi-profile-service/5",
+      "phaseId": "multi-profile-service",
+      "changeId": "multi-profile-service",
+      "taskId": "5",
+      "sourceRevision": 50,
+      "position": "multi-profile-service › multi-profile-service › 5",
+      "exactSignal": "Completed task 5 out of 8: 2.4 Implement explicit optional UAR/remote-memory/EdgeQuake adapter contracts, configuration validation and capability receipts with tests/docs; verify local ADT-07 and preserve remote compatibility as NOT RUN.",
+      "outcome": "pass",
+      "findings": [],
+      "repairedProjections": [],
+      "observedAt": "2026-10-26T12:33:50.733437Z"
+    },
+    "task:multi-profile-service/6": {
+      "id": "4456be13d82d0203bcfc6e16cee102addb13671669129afb3b792ec1912847c3",
+      "boundary": "task",
+      "edge": "after",
+      "subject": "multi-profile-service/6",
+      "phaseId": "multi-profile-service",
+      "changeId": "multi-profile-service",
+      "taskId": "6",
+      "sourceRevision": 52,
+      "position": "multi-profile-service › multi-profile-service › 6",
+      "exactSignal": "Completed task 6 out of 8: 2.5 Update portable multi-profile onboarding, authorized source/team handoffs, span eligibility and held-out evaluation guidance with synthetic worked scenarios; verify ADT-08 and distributable source consistency at the boundary.",
+      "outcome": "pass",
+      "findings": [],
+      "repairedProjections": [],
+      "observedAt": "2026-10-26T12:33:51.758656Z"
+    },
+    "task:multi-profile-service/7": {
+      "id": "32c32a91abda56277e167c563d796206fb3a650cd9c3d6e00e23bb96aa5ec0f9",
+      "boundary": "task",
+      "edge": "after",
+      "subject": "multi-profile-service/7",
+      "phaseId": "multi-profile-service",
+      "changeId": "multi-profile-service",
+      "taskId": "7",
+      "sourceRevision": 54,
+      "position": "multi-profile-service › multi-profile-service › 7",
+      "exactSignal": "Completed task 7 out of 8: 3.1 Integrate manifests, shared contracts, static admin assets, configuration examples and a portable acceptance entrypoint; verify all planned production files form one usable service before boundary execution.",
+      "outcome": "pass",
+      "findings": [],
+      "repairedProjections": [],
+      "observedAt": "2026-10-26T12:33:52.698203Z"
+    },
+    "task:multi-profile-service/8": {
+      "id": "a89966ffeb88945a4a551f31d945d92ba853e6f9582357b54cf6e8189ba60959",
+      "boundary": "task",
+      "edge": "after",
+      "subject": "multi-profile-service/8",
+      "phaseId": "multi-profile-service",
+      "changeId": "multi-profile-service",
+      "taskId": "8",
+      "sourceRevision": 56,
+      "position": "multi-profile-service › multi-profile-service › 8",
+      "exactSignal": "Completed task 8 out of 8: 3.2 Run the consolidated production-path acceptance and independent security/evaluation/UI review; record observed results, bounded corrections, remaining external gates and KBD reflection.",
+      "outcome": "pass",
+      "findings": [],
+      "repairedProjections": [],
+      "observedAt": "2026-10-26T12:33:53.696728Z"
+    }
+  },
+  "claims": {},
+  "submodulePins": {},
+  "replicaView": {
+    "replicaId": "464b5e51-b329-43fd-93b7-ba899d827cd0",
+    "localHead": "9b1c86d1381aa57f86e4765bbebdba9f8b38ce89",
+    "activePathStatus": "current",
+    "submodules": {}
+  },
+  "conflicts": {},
+  "devices": {
+    "ed25519:2c27c749aebaedf4ffa5dfe5b5021f360eb1356153f34a2f490883cfa7c32349": {
+      "deviceId": "unknown-device",
+      "keyId": "ed25519:2c27c749aebaedf4ffa5dfe5b5021f360eb1356153f34a2f490883cfa7c32349",
+      "publicKey": "871iU0Bs/8a3DP+tqTdJ4mW+QH5tyT7Qu8BA7zzadzc=",
+      "status": "active",
+      "enrolledAtRevision": 1,
+      "revokedAtRevision": null
+    }
+  },
+  "operatorKeyIds": [
+    "ed25519:2c27c749aebaedf4ffa5dfe5b5021f360eb1356153f34a2f490883cfa7c32349"
+  ],
+  "commandRevisions": {
+    "029ebae8-5f34-4d5d-a91a-0c886bbbcf1c": 37,
+    "03c6feaa-baa7-4167-a9ed-0a5614eebdd1": 53,
+    "0d4cfb7b-0ba1-449b-932a-a2e82d44e9b8": 47,
+    "0f22b8d5-4ebf-4584-908f-013746db2724": 23,
+    "16d96d73-6d5f-483c-b3c2-ae4f1a792223": 33,
+    "1a6c392a-a4be-4ddd-8db2-5d96edf44d9e": 31,
+    "2f794ea7-2fa3-4d27-818f-aa76d3af9250": 26,
+    "4929d607-a608-4184-b4b6-406a1aa6b309": 39,
+    "5cd41fcd-fa45-41f4-946a-5b083f196362": 57,
+    "600802ff-93b8-43ee-8922-42a33388364a": 44,
+    "65de45a5-6fc1-432f-9942-0aa2113f3d12": 1,
+    "7f7f6bc8-1ab7-440b-8532-b06c14a40fe3": 27,
+    "8adab3dd-ebd6-4c69-b730-1d132e564afe": 58,
+    "a5f9f6e2-d43b-479a-a021-c0f056e4d7a4": 42,
+    "adt-assess-complete-20261026": 8,
+    "adt-budget-estimate-revision-20261026": 41,
+    "adt-execute-complete-20261026": 59,
+    "adt-execute-enter-20261026": 21,
+    "adt-multi-profile-assess-enter-20261026": 7,
+    "adt-multi-profile-phase-activate-20261026": 6,
+    "adt-multi-profile-phase-create-20261026": 5,
+    "adt-plan-complete-20261026": 20,
+    "adt-plan-enter-20261026": 9,
+    "adt-reflect-enter-20261026": 60,
+    "adt-service-change-register-20261026": 10,
+    "adt-service-task-1-register-20261026": 11,
+    "adt-service-task-2-register-20261026": 12,
+    "adt-service-task-3-register-20261026": 13,
+    "adt-service-task-4-register-20261026": 14,
+    "adt-service-task-5-register-20261026": 15,
+    "adt-service-task-6-register-20261026": 16,
+    "adt-service-task-7-register-20261026": 17,
+    "adt-service-task-8-register-20261026": 18,
+    "adt-task1-complete-20261026": 25,
+    "adt-task1-in-progress-20261026": 24,
+    "adt-task2-start-20261026": 28,
+    "adt-task2-verified-complete-20261026": 43,
+    "adt-task3-start-20261026": 30,
+    "adt-task3-verified-complete-20261026": 46,
+    "adt-task4-start-20261026": 32,
+    "adt-task4-verified-complete-20261026": 48,
+    "adt-task5-start-20261026": 34,
+    "adt-task5-verified-complete-20261026": 50,
+    "adt-task6-start-20261026": 36,
+    "adt-task6-verified-complete-20261026": 52,
+    "adt-task7-start-20261026": 38,
+    "adt-task7-verified-complete-20261026": 54,
+    "adt-task8-start-20261026": 40,
+    "adt-task8-verified-complete-20261026": 56,
+    "c3aaf15c-dfe7-4167-84a4-b326ac64c399": 49,
+    "cc983017-a3c7-4a89-be24-f50923a03f2f": 22,
+    "contract-adopt-multi-profile-service-4b2d1beb": 19,
+    "d0ece374-8639-4c2f-aa08-c8872c3be7e0": 35,
+    "e75dd352-5d05-42a6-a5cf-d978f20b4101": 51,
+    "eadec304-6089-49f7-ad19-449a3a8d9524": 29,
+    "f4179240-e59c-473b-96f7-082c53a63c03": 45,
+    "f8f388e5-9853-4600-9983-c644d5857f7a": 55,
+    "kbd-init-1-13-1-canonical-cutover": 4,
+    "kbd-init-1-13-1-travis-review": 3,
+    "legacy-import-v2-phase-3b-substrate-hardening-20261026T085321Z": 2
+  }
+}'
++ L_DIGEST=7870d11ccc242ecd34614f59d1f572731deba779a82951ffb2b3f561203da8ee
+++ jq -r '.contractDigest // empty' /private/tmp/adt-multi-profile-service/.kbd-orchestrator/phases/multi-profile-service/boundary-results.json
++ EV_CDIGEST=7870d11ccc242ecd34614f59d1f572731deba779a82951ffb2b3f561203da8ee
+++ jq -S -c 'del(.identity.contractDigest) | del(.identity.planRevision)' /private/tmp/adt-multi-profile-service/.kbd-orchestrator/phases/multi-profile-service/adopted-contract.json
+++ shasum -a 256
+++ awk '{print $1}'
++ C_DIGEST=7870d11ccc242ecd34614f59d1f572731deba779a82951ffb2b3f561203da8ee
++ '[' -n 7870d11ccc242ecd34614f59d1f572731deba779a82951ffb2b3f561203da8ee ']'
++ '[' 7870d11ccc242ecd34614f59d1f572731deba779a82951ffb2b3f561203da8ee = 7870d11ccc242ecd34614f59d1f572731deba779a82951ffb2b3f561203da8ee ']'
++ '[' 7870d11ccc242ecd34614f59d1f572731deba779a82951ffb2b3f561203da8ee = 7870d11ccc242ecd34614f59d1f572731deba779a82951ffb2b3f561203da8ee ']'
+++ jq -r '.sourceDigests // {} | to_entries[] | .key + " " + .value' /private/tmp/adt-multi-profile-service/.kbd-orchestrator/phases/multi-profile-service/boundary-results.json
++ SRC_CHECK='.claude/rules/rust.md 20be20bbebba60175a3cff39c3e75ba0f86714d1b736fda29b99b3dc36d0affa
+.gitignore dd914b6c0666719c97e3823c9e9d67429e99c2143d667ad7180ce9c48ac55759
+AGENTS.md 57a4946e5b471a10f815bff223db183254ad6ceb79d138b3101b2597a93e90d6
+Cargo.lock 88f6f84b550be01bc630b1edb10eff4f5a151e137f5a820a26d929c500b445a6
+Cargo.toml 52f64381b45df6aacfbc6e79e9d4c532f1e1481fc07c3f9c2ed4ac54a80e7da9
+README.md 79e9ede0efad546704a23b4781ba332c5d04019917bf3543112fd2b6a0af1823
+apps/admin/SURFACE.md 68edb1c75e43ae9618170083b57e96d7388bb4aefd202959c6b25bf27359d315
+apps/admin/build.mjs f3b3b20cf957b4dce9d2aa5c9bfd0455acb973af309680cab45282f899480642
+apps/admin/dist/assets/index-BKfwJ1rX.css fe873f3d048aac48be78a5c2826570e3c550f0d12997f7043c1dc94af336a30b
+apps/admin/dist/assets/index-CaDQiVLJ.js dfda3245e514c982deeaf02b338517427786a986552369fd43a32894b2675d35
+apps/admin/dist/index.html b1bd55fcb3c2c61460ca5eb13273af450199316e1a7258772940782f92ffc139
+apps/admin/index.html 43a29633774baa662a4403b90d979f39528de756f0fc72b5e7e92e30e83deb16
+apps/admin/package-lock.json 3f5697556efa9196ca5ec323a70a0e1d0952118769d109bc234be6351d119c7a
+apps/admin/package.json 74e83b41daaf5d4f29607b453cd4c67050d63ae47c3ca1c2cd123e6641fa65b6
+apps/admin/src/App.tsx 58f0ee141e4543d9b8e78d8fd4512c24dedc5dc8698bf2f67844325cc06a544e
+apps/admin/src/EvidenceForm.tsx 7e988f5ddcb2cc459c4aa2aa959bedf486c0e0ec13508faa373bc4c0cae3d281
+apps/admin/src/api.mts 4fe260ea38c1b66783ea78ccf1ca2ee6a7bb3b309faa4f7833d689ef82908771
+apps/admin/src/main.tsx c8c75a239f27b0fbfcfc5470b646bc2abe9aebcd06fa9b267b18599126a82087
+apps/admin/src/style.css 0b1e8754033583c2f763f20d4f958d60190cc7da0a7eb0f8aba42cf7b81b2fda
+apps/admin/src/vite-env.d.ts 65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5
+apps/admin/tsconfig.json 6bf253a93ead2da1c61636d971bcbeb974372040ffdc9d8df493ac48cfadf510
+apps/admin/vite.config.mts cf0cece0911557f0825013696b436b7e886e4fbb09784099ad11d9834e176707
+config/service.example.json d27f1617e5d42768bf91b25a6534fdccc4e47ac030eb7fe268a5c7386ab57d24
+crates/adt-adapters/Cargo.toml 0c6b7daca779e66f9c04d03ba03c0e643ba87c8837a96ad4bb4ed65f78c35783
+crates/adt-adapters/src/config.rs fb690b3fdacb3dc4086f86cd8a1a8324df95cf311703ad2fe0774f60dbfc7ec0
+crates/adt-adapters/src/lib.rs 832a08ca24e85986154283f7410dd7c571420280b995bb3cdec6b5d21fe3c4e4
+crates/adt-adapters/src/operations.rs da8519b42632760650371c11466cdbb1c2b293dee2aeddcb3f679e7e7b2959f9
+crates/adt-adapters/tests/contracts.rs 684fee839ca9d613277fd43fcfca856d52f11c8719085d971f9cc29a566c20cc
+crates/adt-core/Cargo.toml 52b1f24a3c4b81244c6e598f825f8346029c54ed52f1006101ae98517577e6ba
+crates/adt-core/README.md 725a64853ba221317afe1bdda3086f18142242c5982c82ab1bc58e2799351cb4
+crates/adt-core/src/lib.rs 7c025d290ded8e994dff49b237db14f08d280a652748a7195fda43159e4ace27
+crates/adt-core/src/models.rs 416937ad8dac37f532cfb098a6b91af5ca51eb20d2b814c055eceadf57a9fe48
+crates/adt-core/src/store.rs 073f5c7735dd67d3199270592f363f2336558303f989b1e20e7447c34ed4141f
+crates/adt-core/tests/store_flow.rs 8da53a9dd506e8f610a100554eddc7ebd88ee8affde40e8160ab25bb55715eb5
+crates/adt-server/Cargo.toml 66765a9daeef280e393bcf2d8bbdee0fcafccedc8a38a0466f58441612a4a36f
+crates/adt-server/src/config.rs 00b05c6e35c764926ec716ef7d426e967550f017b116725a06810bf574fff288
+crates/adt-server/src/lib.rs f98b718b661095f1fc85773fd070678a9497d95637d3c341ed60f86a1f4fa0d1
+crates/adt-server/src/main.rs 4098841936e29b2fc6570900857d9d2e95fc364f94dec747d2c266092f21319b
+crates/adt-server/src/mcp.rs 4c024ca139cf829f8d7ebbaa14989c6358f97b32c5b02668860e5b9214c447cf
+crates/adt-server/src/persistence.rs ece71e1f11d015cb86ba231c19565aac352b94699037c2100bf28df30d4bfb28
+crates/adt-server/src/rest.rs f2749c61c254fe942247d54aa45ec9b70d1aa8f1a73c5fcd01d76f4648ddc539
+crates/adt-server/tests/service.rs 27c704d04349d293be117e44d2ec7bcb0f318dbbeb303360a4a563bffda173e2
+docs/agent-content-workflows.md bb1460aaebd89e23d19f4b61cf667e682e6aeb65f1d88fed8ba6c29fd4a19ba3
+docs/agent-tooling-workflows.md 8cd4a4c1dfa7f6ebfb85e6fb8893720d783997be8469da0b3c133a1f194004b6
+docs/architecture/decision-multi-profile-service.md b2a8f1e527f847ea91670b2cc1541948bbf72c3b61ebf7fe1e3c2077f9caba44
+docs/architecture/service-contract.md 1084be52f9c4d0b7aa0de081e0a1bce1f22ca8c79a35f62c35d1fa49be948959
+docs/architecture/source-assessments/mcp.md e350002f5e56cdbf035a52c6faf195ad8db54ca8f93e2d991d2c14af90ee9232
+docs/architecture/source-assessments/storage.md c6743bceedcf46cc4d17efcef2a4f536c5a053de633ccc3202dca82ebd988e56
+docs/architecture/source-assessments/uar.md 1a687ec075a48adc95c2430635399a887408b2f7c25362a012ba5bcd351bc85b
+docs/mcp/service.md f9a95b023b1ca63eb114ecc08b9e1f763ea0ddb9bacf4ee47de7bfa531f52fbe
+docs/service.md 53ed351023c21313a994b6b4ace41d2e61b50308cb76683374367aef8ff31d89
+docs/storage/adapters.md 6e4c62815d28c66017c6b26abe458ecfe5a15fdd365d7910e0147acf4d4f185e
+openspec/changes/archive/2026-10-26-multi-profile-service/.openspec.yaml 63c33196de2338bdf6e21f3250c142e14ca5861ffa1e6f6d57f9775f783b11ac
+openspec/changes/archive/2026-10-26-multi-profile-service/design.md 2ee64362748ecf0128c6ae81871106cc95ff3ecb147cbf667beb19a8d8334943
+openspec/changes/archive/2026-10-26-multi-profile-service/proposal.md 56e4092ea85d3eabb09ba82d84820a73cfb7e34b3a28fa279370ad7469222014
+openspec/changes/archive/2026-10-26-multi-profile-service/specs/author-evidence/spec.md 7e37f8eb8e5b290191026e77e5dffadc54e55fdb4c670cbc59120e501519e880
+openspec/changes/archive/2026-10-26-multi-profile-service/specs/digital-twin-service/spec.md 7f49e6499622c91d88f1a3a278d2a06dfe026bae96512f30fd860cf2de0412e3
+openspec/changes/archive/2026-10-26-multi-profile-service/specs/knowledge-projections/spec.md 13669ccc26194fe1f7b150141a938eadec394d75ec44b77b3d9f01c7772d4f2f
+openspec/changes/archive/2026-10-26-multi-profile-service/tasks.md 47e76a8603eb7d33fa9b50f5024bb0196bf9ef186bbb2fe4b128abb85bfc1c29
+openspec/specs/author-evidence/spec.md fe0503efb07cbcfb1938895cc9f6ccdd1f6fa2b9643a972a505a78a1072bbc48
+openspec/specs/digital-twin-service/spec.md 2a909f68c7be0c50c67da474c1765caff607b84a36644004f780121a6f37f33c
+openspec/specs/knowledge-projections/spec.md a4c467afd3dd280ab414f2cb7cb54aa71cee120e52af15ebd87281b58551d298
+scripts/service/acceptance.mjs 18c10402192f6f2e4c87284b4118824576b95064ee4ecfbc93ff0f15fa61a6d9
+scripts/service/build.mjs fa28ef313a8a00688627bcb202d554e63dbc1abe348cea43f29f8d106efa9c8b
+scripts/service/src/acceptance.mts 309b7597591a61c37a5a90b8a8f8b6a43e8ec36c9033c6eedd89b17af9db2017
+scripts/service/tsconfig.json 0f6203bdde7398184716dbae3f08fb1420771560d59a7d31ae364a0b0686aeb3
+skills/authentic-digital-twin-content/SKILL.md b025db5888b6b68d2bb00ba8fb9ed0068cb26c37a3de2e14d658dba21eb5c517
+skills/authentic-digital-twin-content/references/annotation-scheme.md 3ef15dc6cb2a882eecffc697959dae9845e89d826a32360700ce706f20b56973
+skills/authentic-digital-twin-content/references/profile-onboarding.md bfcc1fec80cd3035b7f82dd4fde26766b127b51e16c1d91ad51539345688a3e6
+skills/authentic-digital-twin-content/references/substrate-template.md 3461256e07e95bf621b0076a8b1c6303868b045d114113b308d1cd91134a9298
+skills/authentic-digital-twin-content/references/surreal-memory-schema.md a119d9bd334829abaee05ed1eab5ff20b66744f17cb654176d7f52ddc56c738a
+skills/authentic-digital-twin-content/references/voice-extraction-process.md d48630b0d006b933d658e8439e8745893215b5838815b990d259f56cd765bf0b
+skills/authentic-digital-twin-content/templates/00-INDEX.template.md ca56cce226950ee175709dc633cbc0072da2332af9ebc76bd6c4a2acfa3be1ac
+skills/authentic-digital-twin-content/templates/STATE.template.md 54a1a7c09a9a01657c4c0a5f534e45e0839c2cc3cfb485d79bd566aa7509b54a
+skills/authentic-digital-twin-content/templates/evidence-handoff.template.md 1ab72b31df1db5e75e23946d59b0aea4a482ec0328f1749fb3e79ed555f79cdf
+skills/authentic-digital-twin-content/tooling/bundle-manifest.json e9e429703f19e5ec33e727adc86c155e873f842897fe75c9b760bc38c2b8711d
+tests/service/admin-browser.test.mjs 49f9744444714fb6b3b054c724d4490f3a4665065e3106ca1c2e4bf177557b51'
++ '[' -n '.claude/rules/rust.md 20be20bbebba60175a3cff39c3e75ba0f86714d1b736fda29b99b3dc36d0affa
+.gitignore dd914b6c0666719c97e3823c9e9d67429e99c2143d667ad7180ce9c48ac55759
+AGENTS.md 57a4946e5b471a10f815bff223db183254ad6ceb79d138b3101b2597a93e90d6
+Cargo.lock 88f6f84b550be01bc630b1edb10eff4f5a151e137f5a820a26d929c500b445a6
+Cargo.toml 52f64381b45df6aacfbc6e79e9d4c532f1e1481fc07c3f9c2ed4ac54a80e7da9
+README.md 79e9ede0efad546704a23b4781ba332c5d04019917bf3543112fd2b6a0af1823
+apps/admin/SURFACE.md 68edb1c75e43ae9618170083b57e96d7388bb4aefd202959c6b25bf27359d315
+apps/admin/build.mjs f3b3b20cf957b4dce9d2aa5c9bfd0455acb973af309680cab45282f899480642
+apps/admin/dist/assets/index-BKfwJ1rX.css fe873f3d048aac48be78a5c2826570e3c550f0d12997f7043c1dc94af336a30b
+apps/admin/dist/assets/index-CaDQiVLJ.js dfda3245e514c982deeaf02b338517427786a986552369fd43a32894b2675d35
+apps/admin/dist/index.html b1bd55fcb3c2c61460ca5eb13273af450199316e1a7258772940782f92ffc139
+apps/admin/index.html 43a29633774baa662a4403b90d979f39528de756f0fc72b5e7e92e30e83deb16
+apps/admin/package-lock.json 3f5697556efa9196ca5ec323a70a0e1d0952118769d109bc234be6351d119c7a
+apps/admin/package.json 74e83b41daaf5d4f29607b453cd4c67050d63ae47c3ca1c2cd123e6641fa65b6
+apps/admin/src/App.tsx 58f0ee141e4543d9b8e78d8fd4512c24dedc5dc8698bf2f67844325cc06a544e
+apps/admin/src/EvidenceForm.tsx 7e988f5ddcb2cc459c4aa2aa959bedf486c0e0ec13508faa373bc4c0cae3d281
+apps/admin/src/api.mts 4fe260ea38c1b66783ea78ccf1ca2ee6a7bb3b309faa4f7833d689ef82908771
+apps/admin/src/main.tsx c8c75a239f27b0fbfcfc5470b646bc2abe9aebcd06fa9b267b18599126a82087
+apps/admin/src/style.css 0b1e8754033583c2f763f20d4f958d60190cc7da0a7eb0f8aba42cf7b81b2fda
+apps/admin/src/vite-env.d.ts 65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5
+apps/admin/tsconfig.json 6bf253a93ead2da1c61636d971bcbeb974372040ffdc9d8df493ac48cfadf510
+apps/admin/vite.config.mts cf0cece0911557f0825013696b436b7e886e4fbb09784099ad11d9834e176707
+config/service.example.json d27f1617e5d42768bf91b25a6534fdccc4e47ac030eb7fe268a5c7386ab57d24
+crates/adt-adapters/Cargo.toml 0c6b7daca779e66f9c04d03ba03c0e643ba87c8837a96ad4bb4ed65f78c35783
+crates/adt-adapters/src/config.rs fb690b3fdacb3dc4086f86cd8a1a8324df95cf311703ad2fe0774f60dbfc7ec0
+crates/adt-adapters/src/lib.rs 832a08ca24e85986154283f7410dd7c571420280b995bb3cdec6b5d21fe3c4e4
+crates/adt-adapters/src/operations.rs da8519b42632760650371c11466cdbb1c2b293dee2aeddcb3f679e7e7b2959f9
+crates/adt-adapters/tests/contracts.rs 684fee839ca9d613277fd43fcfca856d52f11c8719085d971f9cc29a566c20cc
+crates/adt-core/Cargo.toml 52b1f24a3c4b81244c6e598f825f8346029c54ed52f1006101ae98517577e6ba
+crates/adt-core/README.md 725a64853ba221317afe1bdda3086f18142242c5982c82ab1bc58e2799351cb4
+crates/adt-core/src/lib.rs 7c025d290ded8e994dff49b237db14f08d280a652748a7195fda43159e4ace27
+crates/adt-core/src/models.rs 416937ad8dac37f532cfb098a6b91af5ca51eb20d2b814c055eceadf57a9fe48
+crates/adt-core/src/store.rs 073f5c7735dd67d3199270592f363f2336558303f989b1e20e7447c34ed4141f
+crates/adt-core/tests/store_flow.rs 8da53a9dd506e8f610a100554eddc7ebd88ee8affde40e8160ab25bb55715eb5
+crates/adt-server/Cargo.toml 66765a9daeef280e393bcf2d8bbdee0fcafccedc8a38a0466f58441612a4a36f
+crates/adt-server/src/config.rs 00b05c6e35c764926ec716ef7d426e967550f017b116725a06810bf574fff288
+crates/adt-server/src/lib.rs f98b718b661095f1fc85773fd070678a9497d95637d3c341ed60f86a1f4fa0d1
+crates/adt-server/src/main.rs 4098841936e29b2fc6570900857d9d2e95fc364f94dec747d2c266092f21319b
+crates/adt-server/src/mcp.rs 4c024ca139cf829f8d7ebbaa14989c6358f97b32c5b02668860e5b9214c447cf
+crates/adt-server/src/persistence.rs ece71e1f11d015cb86ba231c19565aac352b94699037c2100bf28df30d4bfb28
+crates/adt-server/src/rest.rs f2749c61c254fe942247d54aa45ec9b70d1aa8f1a73c5fcd01d76f4648ddc539
+crates/adt-server/tests/service.rs 27c704d04349d293be117e44d2ec7bcb0f318dbbeb303360a4a563bffda173e2
+docs/agent-content-workflows.md bb1460aaebd89e23d19f4b61cf667e682e6aeb65f1d88fed8ba6c29fd4a19ba3
+docs/agent-tooling-workflows.md 8cd4a4c1dfa7f6ebfb85e6fb8893720d783997be8469da0b3c133a1f194004b6
+docs/architecture/decision-multi-profile-service.md b2a8f1e527f847ea91670b2cc1541948bbf72c3b61ebf7fe1e3c2077f9caba44
+docs/architecture/service-contract.md 1084be52f9c4d0b7aa0de081e0a1bce1f22ca8c79a35f62c35d1fa49be948959
+docs/architecture/source-assessments/mcp.md e350002f5e56cdbf035a52c6faf195ad8db54ca8f93e2d991d2c14af90ee9232
+docs/architecture/source-assessments/storage.md c6743bceedcf46cc4d17efcef2a4f536c5a053de633ccc3202dca82ebd988e56
+docs/architecture/source-assessments/uar.md 1a687ec075a48adc95c2430635399a887408b2f7c25362a012ba5bcd351bc85b
+docs/mcp/service.md f9a95b023b1ca63eb114ecc08b9e1f763ea0ddb9bacf4ee47de7bfa531f52fbe
+docs/service.md 53ed351023c21313a994b6b4ace41d2e61b50308cb76683374367aef8ff31d89
+docs/storage/adapters.md 6e4c62815d28c66017c6b26abe458ecfe5a15fdd365d7910e0147acf4d4f185e
+openspec/changes/archive/2026-10-26-multi-profile-service/.openspec.yaml 63c33196de2338bdf6e21f3250c142e14ca5861ffa1e6f6d57f9775f783b11ac
+openspec/changes/archive/2026-10-26-multi-profile-service/design.md 2ee64362748ecf0128c6ae81871106cc95ff3ecb147cbf667beb19a8d8334943
+openspec/changes/archive/2026-10-26-multi-profile-service/proposal.md 56e4092ea85d3eabb09ba82d84820a73cfb7e34b3a28fa279370ad7469222014
+openspec/changes/archive/2026-10-26-multi-profile-service/specs/author-evidence/spec.md 7e37f8eb8e5b290191026e77e5dffadc54e55fdb4c670cbc59120e501519e880
+openspec/changes/archive/2026-10-26-multi-profile-service/specs/digital-twin-service/spec.md 7f49e6499622c91d88f1a3a278d2a06dfe026bae96512f30fd860cf2de0412e3
+openspec/changes/archive/2026-10-26-multi-profile-service/specs/knowledge-projections/spec.md 13669ccc26194fe1f7b150141a938eadec394d75ec44b77b3d9f01c7772d4f2f
+openspec/changes/archive/2026-10-26-multi-profile-service/tasks.md 47e76a8603eb7d33fa9b50f5024bb0196bf9ef186bbb2fe4b128abb85bfc1c29
+openspec/specs/author-evidence/spec.md fe0503efb07cbcfb1938895cc9f6ccdd1f6fa2b9643a972a505a78a1072bbc48
+openspec/specs/digital-twin-service/spec.md 2a909f68c7be0c50c67da474c1765caff607b84a36644004f780121a6f37f33c
+openspec/specs/knowledge-projections/spec.md a4c467afd3dd280ab414f2cb7cb54aa71cee120e52af15ebd87281b58551d298
+scripts/service/acceptance.mjs 18c10402192f6f2e4c87284b4118824576b95064ee4ecfbc93ff0f15fa61a6d9
+scripts/service/build.mjs fa28ef313a8a00688627bcb202d554e63dbc1abe348cea43f29f8d106efa9c8b
+scripts/service/src/acceptance.mts 309b7597591a61c37a5a90b8a8f8b6a43e8ec36c9033c6eedd89b17af9db2017
+scripts/service/tsconfig.json 0f6203bdde7398184716dbae3f08fb1420771560d59a7d31ae364a0b0686aeb3
+skills/authentic-digital-twin-content/SKILL.md b025db5888b6b68d2bb00ba8fb9ed0068cb26c37a3de2e14d658dba21eb5c517
+skills/authentic-digital-twin-content/references/annotation-scheme.md 3ef15dc6cb2a882eecffc697959dae9845e89d826a32360700ce706f20b56973
+skills/authentic-digital-twin-content/references/profile-onboarding.md bfcc1fec80cd3035b7f82dd4fde26766b127b51e16c1d91ad51539345688a3e6
+skills/authentic-digital-twin-content/references/substrate-template.md 3461256e07e95bf621b0076a8b1c6303868b045d114113b308d1cd91134a9298
+skills/authentic-digital-twin-content/references/surreal-memory-schema.md a119d9bd334829abaee05ed1eab5ff20b66744f17cb654176d7f52ddc56c738a
+skills/authentic-digital-twin-content/references/voice-extraction-process.md d48630b0d006b933d658e8439e8745893215b5838815b990d259f56cd765bf0b
+skills/authentic-digital-twin-content/templates/00-INDEX.template.md ca56cce226950ee175709dc633cbc0072da2332af9ebc76bd6c4a2acfa3be1ac
+skills/authentic-digital-twin-content/templates/STATE.template.md 54a1a7c09a9a01657c4c0a5f534e45e0839c2cc3cfb485d79bd566aa7509b54a
+skills/authentic-digital-twin-content/templates/evidence-handoff.template.md 1ab72b31df1db5e75e23946d59b0aea4a482ec0328f1749fb3e79ed555f79cdf
+skills/authentic-digital-twin-content/tooling/bundle-manifest.json e9e429703f19e5ec33e727adc86c155e873f842897fe75c9b760bc38c2b8711d
+tests/service/admin-browser.test.mjs 49f9744444714fb6b3b054c724d4490f3a4665065e3106ca1c2e4bf177557b51' ']'
++ STALE=
++ IFS=' '
++ read -r path digest
++ '[' -n .claude/rules/rust.md ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/.claude/rules/rust.md ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/.claude/rules/rust.md
+++ awk '{print $1}'
++ NOW=20be20bbebba60175a3cff39c3e75ba0f86714d1b736fda29b99b3dc36d0affa
++ '[' 20be20bbebba60175a3cff39c3e75ba0f86714d1b736fda29b99b3dc36d0affa = 20be20bbebba60175a3cff39c3e75ba0f86714d1b736fda29b99b3dc36d0affa ']'
++ IFS=' '
++ read -r path digest
++ '[' -n .gitignore ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/.gitignore ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/.gitignore
+++ awk '{print $1}'
++ NOW=dd914b6c0666719c97e3823c9e9d67429e99c2143d667ad7180ce9c48ac55759
++ '[' dd914b6c0666719c97e3823c9e9d67429e99c2143d667ad7180ce9c48ac55759 = dd914b6c0666719c97e3823c9e9d67429e99c2143d667ad7180ce9c48ac55759 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n AGENTS.md ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/AGENTS.md ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/AGENTS.md
+++ awk '{print $1}'
++ NOW=57a4946e5b471a10f815bff223db183254ad6ceb79d138b3101b2597a93e90d6
++ '[' 57a4946e5b471a10f815bff223db183254ad6ceb79d138b3101b2597a93e90d6 = 57a4946e5b471a10f815bff223db183254ad6ceb79d138b3101b2597a93e90d6 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n Cargo.lock ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/Cargo.lock ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/Cargo.lock
+++ awk '{print $1}'
++ NOW=88f6f84b550be01bc630b1edb10eff4f5a151e137f5a820a26d929c500b445a6
++ '[' 88f6f84b550be01bc630b1edb10eff4f5a151e137f5a820a26d929c500b445a6 = 88f6f84b550be01bc630b1edb10eff4f5a151e137f5a820a26d929c500b445a6 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n Cargo.toml ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/Cargo.toml ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/Cargo.toml
+++ awk '{print $1}'
++ NOW=52f64381b45df6aacfbc6e79e9d4c532f1e1481fc07c3f9c2ed4ac54a80e7da9
++ '[' 52f64381b45df6aacfbc6e79e9d4c532f1e1481fc07c3f9c2ed4ac54a80e7da9 = 52f64381b45df6aacfbc6e79e9d4c532f1e1481fc07c3f9c2ed4ac54a80e7da9 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n README.md ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/README.md ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/README.md
+++ awk '{print $1}'
++ NOW=79e9ede0efad546704a23b4781ba332c5d04019917bf3543112fd2b6a0af1823
++ '[' 79e9ede0efad546704a23b4781ba332c5d04019917bf3543112fd2b6a0af1823 = 79e9ede0efad546704a23b4781ba332c5d04019917bf3543112fd2b6a0af1823 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n apps/admin/SURFACE.md ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/apps/admin/SURFACE.md ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/apps/admin/SURFACE.md
+++ awk '{print $1}'
++ NOW=68edb1c75e43ae9618170083b57e96d7388bb4aefd202959c6b25bf27359d315
++ '[' 68edb1c75e43ae9618170083b57e96d7388bb4aefd202959c6b25bf27359d315 = 68edb1c75e43ae9618170083b57e96d7388bb4aefd202959c6b25bf27359d315 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n apps/admin/build.mjs ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/apps/admin/build.mjs ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/apps/admin/build.mjs
+++ awk '{print $1}'
++ NOW=f3b3b20cf957b4dce9d2aa5c9bfd0455acb973af309680cab45282f899480642
++ '[' f3b3b20cf957b4dce9d2aa5c9bfd0455acb973af309680cab45282f899480642 = f3b3b20cf957b4dce9d2aa5c9bfd0455acb973af309680cab45282f899480642 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n apps/admin/dist/assets/index-BKfwJ1rX.css ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/apps/admin/dist/assets/index-BKfwJ1rX.css ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/apps/admin/dist/assets/index-BKfwJ1rX.css
+++ awk '{print $1}'
++ NOW=fe873f3d048aac48be78a5c2826570e3c550f0d12997f7043c1dc94af336a30b
++ '[' fe873f3d048aac48be78a5c2826570e3c550f0d12997f7043c1dc94af336a30b = fe873f3d048aac48be78a5c2826570e3c550f0d12997f7043c1dc94af336a30b ']'
++ IFS=' '
++ read -r path digest
++ '[' -n apps/admin/dist/assets/index-CaDQiVLJ.js ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/apps/admin/dist/assets/index-CaDQiVLJ.js ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/apps/admin/dist/assets/index-CaDQiVLJ.js
+++ awk '{print $1}'
++ NOW=dfda3245e514c982deeaf02b338517427786a986552369fd43a32894b2675d35
++ '[' dfda3245e514c982deeaf02b338517427786a986552369fd43a32894b2675d35 = dfda3245e514c982deeaf02b338517427786a986552369fd43a32894b2675d35 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n apps/admin/dist/index.html ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/apps/admin/dist/index.html ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/apps/admin/dist/index.html
+++ awk '{print $1}'
++ NOW=b1bd55fcb3c2c61460ca5eb13273af450199316e1a7258772940782f92ffc139
++ '[' b1bd55fcb3c2c61460ca5eb13273af450199316e1a7258772940782f92ffc139 = b1bd55fcb3c2c61460ca5eb13273af450199316e1a7258772940782f92ffc139 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n apps/admin/index.html ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/apps/admin/index.html ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/apps/admin/index.html
+++ awk '{print $1}'
++ NOW=43a29633774baa662a4403b90d979f39528de756f0fc72b5e7e92e30e83deb16
++ '[' 43a29633774baa662a4403b90d979f39528de756f0fc72b5e7e92e30e83deb16 = 43a29633774baa662a4403b90d979f39528de756f0fc72b5e7e92e30e83deb16 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n apps/admin/package-lock.json ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/apps/admin/package-lock.json ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/apps/admin/package-lock.json
+++ awk '{print $1}'
++ NOW=3f5697556efa9196ca5ec323a70a0e1d0952118769d109bc234be6351d119c7a
++ '[' 3f5697556efa9196ca5ec323a70a0e1d0952118769d109bc234be6351d119c7a = 3f5697556efa9196ca5ec323a70a0e1d0952118769d109bc234be6351d119c7a ']'
++ IFS=' '
++ read -r path digest
++ '[' -n apps/admin/package.json ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/apps/admin/package.json ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/apps/admin/package.json
+++ awk '{print $1}'
++ NOW=74e83b41daaf5d4f29607b453cd4c67050d63ae47c3ca1c2cd123e6641fa65b6
++ '[' 74e83b41daaf5d4f29607b453cd4c67050d63ae47c3ca1c2cd123e6641fa65b6 = 74e83b41daaf5d4f29607b453cd4c67050d63ae47c3ca1c2cd123e6641fa65b6 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n apps/admin/src/App.tsx ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/apps/admin/src/App.tsx ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/apps/admin/src/App.tsx
+++ awk '{print $1}'
++ NOW=58f0ee141e4543d9b8e78d8fd4512c24dedc5dc8698bf2f67844325cc06a544e
++ '[' 58f0ee141e4543d9b8e78d8fd4512c24dedc5dc8698bf2f67844325cc06a544e = 58f0ee141e4543d9b8e78d8fd4512c24dedc5dc8698bf2f67844325cc06a544e ']'
++ IFS=' '
++ read -r path digest
++ '[' -n apps/admin/src/EvidenceForm.tsx ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/apps/admin/src/EvidenceForm.tsx ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/apps/admin/src/EvidenceForm.tsx
+++ awk '{print $1}'
++ NOW=7e988f5ddcb2cc459c4aa2aa959bedf486c0e0ec13508faa373bc4c0cae3d281
++ '[' 7e988f5ddcb2cc459c4aa2aa959bedf486c0e0ec13508faa373bc4c0cae3d281 = 7e988f5ddcb2cc459c4aa2aa959bedf486c0e0ec13508faa373bc4c0cae3d281 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n apps/admin/src/api.mts ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/apps/admin/src/api.mts ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/apps/admin/src/api.mts
+++ awk '{print $1}'
++ NOW=4fe260ea38c1b66783ea78ccf1ca2ee6a7bb3b309faa4f7833d689ef82908771
++ '[' 4fe260ea38c1b66783ea78ccf1ca2ee6a7bb3b309faa4f7833d689ef82908771 = 4fe260ea38c1b66783ea78ccf1ca2ee6a7bb3b309faa4f7833d689ef82908771 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n apps/admin/src/main.tsx ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/apps/admin/src/main.tsx ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/apps/admin/src/main.tsx
+++ awk '{print $1}'
++ NOW=c8c75a239f27b0fbfcfc5470b646bc2abe9aebcd06fa9b267b18599126a82087
++ '[' c8c75a239f27b0fbfcfc5470b646bc2abe9aebcd06fa9b267b18599126a82087 = c8c75a239f27b0fbfcfc5470b646bc2abe9aebcd06fa9b267b18599126a82087 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n apps/admin/src/style.css ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/apps/admin/src/style.css ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/apps/admin/src/style.css
+++ awk '{print $1}'
++ NOW=0b1e8754033583c2f763f20d4f958d60190cc7da0a7eb0f8aba42cf7b81b2fda
++ '[' 0b1e8754033583c2f763f20d4f958d60190cc7da0a7eb0f8aba42cf7b81b2fda = 0b1e8754033583c2f763f20d4f958d60190cc7da0a7eb0f8aba42cf7b81b2fda ']'
++ IFS=' '
++ read -r path digest
++ '[' -n apps/admin/src/vite-env.d.ts ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/apps/admin/src/vite-env.d.ts ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/apps/admin/src/vite-env.d.ts
+++ awk '{print $1}'
++ NOW=65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5
++ '[' 65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5 = 65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n apps/admin/tsconfig.json ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/apps/admin/tsconfig.json ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/apps/admin/tsconfig.json
+++ awk '{print $1}'
++ NOW=6bf253a93ead2da1c61636d971bcbeb974372040ffdc9d8df493ac48cfadf510
++ '[' 6bf253a93ead2da1c61636d971bcbeb974372040ffdc9d8df493ac48cfadf510 = 6bf253a93ead2da1c61636d971bcbeb974372040ffdc9d8df493ac48cfadf510 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n apps/admin/vite.config.mts ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/apps/admin/vite.config.mts ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/apps/admin/vite.config.mts
+++ awk '{print $1}'
++ NOW=cf0cece0911557f0825013696b436b7e886e4fbb09784099ad11d9834e176707
++ '[' cf0cece0911557f0825013696b436b7e886e4fbb09784099ad11d9834e176707 = cf0cece0911557f0825013696b436b7e886e4fbb09784099ad11d9834e176707 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n config/service.example.json ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/config/service.example.json ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/config/service.example.json
+++ awk '{print $1}'
++ NOW=d27f1617e5d42768bf91b25a6534fdccc4e47ac030eb7fe268a5c7386ab57d24
++ '[' d27f1617e5d42768bf91b25a6534fdccc4e47ac030eb7fe268a5c7386ab57d24 = d27f1617e5d42768bf91b25a6534fdccc4e47ac030eb7fe268a5c7386ab57d24 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n crates/adt-adapters/Cargo.toml ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/crates/adt-adapters/Cargo.toml ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/crates/adt-adapters/Cargo.toml
+++ awk '{print $1}'
++ NOW=0c6b7daca779e66f9c04d03ba03c0e643ba87c8837a96ad4bb4ed65f78c35783
++ '[' 0c6b7daca779e66f9c04d03ba03c0e643ba87c8837a96ad4bb4ed65f78c35783 = 0c6b7daca779e66f9c04d03ba03c0e643ba87c8837a96ad4bb4ed65f78c35783 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n crates/adt-adapters/src/config.rs ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/crates/adt-adapters/src/config.rs ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/crates/adt-adapters/src/config.rs
+++ awk '{print $1}'
++ NOW=fb690b3fdacb3dc4086f86cd8a1a8324df95cf311703ad2fe0774f60dbfc7ec0
++ '[' fb690b3fdacb3dc4086f86cd8a1a8324df95cf311703ad2fe0774f60dbfc7ec0 = fb690b3fdacb3dc4086f86cd8a1a8324df95cf311703ad2fe0774f60dbfc7ec0 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n crates/adt-adapters/src/lib.rs ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/crates/adt-adapters/src/lib.rs ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/crates/adt-adapters/src/lib.rs
+++ awk '{print $1}'
++ NOW=832a08ca24e85986154283f7410dd7c571420280b995bb3cdec6b5d21fe3c4e4
++ '[' 832a08ca24e85986154283f7410dd7c571420280b995bb3cdec6b5d21fe3c4e4 = 832a08ca24e85986154283f7410dd7c571420280b995bb3cdec6b5d21fe3c4e4 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n crates/adt-adapters/src/operations.rs ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/crates/adt-adapters/src/operations.rs ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/crates/adt-adapters/src/operations.rs
+++ awk '{print $1}'
++ NOW=da8519b42632760650371c11466cdbb1c2b293dee2aeddcb3f679e7e7b2959f9
++ '[' da8519b42632760650371c11466cdbb1c2b293dee2aeddcb3f679e7e7b2959f9 = da8519b42632760650371c11466cdbb1c2b293dee2aeddcb3f679e7e7b2959f9 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n crates/adt-adapters/tests/contracts.rs ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/crates/adt-adapters/tests/contracts.rs ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/crates/adt-adapters/tests/contracts.rs
+++ awk '{print $1}'
++ NOW=684fee839ca9d613277fd43fcfca856d52f11c8719085d971f9cc29a566c20cc
++ '[' 684fee839ca9d613277fd43fcfca856d52f11c8719085d971f9cc29a566c20cc = 684fee839ca9d613277fd43fcfca856d52f11c8719085d971f9cc29a566c20cc ']'
++ IFS=' '
++ read -r path digest
++ '[' -n crates/adt-core/Cargo.toml ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/crates/adt-core/Cargo.toml ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/crates/adt-core/Cargo.toml
+++ awk '{print $1}'
++ NOW=52b1f24a3c4b81244c6e598f825f8346029c54ed52f1006101ae98517577e6ba
++ '[' 52b1f24a3c4b81244c6e598f825f8346029c54ed52f1006101ae98517577e6ba = 52b1f24a3c4b81244c6e598f825f8346029c54ed52f1006101ae98517577e6ba ']'
++ IFS=' '
++ read -r path digest
++ '[' -n crates/adt-core/README.md ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/crates/adt-core/README.md ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/crates/adt-core/README.md
+++ awk '{print $1}'
++ NOW=725a64853ba221317afe1bdda3086f18142242c5982c82ab1bc58e2799351cb4
++ '[' 725a64853ba221317afe1bdda3086f18142242c5982c82ab1bc58e2799351cb4 = 725a64853ba221317afe1bdda3086f18142242c5982c82ab1bc58e2799351cb4 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n crates/adt-core/src/lib.rs ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/crates/adt-core/src/lib.rs ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/crates/adt-core/src/lib.rs
+++ awk '{print $1}'
++ NOW=7c025d290ded8e994dff49b237db14f08d280a652748a7195fda43159e4ace27
++ '[' 7c025d290ded8e994dff49b237db14f08d280a652748a7195fda43159e4ace27 = 7c025d290ded8e994dff49b237db14f08d280a652748a7195fda43159e4ace27 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n crates/adt-core/src/models.rs ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/crates/adt-core/src/models.rs ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/crates/adt-core/src/models.rs
+++ awk '{print $1}'
++ NOW=416937ad8dac37f532cfb098a6b91af5ca51eb20d2b814c055eceadf57a9fe48
++ '[' 416937ad8dac37f532cfb098a6b91af5ca51eb20d2b814c055eceadf57a9fe48 = 416937ad8dac37f532cfb098a6b91af5ca51eb20d2b814c055eceadf57a9fe48 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n crates/adt-core/src/store.rs ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/crates/adt-core/src/store.rs ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/crates/adt-core/src/store.rs
+++ awk '{print $1}'
++ NOW=073f5c7735dd67d3199270592f363f2336558303f989b1e20e7447c34ed4141f
++ '[' 073f5c7735dd67d3199270592f363f2336558303f989b1e20e7447c34ed4141f = 073f5c7735dd67d3199270592f363f2336558303f989b1e20e7447c34ed4141f ']'
++ IFS=' '
++ read -r path digest
++ '[' -n crates/adt-core/tests/store_flow.rs ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/crates/adt-core/tests/store_flow.rs ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/crates/adt-core/tests/store_flow.rs
+++ awk '{print $1}'
++ NOW=8da53a9dd506e8f610a100554eddc7ebd88ee8affde40e8160ab25bb55715eb5
++ '[' 8da53a9dd506e8f610a100554eddc7ebd88ee8affde40e8160ab25bb55715eb5 = 8da53a9dd506e8f610a100554eddc7ebd88ee8affde40e8160ab25bb55715eb5 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n crates/adt-server/Cargo.toml ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/crates/adt-server/Cargo.toml ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/crates/adt-server/Cargo.toml
+++ awk '{print $1}'
++ NOW=66765a9daeef280e393bcf2d8bbdee0fcafccedc8a38a0466f58441612a4a36f
++ '[' 66765a9daeef280e393bcf2d8bbdee0fcafccedc8a38a0466f58441612a4a36f = 66765a9daeef280e393bcf2d8bbdee0fcafccedc8a38a0466f58441612a4a36f ']'
++ IFS=' '
++ read -r path digest
++ '[' -n crates/adt-server/src/config.rs ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/crates/adt-server/src/config.rs ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/crates/adt-server/src/config.rs
+++ awk '{print $1}'
++ NOW=00b05c6e35c764926ec716ef7d426e967550f017b116725a06810bf574fff288
++ '[' 00b05c6e35c764926ec716ef7d426e967550f017b116725a06810bf574fff288 = 00b05c6e35c764926ec716ef7d426e967550f017b116725a06810bf574fff288 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n crates/adt-server/src/lib.rs ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/crates/adt-server/src/lib.rs ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/crates/adt-server/src/lib.rs
+++ awk '{print $1}'
++ NOW=f98b718b661095f1fc85773fd070678a9497d95637d3c341ed60f86a1f4fa0d1
++ '[' f98b718b661095f1fc85773fd070678a9497d95637d3c341ed60f86a1f4fa0d1 = f98b718b661095f1fc85773fd070678a9497d95637d3c341ed60f86a1f4fa0d1 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n crates/adt-server/src/main.rs ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/crates/adt-server/src/main.rs ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/crates/adt-server/src/main.rs
+++ awk '{print $1}'
++ NOW=4098841936e29b2fc6570900857d9d2e95fc364f94dec747d2c266092f21319b
++ '[' 4098841936e29b2fc6570900857d9d2e95fc364f94dec747d2c266092f21319b = 4098841936e29b2fc6570900857d9d2e95fc364f94dec747d2c266092f21319b ']'
++ IFS=' '
++ read -r path digest
++ '[' -n crates/adt-server/src/mcp.rs ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/crates/adt-server/src/mcp.rs ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/crates/adt-server/src/mcp.rs
+++ awk '{print $1}'
++ NOW=4c024ca139cf829f8d7ebbaa14989c6358f97b32c5b02668860e5b9214c447cf
++ '[' 4c024ca139cf829f8d7ebbaa14989c6358f97b32c5b02668860e5b9214c447cf = 4c024ca139cf829f8d7ebbaa14989c6358f97b32c5b02668860e5b9214c447cf ']'
++ IFS=' '
++ read -r path digest
++ '[' -n crates/adt-server/src/persistence.rs ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/crates/adt-server/src/persistence.rs ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/crates/adt-server/src/persistence.rs
+++ awk '{print $1}'
++ NOW=ece71e1f11d015cb86ba231c19565aac352b94699037c2100bf28df30d4bfb28
++ '[' ece71e1f11d015cb86ba231c19565aac352b94699037c2100bf28df30d4bfb28 = ece71e1f11d015cb86ba231c19565aac352b94699037c2100bf28df30d4bfb28 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n crates/adt-server/src/rest.rs ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/crates/adt-server/src/rest.rs ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/crates/adt-server/src/rest.rs
+++ awk '{print $1}'
++ NOW=f2749c61c254fe942247d54aa45ec9b70d1aa8f1a73c5fcd01d76f4648ddc539
++ '[' f2749c61c254fe942247d54aa45ec9b70d1aa8f1a73c5fcd01d76f4648ddc539 = f2749c61c254fe942247d54aa45ec9b70d1aa8f1a73c5fcd01d76f4648ddc539 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n crates/adt-server/tests/service.rs ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/crates/adt-server/tests/service.rs ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/crates/adt-server/tests/service.rs
+++ awk '{print $1}'
++ NOW=27c704d04349d293be117e44d2ec7bcb0f318dbbeb303360a4a563bffda173e2
++ '[' 27c704d04349d293be117e44d2ec7bcb0f318dbbeb303360a4a563bffda173e2 = 27c704d04349d293be117e44d2ec7bcb0f318dbbeb303360a4a563bffda173e2 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n docs/agent-content-workflows.md ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/docs/agent-content-workflows.md ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/docs/agent-content-workflows.md
+++ awk '{print $1}'
++ NOW=bb1460aaebd89e23d19f4b61cf667e682e6aeb65f1d88fed8ba6c29fd4a19ba3
++ '[' bb1460aaebd89e23d19f4b61cf667e682e6aeb65f1d88fed8ba6c29fd4a19ba3 = bb1460aaebd89e23d19f4b61cf667e682e6aeb65f1d88fed8ba6c29fd4a19ba3 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n docs/agent-tooling-workflows.md ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/docs/agent-tooling-workflows.md ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/docs/agent-tooling-workflows.md
+++ awk '{print $1}'
++ NOW=8cd4a4c1dfa7f6ebfb85e6fb8893720d783997be8469da0b3c133a1f194004b6
++ '[' 8cd4a4c1dfa7f6ebfb85e6fb8893720d783997be8469da0b3c133a1f194004b6 = 8cd4a4c1dfa7f6ebfb85e6fb8893720d783997be8469da0b3c133a1f194004b6 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n docs/architecture/decision-multi-profile-service.md ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/docs/architecture/decision-multi-profile-service.md ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/docs/architecture/decision-multi-profile-service.md
+++ awk '{print $1}'
++ NOW=b2a8f1e527f847ea91670b2cc1541948bbf72c3b61ebf7fe1e3c2077f9caba44
++ '[' b2a8f1e527f847ea91670b2cc1541948bbf72c3b61ebf7fe1e3c2077f9caba44 = b2a8f1e527f847ea91670b2cc1541948bbf72c3b61ebf7fe1e3c2077f9caba44 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n docs/architecture/service-contract.md ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/docs/architecture/service-contract.md ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/docs/architecture/service-contract.md
+++ awk '{print $1}'
++ NOW=1084be52f9c4d0b7aa0de081e0a1bce1f22ca8c79a35f62c35d1fa49be948959
++ '[' 1084be52f9c4d0b7aa0de081e0a1bce1f22ca8c79a35f62c35d1fa49be948959 = 1084be52f9c4d0b7aa0de081e0a1bce1f22ca8c79a35f62c35d1fa49be948959 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n docs/architecture/source-assessments/mcp.md ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/docs/architecture/source-assessments/mcp.md ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/docs/architecture/source-assessments/mcp.md
+++ awk '{print $1}'
++ NOW=e350002f5e56cdbf035a52c6faf195ad8db54ca8f93e2d991d2c14af90ee9232
++ '[' e350002f5e56cdbf035a52c6faf195ad8db54ca8f93e2d991d2c14af90ee9232 = e350002f5e56cdbf035a52c6faf195ad8db54ca8f93e2d991d2c14af90ee9232 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n docs/architecture/source-assessments/storage.md ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/docs/architecture/source-assessments/storage.md ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/docs/architecture/source-assessments/storage.md
+++ awk '{print $1}'
++ NOW=c6743bceedcf46cc4d17efcef2a4f536c5a053de633ccc3202dca82ebd988e56
++ '[' c6743bceedcf46cc4d17efcef2a4f536c5a053de633ccc3202dca82ebd988e56 = c6743bceedcf46cc4d17efcef2a4f536c5a053de633ccc3202dca82ebd988e56 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n docs/architecture/source-assessments/uar.md ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/docs/architecture/source-assessments/uar.md ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/docs/architecture/source-assessments/uar.md
+++ awk '{print $1}'
++ NOW=1a687ec075a48adc95c2430635399a887408b2f7c25362a012ba5bcd351bc85b
++ '[' 1a687ec075a48adc95c2430635399a887408b2f7c25362a012ba5bcd351bc85b = 1a687ec075a48adc95c2430635399a887408b2f7c25362a012ba5bcd351bc85b ']'
++ IFS=' '
++ read -r path digest
++ '[' -n docs/mcp/service.md ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/docs/mcp/service.md ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/docs/mcp/service.md
+++ awk '{print $1}'
++ NOW=f9a95b023b1ca63eb114ecc08b9e1f763ea0ddb9bacf4ee47de7bfa531f52fbe
++ '[' f9a95b023b1ca63eb114ecc08b9e1f763ea0ddb9bacf4ee47de7bfa531f52fbe = f9a95b023b1ca63eb114ecc08b9e1f763ea0ddb9bacf4ee47de7bfa531f52fbe ']'
++ IFS=' '
++ read -r path digest
++ '[' -n docs/service.md ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/docs/service.md ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/docs/service.md
+++ awk '{print $1}'
++ NOW=53ed351023c21313a994b6b4ace41d2e61b50308cb76683374367aef8ff31d89
++ '[' 53ed351023c21313a994b6b4ace41d2e61b50308cb76683374367aef8ff31d89 = 53ed351023c21313a994b6b4ace41d2e61b50308cb76683374367aef8ff31d89 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n docs/storage/adapters.md ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/docs/storage/adapters.md ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/docs/storage/adapters.md
+++ awk '{print $1}'
++ NOW=6e4c62815d28c66017c6b26abe458ecfe5a15fdd365d7910e0147acf4d4f185e
++ '[' 6e4c62815d28c66017c6b26abe458ecfe5a15fdd365d7910e0147acf4d4f185e = 6e4c62815d28c66017c6b26abe458ecfe5a15fdd365d7910e0147acf4d4f185e ']'
++ IFS=' '
++ read -r path digest
++ '[' -n openspec/changes/archive/2026-10-26-multi-profile-service/.openspec.yaml ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/openspec/changes/archive/2026-10-26-multi-profile-service/.openspec.yaml ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/openspec/changes/archive/2026-10-26-multi-profile-service/.openspec.yaml
+++ awk '{print $1}'
++ NOW=63c33196de2338bdf6e21f3250c142e14ca5861ffa1e6f6d57f9775f783b11ac
++ '[' 63c33196de2338bdf6e21f3250c142e14ca5861ffa1e6f6d57f9775f783b11ac = 63c33196de2338bdf6e21f3250c142e14ca5861ffa1e6f6d57f9775f783b11ac ']'
++ IFS=' '
++ read -r path digest
++ '[' -n openspec/changes/archive/2026-10-26-multi-profile-service/design.md ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/openspec/changes/archive/2026-10-26-multi-profile-service/design.md ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/openspec/changes/archive/2026-10-26-multi-profile-service/design.md
+++ awk '{print $1}'
++ NOW=2ee64362748ecf0128c6ae81871106cc95ff3ecb147cbf667beb19a8d8334943
++ '[' 2ee64362748ecf0128c6ae81871106cc95ff3ecb147cbf667beb19a8d8334943 = 2ee64362748ecf0128c6ae81871106cc95ff3ecb147cbf667beb19a8d8334943 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n openspec/changes/archive/2026-10-26-multi-profile-service/proposal.md ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/openspec/changes/archive/2026-10-26-multi-profile-service/proposal.md ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/openspec/changes/archive/2026-10-26-multi-profile-service/proposal.md
+++ awk '{print $1}'
++ NOW=56e4092ea85d3eabb09ba82d84820a73cfb7e34b3a28fa279370ad7469222014
++ '[' 56e4092ea85d3eabb09ba82d84820a73cfb7e34b3a28fa279370ad7469222014 = 56e4092ea85d3eabb09ba82d84820a73cfb7e34b3a28fa279370ad7469222014 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n openspec/changes/archive/2026-10-26-multi-profile-service/specs/author-evidence/spec.md ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/openspec/changes/archive/2026-10-26-multi-profile-service/specs/author-evidence/spec.md ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/openspec/changes/archive/2026-10-26-multi-profile-service/specs/author-evidence/spec.md
+++ awk '{print $1}'
++ NOW=7e37f8eb8e5b290191026e77e5dffadc54e55fdb4c670cbc59120e501519e880
++ '[' 7e37f8eb8e5b290191026e77e5dffadc54e55fdb4c670cbc59120e501519e880 = 7e37f8eb8e5b290191026e77e5dffadc54e55fdb4c670cbc59120e501519e880 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n openspec/changes/archive/2026-10-26-multi-profile-service/specs/digital-twin-service/spec.md ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/openspec/changes/archive/2026-10-26-multi-profile-service/specs/digital-twin-service/spec.md ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/openspec/changes/archive/2026-10-26-multi-profile-service/specs/digital-twin-service/spec.md
+++ awk '{print $1}'
++ NOW=7f49e6499622c91d88f1a3a278d2a06dfe026bae96512f30fd860cf2de0412e3
++ '[' 7f49e6499622c91d88f1a3a278d2a06dfe026bae96512f30fd860cf2de0412e3 = 7f49e6499622c91d88f1a3a278d2a06dfe026bae96512f30fd860cf2de0412e3 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n openspec/changes/archive/2026-10-26-multi-profile-service/specs/knowledge-projections/spec.md ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/openspec/changes/archive/2026-10-26-multi-profile-service/specs/knowledge-projections/spec.md ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/openspec/changes/archive/2026-10-26-multi-profile-service/specs/knowledge-projections/spec.md
+++ awk '{print $1}'
++ NOW=13669ccc26194fe1f7b150141a938eadec394d75ec44b77b3d9f01c7772d4f2f
++ '[' 13669ccc26194fe1f7b150141a938eadec394d75ec44b77b3d9f01c7772d4f2f = 13669ccc26194fe1f7b150141a938eadec394d75ec44b77b3d9f01c7772d4f2f ']'
++ IFS=' '
++ read -r path digest
++ '[' -n openspec/changes/archive/2026-10-26-multi-profile-service/tasks.md ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/openspec/changes/archive/2026-10-26-multi-profile-service/tasks.md ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/openspec/changes/archive/2026-10-26-multi-profile-service/tasks.md
+++ awk '{print $1}'
++ NOW=47e76a8603eb7d33fa9b50f5024bb0196bf9ef186bbb2fe4b128abb85bfc1c29
++ '[' 47e76a8603eb7d33fa9b50f5024bb0196bf9ef186bbb2fe4b128abb85bfc1c29 = 47e76a8603eb7d33fa9b50f5024bb0196bf9ef186bbb2fe4b128abb85bfc1c29 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n openspec/specs/author-evidence/spec.md ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/openspec/specs/author-evidence/spec.md ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/openspec/specs/author-evidence/spec.md
+++ awk '{print $1}'
++ NOW=fe0503efb07cbcfb1938895cc9f6ccdd1f6fa2b9643a972a505a78a1072bbc48
++ '[' fe0503efb07cbcfb1938895cc9f6ccdd1f6fa2b9643a972a505a78a1072bbc48 = fe0503efb07cbcfb1938895cc9f6ccdd1f6fa2b9643a972a505a78a1072bbc48 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n openspec/specs/digital-twin-service/spec.md ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/openspec/specs/digital-twin-service/spec.md ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/openspec/specs/digital-twin-service/spec.md
+++ awk '{print $1}'
++ NOW=2a909f68c7be0c50c67da474c1765caff607b84a36644004f780121a6f37f33c
++ '[' 2a909f68c7be0c50c67da474c1765caff607b84a36644004f780121a6f37f33c = 2a909f68c7be0c50c67da474c1765caff607b84a36644004f780121a6f37f33c ']'
++ IFS=' '
++ read -r path digest
++ '[' -n openspec/specs/knowledge-projections/spec.md ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/openspec/specs/knowledge-projections/spec.md ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/openspec/specs/knowledge-projections/spec.md
+++ awk '{print $1}'
++ NOW=a4c467afd3dd280ab414f2cb7cb54aa71cee120e52af15ebd87281b58551d298
++ '[' a4c467afd3dd280ab414f2cb7cb54aa71cee120e52af15ebd87281b58551d298 = a4c467afd3dd280ab414f2cb7cb54aa71cee120e52af15ebd87281b58551d298 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n scripts/service/acceptance.mjs ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/scripts/service/acceptance.mjs ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/scripts/service/acceptance.mjs
+++ awk '{print $1}'
++ NOW=18c10402192f6f2e4c87284b4118824576b95064ee4ecfbc93ff0f15fa61a6d9
++ '[' 18c10402192f6f2e4c87284b4118824576b95064ee4ecfbc93ff0f15fa61a6d9 = 18c10402192f6f2e4c87284b4118824576b95064ee4ecfbc93ff0f15fa61a6d9 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n scripts/service/build.mjs ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/scripts/service/build.mjs ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/scripts/service/build.mjs
+++ awk '{print $1}'
++ NOW=fa28ef313a8a00688627bcb202d554e63dbc1abe348cea43f29f8d106efa9c8b
++ '[' fa28ef313a8a00688627bcb202d554e63dbc1abe348cea43f29f8d106efa9c8b = fa28ef313a8a00688627bcb202d554e63dbc1abe348cea43f29f8d106efa9c8b ']'
++ IFS=' '
++ read -r path digest
++ '[' -n scripts/service/src/acceptance.mts ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/scripts/service/src/acceptance.mts ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/scripts/service/src/acceptance.mts
+++ awk '{print $1}'
++ NOW=309b7597591a61c37a5a90b8a8f8b6a43e8ec36c9033c6eedd89b17af9db2017
++ '[' 309b7597591a61c37a5a90b8a8f8b6a43e8ec36c9033c6eedd89b17af9db2017 = 309b7597591a61c37a5a90b8a8f8b6a43e8ec36c9033c6eedd89b17af9db2017 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n scripts/service/tsconfig.json ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/scripts/service/tsconfig.json ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/scripts/service/tsconfig.json
+++ awk '{print $1}'
++ NOW=0f6203bdde7398184716dbae3f08fb1420771560d59a7d31ae364a0b0686aeb3
++ '[' 0f6203bdde7398184716dbae3f08fb1420771560d59a7d31ae364a0b0686aeb3 = 0f6203bdde7398184716dbae3f08fb1420771560d59a7d31ae364a0b0686aeb3 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n skills/authentic-digital-twin-content/SKILL.md ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/skills/authentic-digital-twin-content/SKILL.md ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/skills/authentic-digital-twin-content/SKILL.md
+++ awk '{print $1}'
++ NOW=b025db5888b6b68d2bb00ba8fb9ed0068cb26c37a3de2e14d658dba21eb5c517
++ '[' b025db5888b6b68d2bb00ba8fb9ed0068cb26c37a3de2e14d658dba21eb5c517 = b025db5888b6b68d2bb00ba8fb9ed0068cb26c37a3de2e14d658dba21eb5c517 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n skills/authentic-digital-twin-content/references/annotation-scheme.md ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/skills/authentic-digital-twin-content/references/annotation-scheme.md ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/skills/authentic-digital-twin-content/references/annotation-scheme.md
+++ awk '{print $1}'
++ NOW=3ef15dc6cb2a882eecffc697959dae9845e89d826a32360700ce706f20b56973
++ '[' 3ef15dc6cb2a882eecffc697959dae9845e89d826a32360700ce706f20b56973 = 3ef15dc6cb2a882eecffc697959dae9845e89d826a32360700ce706f20b56973 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n skills/authentic-digital-twin-content/references/profile-onboarding.md ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/skills/authentic-digital-twin-content/references/profile-onboarding.md ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/skills/authentic-digital-twin-content/references/profile-onboarding.md
+++ awk '{print $1}'
++ NOW=bfcc1fec80cd3035b7f82dd4fde26766b127b51e16c1d91ad51539345688a3e6
++ '[' bfcc1fec80cd3035b7f82dd4fde26766b127b51e16c1d91ad51539345688a3e6 = bfcc1fec80cd3035b7f82dd4fde26766b127b51e16c1d91ad51539345688a3e6 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n skills/authentic-digital-twin-content/references/substrate-template.md ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/skills/authentic-digital-twin-content/references/substrate-template.md ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/skills/authentic-digital-twin-content/references/substrate-template.md
+++ awk '{print $1}'
++ NOW=3461256e07e95bf621b0076a8b1c6303868b045d114113b308d1cd91134a9298
++ '[' 3461256e07e95bf621b0076a8b1c6303868b045d114113b308d1cd91134a9298 = 3461256e07e95bf621b0076a8b1c6303868b045d114113b308d1cd91134a9298 ']'
++ IFS=' '
++ read -r path digest
++ '[' -n skills/authentic-digital-twin-content/references/surreal-memory-schema.md ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/skills/authentic-digital-twin-content/references/surreal-memory-schema.md ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/skills/authentic-digital-twin-content/references/surreal-memory-schema.md
+++ awk '{print $1}'
++ NOW=a119d9bd334829abaee05ed1eab5ff20b66744f17cb654176d7f52ddc56c738a
++ '[' a119d9bd334829abaee05ed1eab5ff20b66744f17cb654176d7f52ddc56c738a = a119d9bd334829abaee05ed1eab5ff20b66744f17cb654176d7f52ddc56c738a ']'
++ IFS=' '
++ read -r path digest
++ '[' -n skills/authentic-digital-twin-content/references/voice-extraction-process.md ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/skills/authentic-digital-twin-content/references/voice-extraction-process.md ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/skills/authentic-digital-twin-content/references/voice-extraction-process.md
+++ awk '{print $1}'
++ NOW=d48630b0d006b933d658e8439e8745893215b5838815b990d259f56cd765bf0b
++ '[' d48630b0d006b933d658e8439e8745893215b5838815b990d259f56cd765bf0b = d48630b0d006b933d658e8439e8745893215b5838815b990d259f56cd765bf0b ']'
++ IFS=' '
++ read -r path digest
++ '[' -n skills/authentic-digital-twin-content/templates/00-INDEX.template.md ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/skills/authentic-digital-twin-content/templates/00-INDEX.template.md ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/skills/authentic-digital-twin-content/templates/00-INDEX.template.md
+++ awk '{print $1}'
++ NOW=ca56cce226950ee175709dc633cbc0072da2332af9ebc76bd6c4a2acfa3be1ac
++ '[' ca56cce226950ee175709dc633cbc0072da2332af9ebc76bd6c4a2acfa3be1ac = ca56cce226950ee175709dc633cbc0072da2332af9ebc76bd6c4a2acfa3be1ac ']'
++ IFS=' '
++ read -r path digest
++ '[' -n skills/authentic-digital-twin-content/templates/STATE.template.md ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/skills/authentic-digital-twin-content/templates/STATE.template.md ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/skills/authentic-digital-twin-content/templates/STATE.template.md
+++ awk '{print $1}'
++ NOW=54a1a7c09a9a01657c4c0a5f534e45e0839c2cc3cfb485d79bd566aa7509b54a
++ '[' 54a1a7c09a9a01657c4c0a5f534e45e0839c2cc3cfb485d79bd566aa7509b54a = 54a1a7c09a9a01657c4c0a5f534e45e0839c2cc3cfb485d79bd566aa7509b54a ']'
++ IFS=' '
++ read -r path digest
++ '[' -n skills/authentic-digital-twin-content/templates/evidence-handoff.template.md ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/skills/authentic-digital-twin-content/templates/evidence-handoff.template.md ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/skills/authentic-digital-twin-content/templates/evidence-handoff.template.md
+++ awk '{print $1}'
++ NOW=1ab72b31df1db5e75e23946d59b0aea4a482ec0328f1749fb3e79ed555f79cdf
++ '[' 1ab72b31df1db5e75e23946d59b0aea4a482ec0328f1749fb3e79ed555f79cdf = 1ab72b31df1db5e75e23946d59b0aea4a482ec0328f1749fb3e79ed555f79cdf ']'
++ IFS=' '
++ read -r path digest
++ '[' -n skills/authentic-digital-twin-content/tooling/bundle-manifest.json ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/skills/authentic-digital-twin-content/tooling/bundle-manifest.json ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/skills/authentic-digital-twin-content/tooling/bundle-manifest.json
+++ awk '{print $1}'
++ NOW=e9e429703f19e5ec33e727adc86c155e873f842897fe75c9b760bc38c2b8711d
++ '[' e9e429703f19e5ec33e727adc86c155e873f842897fe75c9b760bc38c2b8711d = e9e429703f19e5ec33e727adc86c155e873f842897fe75c9b760bc38c2b8711d ']'
++ IFS=' '
++ read -r path digest
++ '[' -n tests/service/admin-browser.test.mjs ']'
++ '[' '!' -f /private/tmp/adt-multi-profile-service/tests/service/admin-browser.test.mjs ']'
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/tests/service/admin-browser.test.mjs
+++ awk '{print $1}'
++ NOW=49f9744444714fb6b3b054c724d4490f3a4665065e3106ca1c2e4bf177557b51
++ '[' 49f9744444714fb6b3b054c724d4490f3a4665065e3106ca1c2e4bf177557b51 = 49f9744444714fb6b3b054c724d4490f3a4665065e3106ca1c2e4bf177557b51 ']'
++ IFS=' '
++ read -r path digest
++ '[' -z '' ']'
+++ jq -r '[.scenarioMatrix[].id] | join(" ")' /private/tmp/adt-multi-profile-service/.kbd-orchestrator/phases/multi-profile-service/adopted-contract.json
++ REQUIRED='ADT-01 ADT-02 ADT-03 ADT-04 ADT-05 ADT-06 ADT-07 ADT-08'
+++ jq -r --arg req 'ADT-01 ADT-02 ADT-03 ADT-04 ADT-05 ADT-06 ADT-07 ADT-08' '
+  ($req | split(" ")) as $required
+  | (.scenarios // []) as $entries
+  | [ $required[] as $s | select([$entries[] | select(.id == $s or (.id | startswith($s + "-")))] | length == 0) | "missing-scenario:" + $s ] as $missing
+  | [ $entries[] | select((.attempted // "" | length) == 0 or (.observed // "" | length) == 0 or (.evidence // "" | length) == 0) | "empty-evidence:" + .id ] as $empty
+  | [ $entries[] | select(.status == "FAIL") | .id ] as $failed
+  | [ $entries[] | select(.status != "PASS" and .status != "FAIL") | "not-pass:" + .id + "(" + (.status // "null") + ")" ] as $notpass
+  | [$missing[], $empty[]] as $blocked1
+  | if ($failed | length) > 0 then "FAIL " + ($failed | join(","))
+     elif ($blocked1 | length) > 0 then "BLOCKED " + ($blocked1 | join(","))
+     elif ($notpass | length) > 0 then "BLOCKED " + ($notpass | join(","))
+     else "PASS" end
+' /private/tmp/adt-multi-profile-service/.kbd-orchestrator/phases/multi-profile-service/boundary-results.json
++ ANALYSIS=PASS
++ case "$ANALYSIS" in
+++ jq -r --arg p multi-profile-service --arg r phase-3b-substrate-hardening-20261026T085321Z --arg c 7870d11ccc242ecd34614f59d1f572731deba779a82951ffb2b3f561203da8ee '
+  [(.decisions // {})[] | select(.summary | contains("PHASE-CLOSED phase=" + $p + " verdict=PASS")
+                                 and contains("run=" + $r) and contains("contract=" + $c))] | length'
+++ printf %s '{
+  "schemaVersion": "2",
+  "projectId": "fc7e5931-e8c0-49de-9cd6-5a491afe5fe7",
+  "runId": "phase-3b-substrate-hardening-20261026T085321Z",
+  "revision": 60,
+  "frontier": {
+    "464b5e51-b329-43fd-93b7-ba899d827cd0": 56,
+    "f480dc0e-b72c-4dda-88fc-06aeedbfa3f8": 4
+  },
+  "replicaHeads": {
+    "464b5e51-b329-43fd-93b7-ba899d827cd0": {
+      "eventId": "a370f880-16d3-466a-8810-bf16dfa7a1a4",
+      "integrityHash": "69bfee9c0e9c46c5932deff0fcdb4f6e62c0114fa6a4d848f88bd23887d34c89",
+      "lamport": 56
+    },
+    "f480dc0e-b72c-4dda-88fc-06aeedbfa3f8": {
+      "eventId": "dbc68f1c-f476-45a9-a328-0a10ee71b187",
+      "integrityHash": "f18c2816ce4b6661d76adbce342d66c9dac4af2f5ce9e18c4ed0bcd3f020115c",
+      "lamport": 4
+    }
+  },
+  "lastEventId": "a370f880-16d3-466a-8810-bf16dfa7a1a4",
+  "lastEventHash": "69bfee9c0e9c46c5932deff0fcdb4f6e62c0114fa6a4d848f88bd23887d34c89",
+  "lastEventAt": "2026-10-26T12:41:19.329698Z",
+  "phaseDefinitionOrder": [
+    "phase-1-distribution-compliance",
+    "phase-2-substrate-enrichment",
+    "phase-3-voice-validation",
+    "phase-3b-substrate-hardening",
+    "phase-4",
+    "phase-5",
+    "multi-profile-service"
+  ],
+  "lifecycle": "ready",
+  "planRevision": 1,
+  "checkpoint": null,
+  "exactNextWork": "Assess multi-profile HTTP service and onboarding against source APIs",
+  "activePath": {
+    "phasePath": [
+      "multi-profile-service"
+    ],
+    "phaseId": "multi-profile-service",
+    "stageId": "reflect",
+    "changeId": null,
+    "taskId": null,
+    "commit": "9b1c86d1381aa57f86e4765bbebdba9f8b38ce89"
+  },
+  "phases": {
+    "multi-profile-service": {
+      "id": "multi-profile-service",
+      "slug": "multi-profile-service",
+      "title": "Reusable multi-profile digital twin service",
+      "parentPhaseId": null,
+      "status": "pending",
+      "stages": {
+        "assess": {
+          "id": "assess",
+          "title": "Source and capability assessment",
+          "sequence": 0,
+          "status": "complete"
+        },
+        "execute": {
+          "id": "execute",
+          "title": "Execute local vertical slice",
+          "sequence": 3,
+          "status": "complete"
+        },
+        "plan": {
+          "id": "plan",
+          "title": "Reviewed finite implementation plan",
+          "sequence": 3,
+          "status": "complete"
+        },
+        "reflect": {
+          "id": "reflect",
+          "title": "Reflect on verified local vertical slice",
+          "sequence": 4,
+          "status": "in_progress"
+        }
+      },
+      "changes": {
+        "multi-profile-service": {
+          "id": "multi-profile-service",
+          "title": "Multi-profile evidence administration vertical slice",
+          "sequence": 0,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {
+            "1": {
+              "id": "1",
+              "title": "1.1 Freeze reviewed service and evidence contracts, source-backed architecture and adopted acceptance scenarios; verify OpenSpec validation and KBD readiness.",
+              "sequence": 0,
+              "status": "complete",
+              "summary": null
+            },
+            "2": {
+              "id": "2",
+              "title": "2.1 Implement durable scoped profile/evidence/jobs with reviewed spans, revocation and version fences, plus synthetic integration cases and API documentation; verify through ADT-01 to ADT-04 and ADT-08 at the boundary.",
+              "sequence": 1,
+              "status": "complete",
+              "summary": "Implemented and verified at local integration boundary; see phase verification.md and independent confirmation receipts."
+            },
+            "3": {
+              "id": "3",
+              "title": "2.2 Implement Axum REST and HTTP-only MCP with authenticated persistent session/event recovery and metadata-only replay, plus protocol integration tests and revision matrix; verify ADT-01, ADT-04 and ADT-05 at the boundary.",
+              "sequence": 2,
+              "status": "complete",
+              "summary": "Implemented and verified at local integration boundary; see phase verification.md and independent confirmation receipts."
+            },
+            "4": {
+              "id": "4",
+              "title": "2.3 Implement React 19 administration and its browser acceptance scenarios, accessibility states and surface brief; verify the real server flow in ADT-06 at the boundary.",
+              "sequence": 3,
+              "status": "complete",
+              "summary": "Implemented and verified at local integration boundary; see phase verification.md and independent confirmation receipts."
+            },
+            "5": {
+              "id": "5",
+              "title": "2.4 Implement explicit optional UAR/remote-memory/EdgeQuake adapter contracts, configuration validation and capability receipts with tests/docs; verify local ADT-07 and preserve remote compatibility as NOT RUN.",
+              "sequence": 4,
+              "status": "complete",
+              "summary": "Implemented and verified at local integration boundary; see phase verification.md and independent confirmation receipts."
+            },
+            "6": {
+              "id": "6",
+              "title": "2.5 Update portable multi-profile onboarding, authorized source/team handoffs, span eligibility and held-out evaluation guidance with synthetic worked scenarios; verify ADT-08 and distributable source consistency at the boundary.",
+              "sequence": 5,
+              "status": "complete",
+              "summary": "Implemented and verified at local integration boundary; see phase verification.md and independent confirmation receipts."
+            },
+            "7": {
+              "id": "7",
+              "title": "3.1 Integrate manifests, shared contracts, static admin assets, configuration examples and a portable acceptance entrypoint; verify all planned production files form one usable service before boundary execution.",
+              "sequence": 6,
+              "status": "complete",
+              "summary": "Implemented and verified at local integration boundary; see phase verification.md and independent confirmation receipts."
+            },
+            "8": {
+              "id": "8",
+              "title": "3.2 Run the consolidated production-path acceptance and independent security/evaluation/UI review; record observed results, bounded corrections, remaining external gates and KBD reflection.",
+              "sequence": 7,
+              "status": "complete",
+              "summary": "Implemented and verified at local integration boundary; see phase verification.md and independent confirmation receipts."
+            }
+          }
+        }
+      },
+      "legacyReadOnly": false
+    },
+    "phase-1-distribution-compliance": {
+      "id": "phase-1-distribution-compliance",
+      "slug": "phase-1-distribution-compliance",
+      "title": "phase-1-distribution-compliance",
+      "parentPhaseId": null,
+      "status": "complete",
+      "stages": {},
+      "changes": {
+        "change-A-spec-compliance": {
+          "id": "change-A-spec-compliance",
+          "title": "change-A-spec-compliance",
+          "sequence": 0,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-B-plugin-packaging": {
+          "id": "change-B-plugin-packaging",
+          "title": "change-B-plugin-packaging",
+          "sequence": 1,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-C-registration-docs": {
+          "id": "change-C-registration-docs",
+          "title": "change-C-registration-docs",
+          "sequence": 2,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-D-communication-scope": {
+          "id": "change-D-communication-scope",
+          "title": "change-D-communication-scope",
+          "sequence": 3,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        }
+      },
+      "legacyReadOnly": false
+    },
+    "phase-2-substrate-enrichment": {
+      "id": "phase-2-substrate-enrichment",
+      "slug": "phase-2-substrate-enrichment",
+      "title": "phase-2-substrate-enrichment",
+      "parentPhaseId": null,
+      "status": "complete",
+      "stages": {},
+      "changes": {
+        "change-E-release-cut": {
+          "id": "change-E-release-cut",
+          "title": "change-E-release-cut",
+          "sequence": 0,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-F-substrate-extension": {
+          "id": "change-F-substrate-extension",
+          "title": "change-F-substrate-extension",
+          "sequence": 1,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-G-tier2-worked-example": {
+          "id": "change-G-tier2-worked-example",
+          "title": "change-G-tier2-worked-example",
+          "sequence": 2,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-H-tier3-worked-example": {
+          "id": "change-H-tier3-worked-example",
+          "title": "change-H-tier3-worked-example",
+          "sequence": 3,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        }
+      },
+      "legacyReadOnly": false
+    },
+    "phase-3-voice-validation": {
+      "id": "phase-3-voice-validation",
+      "slug": "phase-3-voice-validation",
+      "title": "phase-3-voice-validation",
+      "parentPhaseId": null,
+      "status": "complete",
+      "stages": {},
+      "changes": {
+        "change-I-agentskills-submission": {
+          "id": "change-I-agentskills-submission",
+          "title": "change-I-agentskills-submission",
+          "sequence": 0,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-J-tier1-format-demo": {
+          "id": "change-J-tier1-format-demo",
+          "title": "change-J-tier1-format-demo",
+          "sequence": 1,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-K-readme-polish": {
+          "id": "change-K-readme-polish",
+          "title": "change-K-readme-polish",
+          "sequence": 2,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        }
+      },
+      "legacyReadOnly": false
+    },
+    "phase-3b-substrate-hardening": {
+      "id": "phase-3b-substrate-hardening",
+      "slug": "phase-3b-substrate-hardening",
+      "title": "phase-3b-substrate-hardening",
+      "parentPhaseId": null,
+      "status": "blocked",
+      "stages": {},
+      "changes": {
+        "change-N-correspondence-re-extraction": {
+          "id": "change-N-correspondence-re-extraction",
+          "title": "change-N-correspondence-re-extraction",
+          "sequence": 0,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-O-ultra-short-re-extraction": {
+          "id": "change-O-ultra-short-re-extraction",
+          "title": "change-O-ultra-short-re-extraction",
+          "sequence": 1,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-P-spoken-re-extraction": {
+          "id": "change-P-spoken-re-extraction",
+          "title": "change-P-spoken-re-extraction",
+          "sequence": 2,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-Q-worked-example-review-and-corrections": {
+          "id": "change-Q-worked-example-review-and-corrections",
+          "title": "change-Q-worked-example-review-and-corrections",
+          "sequence": 3,
+          "status": "blocked",
+          "implementationStatus": "blocked",
+          "tasks": {}
+        }
+      },
+      "legacyReadOnly": false
+    },
+    "phase-4": {
+      "id": "phase-4",
+      "slug": "phase-4",
+      "title": "phase-4",
+      "parentPhaseId": null,
+      "status": "complete",
+      "stages": {},
+      "changes": {
+        "change-L-effortful-heuristic-enforcement": {
+          "id": "change-L-effortful-heuristic-enforcement",
+          "title": "change-L-effortful-heuristic-enforcement",
+          "sequence": 0,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-M-shadow-pattern-detector": {
+          "id": "change-M-shadow-pattern-detector",
+          "title": "change-M-shadow-pattern-detector",
+          "sequence": 1,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        }
+      },
+      "legacyReadOnly": false
+    },
+    "phase-5": {
+      "id": "phase-5",
+      "slug": "phase-5",
+      "title": "phase-5",
+      "parentPhaseId": null,
+      "status": "complete",
+      "stages": {},
+      "changes": {
+        "change-R-effortful-heuristic-classification-in-voice-extraction-process": {
+          "id": "change-R-effortful-heuristic-classification-in-voice-extraction-process",
+          "title": "change-R-effortful-heuristic-classification-in-voice-extraction-process",
+          "sequence": 0,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-S-retest-cadence-protocol-in-voice-extraction-process": {
+          "id": "change-S-retest-cadence-protocol-in-voice-extraction-process",
+          "title": "change-S-retest-cadence-protocol-in-voice-extraction-process",
+          "sequence": 1,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-T-shadow-pattern-detector-reference-file": {
+          "id": "change-T-shadow-pattern-detector-reference-file",
+          "title": "change-T-shadow-pattern-detector-reference-file",
+          "sequence": 2,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        },
+        "change-U-generic-pattern-framing-in-skill-md": {
+          "id": "change-U-generic-pattern-framing-in-skill-md",
+          "title": "change-U-generic-pattern-framing-in-skill-md",
+          "sequence": 3,
+          "status": "complete",
+          "implementationStatus": "complete",
+          "tasks": {}
+        }
+      },
+      "legacyReadOnly": false
+    }
+  },
+  "completion": {
+    "implementation": {
+      "completed": 21,
+      "total": 22,
+      "status": "blocked",
+      "summary": null,
+      "blockers": []
+    },
+    "evidence": {
+      "completed": 0,
+      "total": 0,
+      "status": "pending",
+      "summary": null,
+      "blockers": []
+    },
+    "certification": {
+      "completed": 0,
+      "total": 0,
+      "status": "pending",
+      "summary": null,
+      "blockers": []
+    },
+    "publication": {
+      "completed": 0,
+      "total": 0,
+      "status": "pending",
+      "summary": null,
+      "blockers": []
+    }
+  },
+  "decisions": {
+    "contract-adoption-multi-profile-service-4b2d1beb": {
+      "id": "contract-adoption-multi-profile-service-4b2d1beb",
+      "summary": "ADOPTED-CONTRACT path=.kbd-orchestrator/phases/multi-profile-service/adopted-contract.json sha256=4b2d1beb27c447ed2e81e782bf016630076f4c9c01839fc09308fc8a64939ff2 planRevision=1 adoptionSource=Owner explicitly requested KBD planning followed by agent-team execution for multi-profile Axum HTTP MCP, React 19, remote SurrealDB 3.3.0 and optional integrations in delegated transcript 2026-10-26. owner=Owner scope; Codex integrator for bounded local implementation scenarios=ADT-01,ADT-02,ADT-03,ADT-04,ADT-05,ADT-06,ADT-07,ADT-08",
+      "planRevision": 1,
+      "supersedes": null
+    },
+    "contract-adoption-multi-profile-service-7870d11c": {
+      "id": "contract-adoption-multi-profile-service-7870d11c",
+      "summary": "ADOPTED-CONTRACT path=.kbd-orchestrator/phases/multi-profile-service/adopted-contract.json sha256=7870d11ccc242ecd34614f59d1f572731deba779a82951ffb2b3f561203da8ee planRevision=1 adoptionSource=Owner explicitly requested KBD planning followed by agent-team execution for multi-profile Axum HTTP MCP, React 19, remote SurrealDB 3.3.0 and optional integrations in delegated transcript 2026-10-26. owner=Owner scope; Codex integrator for bounded local implementation scenarios=ADT-01,ADT-02,ADT-03,ADT-04,ADT-05,ADT-06,ADT-07,ADT-08",
+      "planRevision": 1,
+      "supersedes": "contract-adoption-multi-profile-service-4b2d1beb"
+    },
+    "kbd-init-1-13-1-canonical-cutover": {
+      "id": "kbd-init-1-13-1-canonical-cutover",
+      "summary": "Migrated all six phase ledgers to canonical runtime from preserved source records: twenty changes DONE and Change Q BLOCKED on Travis review. Old stage flags remain in preserved phase documents and migration backup. Historical checklists converted to current schema-1 native tasks without inventing completion; twelve completed changes have stale unchecked boxes, which must not be registered as new runtime work or reopen implementation. Use typed commands only; no legacy/shadow writers. Skill pack 1.13.1, init 1.1.0, orchestrator 2.0.0; runtime 1.11.3 uses registered platform-data journal storage. OpenSpec 1.15.0 refresh verified latest and changed no authored paths.",
+      "planRevision": 1,
+      "supersedes": null
+    }
+  },
+  "blockers": {
+    "bottleneck-c8e3103240689450bfd136a17d1a781f7871401705d56ccb88cdb9f41f3c0e92": {
+      "id": "bottleneck-c8e3103240689450bfd136a17d1a781f7871401705d56ccb88cdb9f41f3c0e92",
+      "summary": "Task After boundary multi-profile-service/2 blocked: 11 compatibility projection(s) differ from canonical revision 41",
+      "resolved": true,
+      "resolution": "boundary multi-profile-service/2 passed at source revision 43"
+    },
+    "travis-worked-example-review": {
+      "id": "travis-worked-example-review",
+      "summary": "Change Q remains blocked on Travis review of the Tier 2 and Tier 3 worked examples; metadata migration does not supply that verdict.",
+      "resolved": false,
+      "resolution": null
+    }
+  },
+  "latestBoundaryReceipts": {
+    "change:multi-profile-service": {
+      "id": "bd555a4499238c076f3afbf1f7ee4cda124ae709cd5cee7652c1335ebdfd9862",
+      "boundary": "change",
+      "edge": "after",
+      "subject": "multi-profile-service",
+      "phaseId": "multi-profile-service",
+      "changeId": "multi-profile-service",
+      "taskId": null,
+      "sourceRevision": 57,
+      "position": "multi-profile-service › multi-profile-service",
+      "exactSignal": "Completed change 1 out of 1: Multi-profile evidence administration vertical slice",
+      "outcome": "pass",
+      "findings": [],
+      "repairedProjections": [],
+      "observedAt": "2026-10-26T12:38:50.665657Z"
+    },
+    "task:multi-profile-service/1": {
+      "id": "49fa204cc8ab2f85fd6049723e4b25ee8c99c260c4507f6a7acc99cac7c9d468",
+      "boundary": "task",
+      "edge": "after",
+      "subject": "multi-profile-service/1",
+      "phaseId": "multi-profile-service",
+      "changeId": "multi-profile-service",
+      "taskId": "1",
+      "sourceRevision": 25,
+      "position": "multi-profile-service › multi-profile-service › 1",
+      "exactSignal": "Completed task 1 out of 8: 1.1 Freeze reviewed service and evidence contracts, source-backed architecture and adopted acceptance scenarios; verify OpenSpec validation and KBD readiness.",
+      "outcome": "pass",
+      "findings": [],
+      "repairedProjections": [],
+      "observedAt": "2026-10-26T11:41:05.874179Z"
+    },
+    "task:multi-profile-service/2": {
+      "id": "72aef7964cc593b3f0c1593d95f6bd6604e166bdf1200fab151b111f004ff5b2",
+      "boundary": "task",
+      "edge": "after",
+      "subject": "multi-profile-service/2",
+      "phaseId": "multi-profile-service",
+      "changeId": "multi-profile-service",
+      "taskId": "2",
+      "sourceRevision": 43,
+      "position": "multi-profile-service › multi-profile-service › 2",
+      "exactSignal": "Completed task 2 out of 8: 2.1 Implement durable scoped profile/evidence/jobs with reviewed spans, revocation and version fences, plus synthetic integration cases and API documentation; verify through ADT-01 to ADT-04 and ADT-08 at the boundary.",
+      "outcome": "pass",
+      "findings": [],
+      "repairedProjections": [],
+      "observedAt": "2026-10-26T12:33:47.510789Z"
+    },
+    "task:multi-profile-service/3": {
+      "id": "5e34f3aa38b1cd973c09957603ecc8e3339c5790b13f9faa46fdd14b1eb47353",
+      "boundary": "task",
+      "edge": "after",
+      "subject": "multi-profile-service/3",
+      "phaseId": "multi-profile-service",
+      "changeId": "multi-profile-service",
+      "taskId": "3",
+      "sourceRevision": 46,
+      "position": "multi-profile-service › multi-profile-service › 3",
+      "exactSignal": "Completed task 3 out of 8: 2.2 Implement Axum REST and HTTP-only MCP with authenticated persistent session/event recovery and metadata-only replay, plus protocol integration tests and revision matrix; verify ADT-01, ADT-04 and ADT-05 at the boundary.",
+      "outcome": "pass",
+      "findings": [],
+      "repairedProjections": [],
+      "observedAt": "2026-10-26T12:33:48.884838Z"
+    },
+    "task:multi-profile-service/4": {
+      "id": "3b3154747e9912c3664305ab9240c983fd620f1cc7f8ab74999fa2e85d02c417",
+      "boundary": "task",
+      "edge": "after",
+      "subject": "multi-profile-service/4",
+      "phaseId": "multi-profile-service",
+      "changeId": "multi-profile-service",
+      "taskId": "4",
+      "sourceRevision": 48,
+      "position": "multi-profile-service › multi-profile-service › 4",
+      "exactSignal": "Completed task 4 out of 8: 2.3 Implement React 19 administration and its browser acceptance scenarios, accessibility states and surface brief; verify the real server flow in ADT-06 at the boundary.",
+      "outcome": "pass",
+      "findings": [],
+      "repairedProjections": [],
+      "observedAt": "2026-10-26T12:33:49.813663Z"
+    },
+    "task:multi-profile-service/5": {
+      "id": "c76bf9cc7c4c8ef5f080b15fec1eea83b9d23fe0c2e3419c545b0b69a3d7a699",
+      "boundary": "task",
+      "edge": "after",
+      "subject": "multi-profile-service/5",
+      "phaseId": "multi-profile-service",
+      "changeId": "multi-profile-service",
+      "taskId": "5",
+      "sourceRevision": 50,
+      "position": "multi-profile-service › multi-profile-service › 5",
+      "exactSignal": "Completed task 5 out of 8: 2.4 Implement explicit optional UAR/remote-memory/EdgeQuake adapter contracts, configuration validation and capability receipts with tests/docs; verify local ADT-07 and preserve remote compatibility as NOT RUN.",
+      "outcome": "pass",
+      "findings": [],
+      "repairedProjections": [],
+      "observedAt": "2026-10-26T12:33:50.733437Z"
+    },
+    "task:multi-profile-service/6": {
+      "id": "4456be13d82d0203bcfc6e16cee102addb13671669129afb3b792ec1912847c3",
+      "boundary": "task",
+      "edge": "after",
+      "subject": "multi-profile-service/6",
+      "phaseId": "multi-profile-service",
+      "changeId": "multi-profile-service",
+      "taskId": "6",
+      "sourceRevision": 52,
+      "position": "multi-profile-service › multi-profile-service › 6",
+      "exactSignal": "Completed task 6 out of 8: 2.5 Update portable multi-profile onboarding, authorized source/team handoffs, span eligibility and held-out evaluation guidance with synthetic worked scenarios; verify ADT-08 and distributable source consistency at the boundary.",
+      "outcome": "pass",
+      "findings": [],
+      "repairedProjections": [],
+      "observedAt": "2026-10-26T12:33:51.758656Z"
+    },
+    "task:multi-profile-service/7": {
+      "id": "32c32a91abda56277e167c563d796206fb3a650cd9c3d6e00e23bb96aa5ec0f9",
+      "boundary": "task",
+      "edge": "after",
+      "subject": "multi-profile-service/7",
+      "phaseId": "multi-profile-service",
+      "changeId": "multi-profile-service",
+      "taskId": "7",
+      "sourceRevision": 54,
+      "position": "multi-profile-service › multi-profile-service › 7",
+      "exactSignal": "Completed task 7 out of 8: 3.1 Integrate manifests, shared contracts, static admin assets, configuration examples and a portable acceptance entrypoint; verify all planned production files form one usable service before boundary execution.",
+      "outcome": "pass",
+      "findings": [],
+      "repairedProjections": [],
+      "observedAt": "2026-10-26T12:33:52.698203Z"
+    },
+    "task:multi-profile-service/8": {
+      "id": "a89966ffeb88945a4a551f31d945d92ba853e6f9582357b54cf6e8189ba60959",
+      "boundary": "task",
+      "edge": "after",
+      "subject": "multi-profile-service/8",
+      "phaseId": "multi-profile-service",
+      "changeId": "multi-profile-service",
+      "taskId": "8",
+      "sourceRevision": 56,
+      "position": "multi-profile-service › multi-profile-service › 8",
+      "exactSignal": "Completed task 8 out of 8: 3.2 Run the consolidated production-path acceptance and independent security/evaluation/UI review; record observed results, bounded corrections, remaining external gates and KBD reflection.",
+      "outcome": "pass",
+      "findings": [],
+      "repairedProjections": [],
+      "observedAt": "2026-10-26T12:33:53.696728Z"
+    }
+  },
+  "claims": {},
+  "submodulePins": {},
+  "replicaView": {
+    "replicaId": "464b5e51-b329-43fd-93b7-ba899d827cd0",
+    "localHead": "9b1c86d1381aa57f86e4765bbebdba9f8b38ce89",
+    "activePathStatus": "current",
+    "submodules": {}
+  },
+  "conflicts": {},
+  "devices": {
+    "ed25519:2c27c749aebaedf4ffa5dfe5b5021f360eb1356153f34a2f490883cfa7c32349": {
+      "deviceId": "unknown-device",
+      "keyId": "ed25519:2c27c749aebaedf4ffa5dfe5b5021f360eb1356153f34a2f490883cfa7c32349",
+      "publicKey": "871iU0Bs/8a3DP+tqTdJ4mW+QH5tyT7Qu8BA7zzadzc=",
+      "status": "active",
+      "enrolledAtRevision": 1,
+      "revokedAtRevision": null
+    }
+  },
+  "operatorKeyIds": [
+    "ed25519:2c27c749aebaedf4ffa5dfe5b5021f360eb1356153f34a2f490883cfa7c32349"
+  ],
+  "commandRevisions": {
+    "029ebae8-5f34-4d5d-a91a-0c886bbbcf1c": 37,
+    "03c6feaa-baa7-4167-a9ed-0a5614eebdd1": 53,
+    "0d4cfb7b-0ba1-449b-932a-a2e82d44e9b8": 47,
+    "0f22b8d5-4ebf-4584-908f-013746db2724": 23,
+    "16d96d73-6d5f-483c-b3c2-ae4f1a792223": 33,
+    "1a6c392a-a4be-4ddd-8db2-5d96edf44d9e": 31,
+    "2f794ea7-2fa3-4d27-818f-aa76d3af9250": 26,
+    "4929d607-a608-4184-b4b6-406a1aa6b309": 39,
+    "5cd41fcd-fa45-41f4-946a-5b083f196362": 57,
+    "600802ff-93b8-43ee-8922-42a33388364a": 44,
+    "65de45a5-6fc1-432f-9942-0aa2113f3d12": 1,
+    "7f7f6bc8-1ab7-440b-8532-b06c14a40fe3": 27,
+    "8adab3dd-ebd6-4c69-b730-1d132e564afe": 58,
+    "a5f9f6e2-d43b-479a-a021-c0f056e4d7a4": 42,
+    "adt-assess-complete-20261026": 8,
+    "adt-budget-estimate-revision-20261026": 41,
+    "adt-execute-complete-20261026": 59,
+    "adt-execute-enter-20261026": 21,
+    "adt-multi-profile-assess-enter-20261026": 7,
+    "adt-multi-profile-phase-activate-20261026": 6,
+    "adt-multi-profile-phase-create-20261026": 5,
+    "adt-plan-complete-20261026": 20,
+    "adt-plan-enter-20261026": 9,
+    "adt-reflect-enter-20261026": 60,
+    "adt-service-change-register-20261026": 10,
+    "adt-service-task-1-register-20261026": 11,
+    "adt-service-task-2-register-20261026": 12,
+    "adt-service-task-3-register-20261026": 13,
+    "adt-service-task-4-register-20261026": 14,
+    "adt-service-task-5-register-20261026": 15,
+    "adt-service-task-6-register-20261026": 16,
+    "adt-service-task-7-register-20261026": 17,
+    "adt-service-task-8-register-20261026": 18,
+    "adt-task1-complete-20261026": 25,
+    "adt-task1-in-progress-20261026": 24,
+    "adt-task2-start-20261026": 28,
+    "adt-task2-verified-complete-20261026": 43,
+    "adt-task3-start-20261026": 30,
+    "adt-task3-verified-complete-20261026": 46,
+    "adt-task4-start-20261026": 32,
+    "adt-task4-verified-complete-20261026": 48,
+    "adt-task5-start-20261026": 34,
+    "adt-task5-verified-complete-20261026": 50,
+    "adt-task6-start-20261026": 36,
+    "adt-task6-verified-complete-20261026": 52,
+    "adt-task7-start-20261026": 38,
+    "adt-task7-verified-complete-20261026": 54,
+    "adt-task8-start-20261026": 40,
+    "adt-task8-verified-complete-20261026": 56,
+    "c3aaf15c-dfe7-4167-84a4-b326ac64c399": 49,
+    "cc983017-a3c7-4a89-be24-f50923a03f2f": 22,
+    "contract-adopt-multi-profile-service-4b2d1beb": 19,
+    "d0ece374-8639-4c2f-aa08-c8872c3be7e0": 35,
+    "e75dd352-5d05-42a6-a5cf-d978f20b4101": 51,
+    "eadec304-6089-49f7-ad19-449a3a8d9524": 29,
+    "f4179240-e59c-473b-96f7-082c53a63c03": 45,
+    "f8f388e5-9853-4600-9983-c644d5857f7a": 55,
+    "kbd-init-1-13-1-canonical-cutover": 4,
+    "kbd-init-1-13-1-travis-review": 3,
+    "legacy-import-v2-phase-3b-substrate-hardening-20261026T085321Z": 2
+  }
+}'
++ CLOSED=0
++ '[' 0 -gt 0 ']'
++ BUDGET_NOTE=
++ jq -e .budgetConsumption /private/tmp/adt-multi-profile-service/.kbd-orchestrator/phases/multi-profile-service/boundary-results.json
+++ jq -r '.budgetConsumption.source // ""' /private/tmp/adt-multi-profile-service/.kbd-orchestrator/phases/multi-profile-service/boundary-results.json
++ BC_SRC='Integrator estimates from timestamps and diagnostic groups; tool/token counts not independently metered.'
++ '[' -n 'Integrator estimates from timestamps and diagnostic groups; tool/token counts not independently metered.' ']'
+++ jq -c '
+    .budgets as $b
+    | ([.budgets.extensions[]? | select(.resultingCeilings != null) | .resultingCeilings] | last) as $rc
+    | if $rc != null then $rc
+      else { timeMinutes: ($b.timeMinutes + ([.budgets.extensions[]?.timeMinutes // 0] | add)),
+             toolCalls: ($b.toolCalls + ([.budgets.extensions[]?.toolCalls // 0] | add)),
+             repairAttempts: ($b.repairAttempts + ([.budgets.extensions[]?.repairAttempts // 0] | add)),
+             noProgressLimit: $b.noProgressLimit } end' /private/tmp/adt-multi-profile-service/.kbd-orchestrator/phases/multi-profile-service/adopted-contract.json
++ CEILINGS='{"timeMinutes":240,"toolCalls":400,"repairAttempts":8,"noProgressLimit":3}'
+++ jq -r --argjson c '{"timeMinutes":240,"toolCalls":400,"repairAttempts":8,"noProgressLimit":3}' '
+    (.budgetConsumption.values // {}) as $v
+    | { timeMinutes: "timeMinutes", toolCalls: "toolCalls", repairAttempts: "repairAttempts", noProgress: "noProgressLimit" } as $map
+    | [ $map | keys[] | . as $d
+        | ($v[$d] // empty) as $val
+        | select($val != null and ($val.class // "unknown") != "unknown" and ($val.value // null) != null)
+        | ($c[$map[$d]] // 0) as $ceil
+        | if $val.value > $ceil then "exceeded:" + $d + "(" + ($val.value | tostring) + ">" + ($ceil | tostring) + "," + $val.class + ")"
+          elif $val.value == $ceil then "at-ceiling:" + $d
+          else empty end ] as $hits
+    | ([$hits[] | select(startswith("exceeded:"))]) as $ex
+    | ([$hits[] | select(startswith("at-ceiling:"))]) as $at
+    | if ($ex | length) > 0 then "EXCEEDED " + ($ex | join(","))
+      elif ($at | length) > 0 then "ATCEILING " + ($at | join(","))
+      else "OK" end' /private/tmp/adt-multi-profile-service/.kbd-orchestrator/phases/multi-profile-service/boundary-results.json
++ BUDGET_CHECK=OK
++ case "$BUDGET_CHECK" in
+++ shasum -a 256 /private/tmp/adt-multi-profile-service/.kbd-orchestrator/phases/multi-profile-service/boundary-results.json
+++ awk '{print $1}'
++ EV_DIGEST=dbc75908e2e8b3c6ee23bf047472f009b202bc19f7afa746d55cbfb25d168cd6
+++ jq '.scenarios | length' /private/tmp/adt-multi-profile-service/.kbd-orchestrator/phases/multi-profile-service/boundary-results.json
++ N_ENTRIES=8
++ record phase-closure-multi-profile-service-dbc75908 phase-close-multi-profile-service-dbc75908 'PHASE-CLOSED phase=multi-profile-service verdict=PASS evidence=sha256:dbc75908e2e8b3c6ee23bf047472f009b202bc19f7afa746d55cbfb25d168cd6 contract=7870d11ccc242ecd34614f59d1f572731deba779a82951ffb2b3f561203da8ee run=phase-3b-substrate-hardening-20261026T085321Z entries=8'
++ '[' -n '' ']'
++ prometheus kbd --path /private/tmp/adt-multi-profile-service decision record --command-id phase-close-multi-profile-service-dbc75908 --id phase-closure-multi-profile-service-dbc75908 --summary 'PHASE-CLOSED phase=multi-profile-service verdict=PASS evidence=sha256:dbc75908e2e8b3c6ee23bf047472f009b202bc19f7afa746d55cbfb25d168cd6 contract=7870d11ccc242ecd34614f59d1f572731deba779a82951ffb2b3f561203da8ee run=phase-3b-substrate-hardening-20261026T085321Z entries=8'
++ printf 'CLOSED phase=%s verdict=PASS evidence=sha256:%s entries=%s (dispatch for this phase now refused)\n' multi-profile-service dbc75908e2e8b3c6ee23bf047472f009b202bc19f7afa746d55cbfb25d168cd6 8
++ exit 0

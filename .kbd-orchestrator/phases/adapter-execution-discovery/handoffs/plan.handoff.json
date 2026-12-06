@@ -1,0 +1,19 @@
+{
+  "stage": "plan",
+  "completedAt": "2026-10-26T13:17:39Z",
+  "outputs": [
+    "plan.md",
+    "adopted-contract.json"
+  ],
+  "nextStage": "execute",
+  "summaryForNext": "Reviewed executable adapter and discovery plan; eight finite scenarios; no live credential or service changes.",
+  "skipped": false,
+  "skipReason": null,
+  "identity": {
+    "projectId": "fc7e5931-e8c0-49de-9cd6-5a491afe5fe7",
+    "runId": "phase-3b-substrate-hardening-20261026T085321Z",
+    "phaseId": "adapter-execution-discovery",
+    "planRevision": 1,
+    "contractDigest": "33a25a9f7af923f0cef6d24401ae37bc0506fa60ed8c41f5333fdadf2aacf48f"
+  }
+}

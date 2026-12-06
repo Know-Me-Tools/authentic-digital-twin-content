@@ -1,0 +1,4 @@
+Error: local runtime rejected the command
+
+Caused by:
+    work item article-composition cannot transition from InProgress to InProgress

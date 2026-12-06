@@ -6,10 +6,9 @@ paths: ['**/*.rs', '**/Cargo.toml']
 
 Loaded when a Rust file is read. Not resident.
 
-This repository has no Rust application yet. Read `docs/agent-tooling-workflows.md`
-before introducing one. These rules prepare for requested CLI/MCP extensions;
-they do not authorize implementing a tool during documentation work. Once code
-exists, document actual integration targets here instead of inventing selectors.
+Read `docs/agent-tooling-workflows.md` for the `adt-core`, `adt-adapters` and
+`adt-server` workspace and its HTTP-only MCP boundary. Tool implementation still
+requires current user authorization; documentation work alone does not grant it.
 
 Load `prometheus-rust-workspace` before Rust implementation, review, refactoring,
 or architecture work. It routes installed skills and owns Cargo timing; loading a
@@ -62,4 +61,6 @@ the dependency boundary (for example with a dependency audit or architecture
 check). Do not claim compile-time enforcement without an actual mechanism and
 evidence that a prohibited dependency fails it.
 
-<!-- Replace example integration selectors with this project's real production-path gates. -->
+The phase integration entry point is `npm --prefix apps/admin run verify:service`.
+It serializes the adopted Cargo, HTTP/MCP, browser and portable consistency gates.
+Remote deployment and author voice acceptance require separate evidence.

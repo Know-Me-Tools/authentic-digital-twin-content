@@ -1,0 +1,22 @@
+✔ ADT-06: real Axum / React profile, evidence, jobs and revocation flow (8205.801ms)
+ℹ Real Axum + React + Chrome flow completed; screenshots /Users/gqadonis/Projects/skills/adt-multi-profile-service/.kbd-orchestrator/phases/article-composition/verification/2026-10-28T14-23-47.172Z/browser; external adapters not contacted.
+✔ AR-05: real article preparation, import, evaluation, export and stale clearing (8461.000208ms)
+ℹ Real article workflow verified with synthetic author assertions; no runtime/provider calls. Captures: /Users/gqadonis/Projects/skills/adt-multi-profile-service/.kbd-orchestrator/phases/article-composition/verification/2026-10-28T14-23-47.172Z/browser
+✔ AC-05: selected-evidence composition, export and uncertain outcome in real admin (8583.661542ms)
+ℹ Real React/Axum composition flow with synthetic HTTP responder; no live model inference. Captures: /Users/gqadonis/Projects/skills/adt-multi-profile-service/.kbd-orchestrator/phases/article-composition/verification/2026-10-28T14-23-47.172Z/browser
+✔ AX07 real Axum / React / compiled discovery: explicit host access and truthful inventory states (6414.240792ms)
+ℹ Real Axum / React / compiled helper acceptance complete; synthetic inventory only; screenshots /Users/gqadonis/Projects/skills/adt-multi-profile-service/.kbd-orchestrator/phases/article-composition/verification/2026-10-28T14-23-47.172Z/browser.
+✔ AX06 compiled CLI: inventory is redacted and running is not readiness (59.770875ms)
+✔ AX06 compiled CLI: explicit configuration wins; invalid configuration never falls back (327.402208ms)
+✔ AX06 compiled CLI: unique verified instance requires fresh matching profile authorization (552.167875ms)
+✔ AX06 compiled CLI: ambiguity and port conflict block automatic reuse (256.301458ms)
+✔ AX06 compiled CLI: missing, incomplete and unsupported inventories remain manual (521.402458ms)
+✔ AX06 compiled CLI: malformed and oversized input fail without disclosure (289.399917ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8860.045333

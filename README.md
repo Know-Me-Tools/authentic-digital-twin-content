@@ -2,6 +2,11 @@
 
 A Claude Code plugin and Agent Skill for generating long-form content in a named human author's voice — with explicit, block-level provenance annotation so readers can audit which content is human-authored, which is AI-drafted-then-human-edited, and which is AI verbatim.
 
+The optional [local multi-profile service](docs/service.md) adds an Axum HTTP MCP
+server and React 19 administration for permissioned evidence and durable local
+jobs. Remote generation and graph integrations have separate verification gates;
+the portable skill remains usable without the service.
+
 ## Installation
 
 ### Claude Code (plugin — recommended)
@@ -149,7 +154,7 @@ See [the team guide](docs/agent-teams.md) and
 [standalone installer instructions](skills/authentic-digital-twin-content/scripts/README.md).
 Node.js 22+ runs the shipped `.mjs`; maintainers build typed runtime sources with
 TypeScript 7. Windows, macOS and Linux are targets. Client definition installation
-does not certify live execution or implement the planned Rust server.
+does not certify live execution or start the separate [Rust service](docs/service.md).
 
 ### Registration
 

@@ -1,0 +1,10 @@
+✔ ADT-06: real Axum / React profile, evidence, jobs and revocation flow (4854.0605ms)
+ℹ Real Axum + React + Chrome flow completed; screenshots /tmp/adt-multi-profile-service/.kbd-orchestrator/phases/multi-profile-service/verification/browser; external adapters not contacted.
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5129.984666

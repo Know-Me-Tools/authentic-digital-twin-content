@@ -1,0 +1,18 @@
+{
+  "scope": "Local preservation commit only; no publication",
+  "secretScan": {
+    "tool": "gitleaks git --staged --redact",
+    "firstExit": 1,
+    "findings": [
+      {
+        "RuleID": "generic-api-key",
+        "File": ".kbd-orchestrator/phases/multi-profile-service/boundary-results.json",
+        "StartLine": 22,
+        "Fingerprint": ".kbd-orchestrator/phases/multi-profile-service/boundary-results.json:generic-api-key:22"
+      }
+    ],
+    "resolution": "Single generic-api-key false positive is the manifest SHA-256 for apps/admin/src/api.mts; independently recomputed and identical. Exact fingerprint baseline only for rerun; no broad rule suppression."
+  },
+  "privateInputScan": "No private-evidence, research-import, environment-file or private-key candidate in stage set",
+  "whitespace": "Raw verification logs retain their exact recorded hashes; scoped .gitattributes whitespace exemption. Reflection EOF normalized. Production whitespace check stays enabled."
+}

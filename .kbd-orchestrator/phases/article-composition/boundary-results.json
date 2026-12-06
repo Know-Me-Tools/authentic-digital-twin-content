@@ -1,0 +1,140 @@
+{
+  "phase": "article-composition",
+  "runId": "phase-3b-substrate-hardening-20261026T085321Z",
+  "contractDigest": "78d46f05a2b92f180b9f325c6595e4902a462b751b130681ae5625bd968274d6",
+  "recordedAt": "2026-12-06T14:52:09Z",
+  "overallStatus": "BLOCKED",
+  "supersedes": ".kbd-orchestrator/phases/article-composition/verification/boundary-results.2026-10-27.json",
+  "boundaryRun": {
+    "command": "RUST_TEST_THREADS=1 npm --prefix apps/admin run verify:service",
+    "head": "39eea3f",
+    "gates": 11,
+    "gatesPassed": 11,
+    "cargo": "83 passed, 0 failed, 1 ignored",
+    "browser": "10 passed, 0 failed",
+    "portable": "18 passed, 0 failed",
+    "note": "An earlier attempt the same day (verification/2026-12-06T14-47-30.519Z) stopped at discovery-build because scripts/portability/node_modules was absent; no product gate ran in it."
+  },
+  "externalGates": [
+    {
+      "gate": "Compatible qualified live provider and retention scope",
+      "status": "PENDING",
+      "reason": "Local synthetic transport does not qualify the shared runtime or provider."
+    },
+    {
+      "gate": "Private evidence transmission and credential authorization",
+      "status": "PENDING",
+      "reason": "No external inference or private evidence transmission performed."
+    },
+    {
+      "gate": "Fresh model-generated article and usable artifact execution",
+      "status": "NOT_RUN",
+      "reason": "No live model generation; generated artifacts remain not run."
+    },
+    {
+      "gate": "Owner voice acceptance",
+      "status": "PENDING",
+      "reason": "Only Travis can accept voice; local evaluation is not owner approval."
+    },
+    {
+      "gate": "Windows and Linux execution; full accessibility audit",
+      "status": "NOT_RUN",
+      "reason": "This boundary verified the local macOS application paths only."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "AC-01",
+      "status": "PASS",
+      "attempted": "Server and core integration tests: preview and dispatch for selected evidence; compose with disabled configuration, an ungranted same-tenant subject, a foreign tenant, a stale request hash, missing source permission and a changed binding.",
+      "observed": "selected_composition_evaluation_export_and_exact_replay_survive_restart, missing_permission_and_changed_binding_do_not_dispatch and composition_requires_selected_source_permission_and_profile_scope passed; the synthetic peer received zero requests on every denied path. Preview stability across repeated reads is not separately asserted.",
+      "evidence": ".kbd-orchestrator/phases/article-composition/verification/2026-12-06T14-48-06.462Z/cargo-integration.log; .kbd-orchestrator/phases/article-composition/verification/2026-12-06T14-48-06.462Z/receipt.json (sha256 e9860d642cac02d324c07c4e3805225dd9e0f98e1a697a3b1f352f6030080bf6); .kbd-orchestrator/phases/article-composition/verification.md"
+    },
+    {
+      "id": "AC-02",
+      "status": "PASS",
+      "attempted": "Real Axum/Store/files with a synthetic HTTP responder: preview, explicit dispatch, draft installation, evaluation and export; fabricated verification and invalid citations in the response.",
+      "observed": "selected_composition… and incomplete_tool_refusal_and_invalid_results_block_redispatch_after_restart passed with ai_generated provenance and verification not_run; the request field set is asserted exactly (eight fields, two messages). No test composes on an article that already holds a draft.",
+      "evidence": ".kbd-orchestrator/phases/article-composition/verification/2026-12-06T14-48-06.462Z/cargo-integration.log; .kbd-orchestrator/phases/article-composition/verification/2026-12-06T14-48-06.462Z/receipt.json (sha256 e9860d642cac02d324c07c4e3805225dd9e0f98e1a697a3b1f352f6030080bf6); .kbd-orchestrator/phases/article-composition/verification.md"
+    },
+    {
+      "id": "AC-03",
+      "status": "PASS",
+      "attempted": "Restart with pending, uncertain, failed and succeeded attempts; exact replay; timeout; a caller that disconnects during dispatch.",
+      "observed": "pending_and_uncertain_attempts_survive_restart_and_block_replay_or_manual_overwrite, composition_commits_draft_and_receipt_once_and_survives_restart, failed_attempt_needs_revision_advance… and timeout_and_inflight_revocation… passed; timeout is asserted as uncertain; caller_disconnect_during_dispatch_still_reaches_a_terminal_attempt passed. A server stop during dispatch still leaves the attempt pending.",
+      "evidence": ".kbd-orchestrator/phases/article-composition/verification/2026-12-06T14-48-06.462Z/cargo-integration.log; .kbd-orchestrator/phases/article-composition/verification/2026-12-06T14-48-06.462Z/receipt.json (sha256 e9860d642cac02d324c07c4e3805225dd9e0f98e1a697a3b1f352f6030080bf6); .kbd-orchestrator/phases/article-composition/verification.md"
+    },
+    {
+      "id": "AC-04",
+      "status": "PASS",
+      "attempted": "Evidence revoked or permission-edited during an in-flight request; restart; inspection of persisted state.",
+      "observed": "timeout_and_inflight_revocation…, revocation_clears_private_payloads_but_preserves_unresolved_attempt_metadata and permission_edit_preserves_evidence_and_invalidates_inflight_composition_and_jobs passed; the revoked result was not committed or exported and the source text was absent from state.json. Absence of an installed composed draft body after invalidation is not directly inspected.",
+      "evidence": ".kbd-orchestrator/phases/article-composition/verification/2026-12-06T14-48-06.462Z/cargo-integration.log; .kbd-orchestrator/phases/article-composition/verification/2026-12-06T14-48-06.462Z/receipt.json (sha256 e9860d642cac02d324c07c4e3805225dd9e0f98e1a697a3b1f352f6030080bf6); .kbd-orchestrator/phases/article-composition/verification.md"
+    },
+    {
+      "id": "AC-05",
+      "status": "PASS",
+      "attempted": "Built React admin in a real browser against real Axum: scoped preview, keyboard-activated synthetic composition, evaluation, export, disabled, denied, uncertain-after-reload and profile switch; existing-source permission edit.",
+      "observed": "AC-05 browser scenario passed (1 of 10 browser tests, all 10 passed); permission_edits_preserve_originals_and_invalidate_article_work_across_restart passed. Whether the oracle phrase about controls starting unchecked covers the edit form, which shows current uses, is an owner question left open in reviews/ac05-post-repair.md.",
+      "evidence": ".kbd-orchestrator/phases/article-composition/verification/2026-12-06T14-48-06.462Z/browser-integration.log; .kbd-orchestrator/phases/article-composition/verification/2026-12-06T14-48-06.462Z/cargo-integration.log; .kbd-orchestrator/phases/article-composition/verification/2026-12-06T14-48-06.462Z/receipt.json (sha256 e9860d642cac02d324c07c4e3805225dd9e0f98e1a697a3b1f352f6030080bf6); .kbd-orchestrator/phases/article-composition/verification.md"
+    },
+    {
+      "id": "AC-06",
+      "status": "PASS",
+      "attempted": "Captured outbound request fields; byte and timeout bounds; redirect, dropped response and oversize response; absent credential reference.",
+      "observed": "composition_route_enforces_credential_timing_byte_bounds_and_no_retry passed; n, stream, store, tool_choice, response_format and max_completion_tokens are asserted against fixed values. Only an absent credential is exercised; no test runs with a credential present.",
+      "evidence": ".kbd-orchestrator/phases/article-composition/verification/2026-12-06T14-48-06.462Z/cargo-integration.log; .kbd-orchestrator/phases/article-composition/verification/2026-12-06T14-48-06.462Z/receipt.json (sha256 e9860d642cac02d324c07c4e3805225dd9e0f98e1a697a3b1f352f6030080bf6); .kbd-orchestrator/phases/article-composition/verification.md"
+    }
+  ],
+  "sourceDigests": {
+    "apps/admin/SURFACE.md": "6836995c265ce154f1ba4ec3a154efab7ff60d86259184934010d7661772b776",
+    "apps/admin/dist/index.html": "91b868e4698b487b30a32314eb2cd5d3844a1fc7f5c662a0c3a0f5eca4c22276",
+    "apps/admin/src/ArticleWorkbench.tsx": "0eb6b51dafd01961bf6b4974c0dffc62ad2d547310a1da19a293abd12b480d03",
+    "apps/admin/src/EvidenceForm.tsx": "c922f6b2ed9e571b43440684ab31d7cf0b84203347ef849ce568ed725bff1690",
+    "apps/admin/src/api.mts": "1f0f0ec8c96a022eabc2ac6ccbf7d6d6c15afad99e4890ce556ecb347284fae9",
+    "apps/admin/src/article-types.mts": "bab788058bf65ceb9bc4bb8278923cd22264c797ea62f01f88769b0e7a4bcf89",
+    "apps/admin/src/style.css": "14fca2a4338956a301d4d124149f236fdc323e03763194e16240fb55fea5dee9",
+    "crates/adt-adapters/src/composition.rs": "7033de67833230c3013db019d30704610f4f168a028cb02bc634ec42c3b3dac3",
+    "crates/adt-adapters/src/lib.rs": "6fdd75a98a006111b051e24dce956d0f2fb4f079c2ae62c014bf824e2d4f4101",
+    "crates/adt-core/src/article.rs": "c1ddaba3379089b143d68d0621fd0b3df558584a4f8d68062c6ee4a25ee4ea49",
+    "crates/adt-core/src/store.rs": "b24f9056494e98fe34b2fd41700e2544ebf3a248a67bcaa2f8275a6acf4cb847",
+    "crates/adt-core/tests/composition.rs": "e7916d5bd3e1b270460543c33e631306411f470edf06968655265d2aba8ee77c",
+    "crates/adt-server/src/composition.rs": "cc3a2b7c709afe9a23f68cc1cbdfb86c4670fd088cb1dc4985f424eec3f2782d",
+    "crates/adt-server/src/config.rs": "af0142034b8658640a22d4c110623bddf5b34bd229a342ba393d35995562eae4",
+    "crates/adt-server/src/lib.rs": "43d1fdd88c0e571e659ddfa3392f7f1e074a3f1ad11d3bf134d8a0926f47490c",
+    "crates/adt-server/src/rest.rs": "7edbf81ec71ee8a7160d8215284e77a4ac9011df619fa3bd11a492355b244b39",
+    "crates/adt-server/tests/composition.rs": "0ff5c5609b6af33b917e6d24fb93b5cc5a326f8ed097edc23a2c5c79a32ed779",
+    "docs/article-writing.md": "9912e266f8b5caafec68de28dcfb6de5073e87c8db364a325912aa6aa3b83018",
+    "docs/mcp/article-workflow.md": "3c599c5f0d5c3811b276b801ecc71538a973b933f5398264b6080cc5c9032761",
+    "docs/storage/composition.md": "53f513b3f2ef6a99738020b05b64f06795fe0f0f86905aa4401ed4ab6071b112",
+    "tests/service/composition-browser.test.mjs": "607c7fbd3e6f108f097b6a90edeb16c007447420c9fad848a42584fa1b1bc1e2",
+    "apps/admin/dist/assets/index-BHk3f25q.js": "d16820ba5684e5a0368b500cfd0dd435df50d70a8cb116f68e6747bfa17ab6d5",
+    "apps/admin/dist/assets/index-CuhnIZ6P.css": "203319b44a15e57aac7c1d11fe1a37b1dd3c8cf0878caafcaf2106c4050f2fd5"
+  },
+  "budgetConsumption": {
+    "source": "October checkpoint values from the superseded results file, plus the recorded permission continuation and the 2026-12-06 Claude Code repair session. Tool-call and no-progress telemetry were never collected.",
+    "values": {
+      "timeMinutes": {
+        "value": null,
+        "class": "unknown"
+      },
+      "toolCalls": {
+        "value": null,
+        "class": "unknown"
+      },
+      "repairAttempts": {
+        "value": 4,
+        "class": "estimate"
+      },
+      "noProgress": {
+        "value": null,
+        "class": "unknown"
+      },
+      "tokens": {
+        "value": null,
+        "class": "unknown"
+      }
+    }
+  },
+  "remainingBlocker": "All six scenarios pass on the current tree, but the bound contract allows 2 repair attempts and at least 4 were used (2 in the October checkpoint, at least 1 in the permission continuation, 1 on 2026-12-06), and time, tool-call and no-progress consumption are unmeasured. Closure needs an owner-signed decision."
+}

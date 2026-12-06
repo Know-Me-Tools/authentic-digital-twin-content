@@ -512,15 +512,17 @@ async fn compose(
         Ok(input) => input,
         Err(response) => return *response,
     };
-    match state
-        .0
-        .composition
-        .compose(&principal, &profile, &article, &input)
-        .await
-    {
-        Ok(packet) => rest::result(Ok(packet)),
-        Err(ComposeFailure::Local(error)) => rest::result::<ArticlePacket>(Err(error)),
-        Err(ComposeFailure::Upstream) => error(
+    // Detached from the request: a caller that disconnects mid-dispatch would otherwise drop
+    // this future and leave the durable attempt pending with no path to a terminal state.
+    let host = state.0.composition.clone();
+    let outcome =
+        tokio::spawn(async move { host.compose(&principal, &profile, &article, &input).await })
+            .await;
+    match outcome {
+        Err(_) => rest::result::<ArticlePacket>(Err(Error::Storage)),
+        Ok(Ok(packet)) => rest::result(Ok(packet)),
+        Ok(Err(ComposeFailure::Local(error))) => rest::result::<ArticlePacket>(Err(error)),
+        Ok(Err(ComposeFailure::Upstream)) => error(
             StatusCode::BAD_GATEWAY,
             "composition_unconfirmed",
             "No acceptable composition result was committed. Inspect the durable attempt before any further action; do not retry generation blindly.",

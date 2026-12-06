@@ -395,6 +395,17 @@ async fn selected_composition_evaluation_export_and_exact_replay_survive_restart
         StatusCode::CONFLICT
     );
     assert_eq!(peer.count(), 0);
+    for (token, id) in [(PEER, "ungranted-subject"), (FOREIGN, "foreign-tenant")] {
+        assert!(
+            !server
+                .post(&format!("{route}/compose"), token, &input(&preview, id))
+                .await
+                .status()
+                .is_success(),
+            "{id} must not compose"
+        );
+    }
+    assert_eq!(peer.count(), 0);
     let request = input(&preview, "first-composition");
     let draft = ok(server
         .post(&format!("{route}/compose"), OWNER, &request)
@@ -421,6 +432,31 @@ async fn selected_composition_evaluation_export_and_exact_replay_survive_restart
     assert_eq!(captured["stream"], false);
     assert_eq!(captured["store"], false);
     assert_eq!(captured["max_completion_tokens"], 4096);
+    assert_eq!(captured["response_format"], json!({"type":"json_object"}));
+    let mut fields: Vec<&str> = captured
+        .as_object()
+        .unwrap()
+        .keys()
+        .map(String::as_str)
+        .collect();
+    fields.sort_unstable();
+    assert_eq!(
+        fields,
+        [
+            "max_completion_tokens",
+            "messages",
+            "model",
+            "n",
+            "response_format",
+            "store",
+            "stream",
+            "tool_choice"
+        ]
+    );
+    let messages = captured["messages"].as_array().unwrap();
+    assert_eq!(messages.len(), 2);
+    assert_eq!(messages[0]["role"], "system");
+    assert_eq!(messages[1]["role"], "user");
     for key in [
         "tools",
         "session_id",
@@ -1254,6 +1290,11 @@ async fn timeout_and_inflight_revocation_preserve_uncertainty_without_committing
         StatusCode::CONFLICT
     );
     assert_eq!(peer.count(), 1);
+    let blocked = ok(server
+        .get(&format!("{timeout_route}/composition"), OWNER)
+        .await)
+    .await;
+    assert_eq!(blocked["attempt"]["status"], "uncertain");
 
     server.enable(&profile, &peer, 10_000).await;
     peer.mode("held");
@@ -1303,4 +1344,54 @@ async fn timeout_and_inflight_revocation_preserve_uncertainty_without_committing
     assert!(snapshot.contains("revoke-during-request"));
     assert!(snapshot.contains("uncertain"));
     assert_eq!(peer.count(), 2);
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn caller_disconnect_during_dispatch_still_reaches_a_terminal_attempt() {
+    let peer = Peer::new().await;
+    let mut server = Server::new().await;
+    let profile = server.profile().await;
+    let selected = server
+        .add(&profile, "selected", ORIGINAL, "training", true)
+        .await;
+    server.enable(&profile, &peer, 10_000).await;
+    peer.mode("held");
+    let packet = server
+        .prepare(&profile, selected["id"].as_str().unwrap())
+        .await;
+    let route = route(&profile, &packet);
+    let preview = ok(server.get(&format!("{route}/composition"), OWNER).await).await;
+    let url = format!("{}{route}/compose", server.base);
+    // A client of its own, so dropping it closes the connection rather than pooling it.
+    let caller = reqwest::Client::new();
+    let request = input(&preview, "caller-disconnects");
+    let pending = tokio::spawn(async move {
+        let _ = caller
+            .post(url)
+            .bearer_auth(OWNER)
+            .json(&request)
+            .send()
+            .await;
+    });
+    peer.wait_for(1).await;
+    pending.abort();
+    let _ = pending.await;
+    // Give the server time to observe the closed connection before the provider answers.
+    tokio::time::sleep(Duration::from_millis(200)).await;
+    peer.state.release.notify_one();
+    let mut status = Value::Null;
+    for _ in 0..100 {
+        status =
+            ok(server.get(&format!("{route}/composition"), OWNER).await).await["attempt"]["status"]
+                .clone();
+        if status != "pending" {
+            break;
+        }
+        tokio::time::sleep(Duration::from_millis(20)).await;
+    }
+    assert_eq!(status, "succeeded");
+    assert_eq!(peer.count(), 1);
+    eprintln!(
+        "Disconnect: a caller that leaves mid-dispatch does not strand the attempt as pending; the single dispatch completes and commits."
+    );
 }

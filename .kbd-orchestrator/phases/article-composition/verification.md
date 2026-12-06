@@ -34,3 +34,35 @@ The original failed runs remain evidence. Final group 2 added the missing route/
 No unrequested production feature, new dependency, service or private fixture was added. Guards address the real authorization, source provenance, stale/revoked response, uncertain dispatch, bounded HTTP and untrusted model-output boundaries. The generation request can include useful artifact text, but the application never executes it or asserts successful verification.
 
 The uncomfortable limit is that synthetic responders prove workflow isolation and mechanics, not useful writing. Real provider compatibility and retention, authorized private inference, a fresh article, production-artifact behavior and Travis's voice acceptance remain unverified. Windows/Linux execution and a comprehensive accessibility audit were not run. No shared UAR agent, launch agent, credential configuration or remote database was changed.
+
+## Boundary repairs — 2026-12-06
+
+Appended after an independent artifact-only review of HEAD `e7c3361` (static reading; verdict: no critical or high defect, four medium, six low). The owner authorized repairs in the Claude Code session ("Yes, repair them"). Earlier sections above are unchanged history.
+
+### Repaired
+
+- OpenSpec 2.3.0 strict validation rejected two requirement texts over 500 characters. "Local draft and usable-result contract" and "Revocation and invalidation" were split into shorter requirements with the same sentences and scenarios, plus one scenario for the authorization-basis sentence. `validate article-composition --strict`: exit 0.
+- `crates/adt-server/tests/composition.rs`: fixed-value assertion on `response_format`; exact top-level request field set; exactly two messages (system, user); `/compose` POST as an ungranted same-tenant subject and as a foreign tenant dispatches nothing; the timeout case asserts `uncertain`.
+- `crates/adt-server/src/composition.rs`: the compose route runs dispatch in a detached task. New test `caller_disconnect_during_dispatch_still_reaches_a_terminal_attempt`. With the handler reverted to HEAD the test failed (`left: "pending"`, `right: "succeeded"`); with the fix it passes. The defect was therefore observed, not only inferred.
+
+### Rerun (affected scenarios only)
+
+| Command | Result |
+|---|---|
+| `cargo fmt --all -- --check` | exit 0 (after formatting the two edited files) |
+| `cargo test -p adt-server --test composition` | 7 passed, 0 failed |
+| `cargo clippy --workspace --all-targets -- -D warnings` | exit 0 |
+| `node --test tests/service/composition-browser.test.mjs` | 1 passed (AC-05), after `npm ci --ignore-scripts` in `apps/admin` |
+| `git diff --check` | exit 0 |
+
+Not rerun: `cargo test --workspace` in full, the other four browser/discovery tests, the admin, portable and team-bundle builds. Their last results are the 2026-10-28 receipt.
+
+### Review findings left open
+
+- No test composes on an article that already holds a draft, so absence of draft material in the request is not exercised.
+- Fabricated top-level `provenance`/`authorship` fields are not exercised over HTTP (rejected in code by `deny_unknown_fields`).
+- No test runs with a credential present; bearer handling and credential absence from retained metadata are untested on that path.
+- The export manifest attaches the last composition attempt, not the one bound to the exported draft (`article.rs:696`); after a later manual revision the receipt's draft hash can describe a different draft.
+- The "no draft or response body retained" assertions check a canary that was never committed; no test inspects persisted state after invalidating an installed composed draft.
+- Host-supplied `NotRun` verification is labelled operator-reported.
+- A server stop during dispatch still leaves the attempt pending; every non-success outcome is terminal for the article, and a new packet from the same evidence can be sent once more by explicit operator action.

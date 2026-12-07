@@ -1,6 +1,8 @@
 # Worked Example: Tier 2 — LinkedIn Post
 # Topic: Agentic programming and the workspace identity problem
 
+[Travis-reviewed: approved — 2026-12-07]
+
 ---
 
 ## Post

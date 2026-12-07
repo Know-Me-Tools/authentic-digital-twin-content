@@ -2,12 +2,12 @@
   "schemaVersion": "5",
   "generatedBy": "kbd-runtime",
   "projectionContractVersion": 2,
-  "sourceRevision": 211,
-  "derivedRevision": 211,
+  "sourceRevision": 233,
+  "derivedRevision": 233,
   "frontier": {
     "464b5e51-b329-43fd-93b7-ba899d827cd0": 206,
-    "f0120d8a-022d-48be-b859-1213d040f108": 1,
-    "f480dc0e-b72c-4dda-88fc-06aeedbfa3f8": 4
+    "f0120d8a-022d-48be-b859-1213d040f108": 14,
+    "f480dc0e-b72c-4dda-88fc-06aeedbfa3f8": 13
   },
   "conflictCount": 0,
   "projectId": "fc7e5931-e8c0-49de-9cd6-5a491afe5fe7",
@@ -23,19 +23,19 @@
   "phase": "article-composition",
   "parentPhase": null,
   "childPointer": null,
-  "change": "article-composition",
-  "currentTask": "2",
+  "change": null,
+  "currentTask": null,
   "status": "ready",
   "lifecycle": "ready",
   "stageId": "execute",
   "stageStatus": "IN_PROGRESS",
   "completionMetric": "implementation",
-  "implementationCompleted": 23,
+  "implementationCompleted": 25,
   "implementationTotal": 25,
   "planRevision": 1,
-  "revision": 211,
+  "revision": 233,
   "exactNextCommand": "Implement bounded selected-evidence-only composition locally; live private inference remains gated",
-  "nextChange": "article-composition",
-  "nextTask": "2",
-  "updatedAt": "2026-10-28T14:27:24.229470Z"
+  "nextChange": null,
+  "nextTask": null,
+  "updatedAt": "2026-12-07T12:31:15.523672Z"
 }

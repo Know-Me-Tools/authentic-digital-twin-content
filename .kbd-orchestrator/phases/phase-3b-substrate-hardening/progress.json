@@ -2,28 +2,29 @@
   "schemaVersion": "2",
   "generatedBy": "kbd-runtime",
   "projectionContractVersion": 2,
-  "sourceRevision": 174,
-  "derivedRevision": 174,
+  "sourceRevision": 233,
+  "derivedRevision": 233,
   "frontier": {
-    "464b5e51-b329-43fd-93b7-ba899d827cd0": 170,
-    "f480dc0e-b72c-4dda-88fc-06aeedbfa3f8": 4
+    "464b5e51-b329-43fd-93b7-ba899d827cd0": 206,
+    "f0120d8a-022d-48be-b859-1213d040f108": 14,
+    "f480dc0e-b72c-4dda-88fc-06aeedbfa3f8": 13
   },
   "conflictCount": 0,
   "phase": "phase-3b-substrate-hardening",
   "phaseId": "phase-3b-substrate-hardening",
   "parentPhase": null,
-  "last_updated": "2026-10-27T09:22:02.232329Z",
+  "last_updated": "2026-12-07T12:31:15.523672Z",
   "last_updated_by": "kbd-runtime",
   "changes_total": 4,
-  "changes_completed": 3,
+  "changes_completed": 4,
   "implementation_total": 4,
-  "implementation_completed": 3,
+  "implementation_completed": 4,
   "completion": {
     "primaryCounter": "implementation",
     "implementation": {
-      "completed": 3,
+      "completed": 4,
       "total": 4,
-      "status": "BLOCKED"
+      "status": "COMPLETE"
     },
     "evidence": {
       "status": "NOT_TRACKED",
@@ -50,9 +51,9 @@
     "runId": "phase-3b-substrate-hardening-20261026T085321Z",
     "primaryCounter": "implementation",
     "implementation": {
-      "completed": 23,
-      "total": 24,
-      "status": "BLOCKED"
+      "completed": 25,
+      "total": 25,
+      "status": "COMPLETE"
     },
     "evidence": {
       "status": "PENDING",
@@ -107,8 +108,8 @@
     {
       "id": "change-Q-worked-example-review-and-corrections",
       "title": "change-Q-worked-example-review-and-corrections",
-      "status": "BLOCKED",
-      "implementation_status": "BLOCKED",
+      "status": "DONE",
+      "implementation_status": "COMPLETE",
       "tasks_total": 0,
       "tasks_done": 0,
       "last_task_completed": null,

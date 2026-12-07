@@ -2,27 +2,25 @@
   "schemaVersion": "1",
   "generatedBy": "kbd-runtime",
   "projectionContractVersion": 2,
-  "sourceRevision": 211,
-  "derivedRevision": 211,
+  "sourceRevision": 233,
+  "derivedRevision": 233,
   "frontier": {
     "464b5e51-b329-43fd-93b7-ba899d827cd0": 206,
-    "f0120d8a-022d-48be-b859-1213d040f108": 1,
-    "f480dc0e-b72c-4dda-88fc-06aeedbfa3f8": 4
+    "f0120d8a-022d-48be-b859-1213d040f108": 14,
+    "f480dc0e-b72c-4dda-88fc-06aeedbfa3f8": 13
   },
   "conflictCount": 0,
-  "updatedAt": "2026-10-28T14:27:24.229470Z",
+  "updatedAt": "2026-12-07T12:31:15.523672Z",
   "cursor": [
     "article-composition",
-    "execute",
-    "article-composition",
-    "2"
+    "execute"
   ],
   "root": {
     "type": "phase",
     "id": "fc7e5931-e8c0-49de-9cd6-5a491afe5fe7",
     "status": "ready",
     "progress": {
-      "done": 23,
+      "done": 25,
       "total": 25
     },
     "children": [
@@ -52,18 +50,18 @@
         "type": "phase",
         "id": "article-composition",
         "canonicalId": "article-composition",
-        "status": "PENDING",
+        "status": "IN_PROGRESS",
         "progress": {
-          "done": 0,
+          "done": 1,
           "total": 1
         },
         "children": [
           {
             "type": "change",
             "id": "article-composition",
-            "status": "IN_PROGRESS",
+            "status": "COMPLETE",
             "progress": {
-              "done": 1,
+              "done": 5,
               "total": 5
             }
           }
@@ -96,7 +94,7 @@
         "type": "phase",
         "id": "multi-profile-service",
         "canonicalId": "multi-profile-service",
-        "status": "BLOCKED",
+        "status": "COMPLETE",
         "progress": {
           "done": 1,
           "total": 1
@@ -256,9 +254,9 @@
         "type": "phase",
         "id": "phase-3b-substrate-hardening",
         "canonicalId": "phase-3b-substrate-hardening",
-        "status": "BLOCKED",
+        "status": "COMPLETE",
         "progress": {
-          "done": 3,
+          "done": 4,
           "total": 4
         },
         "children": [
@@ -292,7 +290,7 @@
           {
             "type": "change",
             "id": "change-Q-worked-example-review-and-corrections",
-            "status": "BLOCKED",
+            "status": "COMPLETE",
             "progress": {
               "done": 0,
               "total": 0

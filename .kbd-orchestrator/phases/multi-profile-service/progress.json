@@ -2,17 +2,18 @@
   "schemaVersion": "2",
   "generatedBy": "kbd-runtime",
   "projectionContractVersion": 2,
-  "sourceRevision": 174,
-  "derivedRevision": 174,
+  "sourceRevision": 227,
+  "derivedRevision": 227,
   "frontier": {
-    "464b5e51-b329-43fd-93b7-ba899d827cd0": 170,
-    "f480dc0e-b72c-4dda-88fc-06aeedbfa3f8": 4
+    "464b5e51-b329-43fd-93b7-ba899d827cd0": 206,
+    "f0120d8a-022d-48be-b859-1213d040f108": 14,
+    "f480dc0e-b72c-4dda-88fc-06aeedbfa3f8": 7
   },
   "conflictCount": 0,
   "phase": "multi-profile-service",
   "phaseId": "multi-profile-service",
   "parentPhase": null,
-  "last_updated": "2026-10-27T09:22:02.232329Z",
+  "last_updated": "2026-12-07T11:56:15.898162Z",
   "last_updated_by": "kbd-runtime",
   "changes_total": 1,
   "changes_completed": 1,
@@ -50,8 +51,8 @@
     "runId": "phase-3b-substrate-hardening-20261026T085321Z",
     "primaryCounter": "implementation",
     "implementation": {
-      "completed": 23,
-      "total": 24,
+      "completed": 24,
+      "total": 25,
       "status": "BLOCKED"
     },
     "evidence": {

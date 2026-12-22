@@ -2,28 +2,29 @@
   "schemaVersion": "2",
   "generatedBy": "kbd-runtime",
   "projectionContractVersion": 2,
-  "sourceRevision": 201,
-  "derivedRevision": 201,
+  "sourceRevision": 234,
+  "derivedRevision": 234,
   "frontier": {
-    "464b5e51-b329-43fd-93b7-ba899d827cd0": 197,
-    "f480dc0e-b72c-4dda-88fc-06aeedbfa3f8": 4
+    "464b5e51-b329-43fd-93b7-ba899d827cd0": 206,
+    "f0120d8a-022d-48be-b859-1213d040f108": 15,
+    "f480dc0e-b72c-4dda-88fc-06aeedbfa3f8": 13
   },
   "conflictCount": 0,
   "phase": "article-composition",
   "phaseId": "article-composition",
   "parentPhase": null,
-  "last_updated": "2026-10-27T09:39:58.526997Z",
+  "last_updated": "2026-12-07T14:19:08.620228Z",
   "last_updated_by": "kbd-runtime",
   "changes_total": 1,
-  "changes_completed": 0,
+  "changes_completed": 1,
   "implementation_total": 1,
-  "implementation_completed": 0,
+  "implementation_completed": 1,
   "completion": {
     "primaryCounter": "implementation",
     "implementation": {
-      "completed": 0,
+      "completed": 1,
       "total": 1,
-      "status": "PENDING"
+      "status": "COMPLETE"
     },
     "evidence": {
       "status": "NOT_TRACKED",
@@ -50,9 +51,9 @@
     "runId": "phase-3b-substrate-hardening-20261026T085321Z",
     "primaryCounter": "implementation",
     "implementation": {
-      "completed": 23,
+      "completed": 25,
       "total": 25,
-      "status": "BLOCKED"
+      "status": "COMPLETE"
     },
     "evidence": {
       "status": "PENDING",
@@ -74,12 +75,12 @@
     {
       "id": "article-composition",
       "title": "Bounded selected-evidence article composition",
-      "status": "IN_PROGRESS",
-      "implementation_status": "IN_PROGRESS",
+      "status": "DONE",
+      "implementation_status": "COMPLETE",
       "tasks_total": 5,
-      "tasks_done": 1,
-      "last_task_completed": "1.1 Freeze contract, interfaces, OpenSpec and canonical readiness with actual start receipts.",
-      "next_task_pending": "2.1 Implement source-scoped composition attempt identity, authorization, result application and invalidation.",
+      "tasks_done": 5,
+      "last_task_completed": "5.1 Run the complete local boundary, independent review and bounded repairs; record verified limitations and preserve the deliverable.",
+      "next_task_pending": null,
       "blockers": []
     }
   ],

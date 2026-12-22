@@ -11,9 +11,19 @@ not as a representation of his public record.
 
 File naming convention: `tier-{n}-{surface}-example.md`
 
-Where `n` is the disclosure tier (1 = fully human, 2 = AI-drafted and substantively edited, 3 = AI-generated
-lightly reviewed, 4 = fully AI-generated disclosed) and `surface` is the content type (linkedin-post, email,
-article-intro, etc.).
+Where `n` is the Standard v2 disclosure tier and `surface` is the content type (linkedin-post, email, article-intro,
+etc.). The tier follows the surface, not the amount of AI involvement:
+
+- **Tier 1** — long-form published work: a full per-block manifest
+- **Tier 2** — email and social posts: one compact disclosure tag
+- **Tier 3** — voice, video and live chat: a channel-level disclosure
+
+## Worked examples
+
+| File | Surface | Author review |
+|---|---|---|
+| `tier-2-linkedin-post-example.md` | LinkedIn post | Approved by Travis James, 2026-12-07 |
+| `tier-3-voice-prep-example.md` | Speaker preparation notes | Approved by Travis James, 2026-12-07 |
 
 ## Format demo files
 

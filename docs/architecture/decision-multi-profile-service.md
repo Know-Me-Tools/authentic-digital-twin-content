@@ -2,6 +2,12 @@
 
 Decision date: 2026-10-26. Change: `multi-profile-service`. This decision follows the owner's request for KBD planning and team implementation. The accepted first slice and exact acceptance scenarios are in the [phase plan](../../.kbd-orchestrator/phases/multi-profile-service/plan.md) and [service contract](service-contract.md). Implementation and verification receipts determine which capabilities are delivered.
 
+> **Status, 2026-12-22.** The first slice is merged. Later phases added the remote
+> execution clients, the article workflow and optional composition, all tested against
+> synthetic peers only. The live gates named below remain open. See
+> [status and expected improvements](../roadmap.md). The text below is the original
+> decision.
+
 ## Runtime boundaries
 
 Use one Axum application for authenticated REST, Streamable HTTP MCP and the React 19 admin. The MCP transport has no stdio entry point. All application mutations pass through `adt-core`; the transport and browser do not implement a separate evidence policy. An explicit local filesystem data root is canonical. A process lock protects its single writer. Each operation uses a verified tenant and profile grant.

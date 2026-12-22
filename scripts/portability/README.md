@@ -51,5 +51,5 @@ execute Claude's hook configuration.
   Confirm canonical KBD status before resuming work. Neither hook writes KBD state.
 
 Tests execute real hook subprocesses against temporary files, including paths
-with spaces. They do not certify actual Windows execution or every client's hook
-loader. Run the same Node tests on Windows before claiming Windows runtime parity.
+with spaces. CI runs them on Windows, macOS and Linux with Node 22 and 24. They do
+not certify every client's hook loader.

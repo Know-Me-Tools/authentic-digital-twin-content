@@ -16,13 +16,27 @@ REST JSON routes:
 | GET /api/v1/profiles | none | `{profiles: Profile[]}` filtered by principal |
 | POST /api/v1/profiles | `{name, description?}` | Profile |
 | GET /api/v1/profiles/{profile_id} | none | Profile |
-| GET /api/v1/profiles/{profile_id}/evidence | none | `{evidence: Evidence[]}` with revoked source bodies excluded |
+| GET /api/v1/profiles/{profile_id}/evidence | none | `{profile, evidence: Evidence[]}` with revoked source bodies excluded |
 | POST /api/v1/profiles/{profile_id}/evidence | EvidenceInput | Evidence plus idempotent/reused indicator as documented |
 | DELETE /api/v1/profiles/{profile_id}/evidence/{evidence_id} | none | revocation receipt, corpus version and projection cleanup status |
 | POST /api/v1/profiles/{profile_id}/jobs | `{kind: "rebuild", expected_version?}` | Job |
 | GET /api/v1/profiles/{profile_id}/jobs | none | `{jobs: Job[]}` |
 | GET /api/v1/profiles/{profile_id}/jobs/{job_id} | none | Job |
 | GET /api/v1/profiles/{profile_id}/jobs/{job_id}/events?after={sequence} | none | `{events: JobEvent[], next_sequence}`; persisted ordered events, no fake progress |
+
+### Routes added after this contract was frozen
+
+The table above is the original first slice. The service now also provides:
+
+| Method/path | Purpose | Details |
+|---|---|---|
+| POST /api/v1/profiles/{profile_id}/evidence/{evidence_id}/permissions | Change an existing source's permissions | [Composition guide](../storage/composition.md#edit-an-existing-sources-permissions) |
+| GET, POST /api/v1/profiles/{profile_id}/articles and /articles/{article_id}/... | Prepare, import, compose, evaluate and export an article | [Article API](../mcp/article-workflow.md) |
+| /api/v1/profiles/{profile_id}/external-operations/... | Admit, execute, reconcile and clean up remote work | [Remote execution](../storage/adapters.md) |
+| GET /api/service-discovery | Inventory installed services for allowed operators | [Discovery guide](../../scripts/service-discovery/README.md) |
+
+The evidence list now returns `{profile, evidence}` from one snapshot, so an editor can
+bind a permission change to the version it displayed.
 
 Errors use `{error:{code,message}}` with bounded non-sensitive messages. Validation 400; missing/invalid bearer 401; unauthorized scoped resource 404 or consistent 403 without existence leak; version conflict 409; unavailable backend 503 when operation requires it. Polling job events is a durable resumable application API; MCP Streamable HTTP remains the only MCP transport.
 
@@ -34,7 +48,7 @@ Evidence: input fields plus `id, profile_id, tenant_id, content_sha256, created_
 
 EvidenceInput additionally accepts `reviewed_spans` (default empty), each `{start_byte, end_byte, authorship}`, and `span_review_confirmed` (default false). Nonempty spans require explicit confirmation; the service stamps authenticated reviewer identity and review time. Boundaries must be ordered, nonoverlapping, within the source's UTF-8 byte length and on character boundaries. The preserved content hash anchors the review. Unreviewed records, uncovered spans, held-out data and non-human-original spans count as zero original training words. Rebuild counts whitespace-separated words only inside reviewed human-original spans permitted for voice_analysis. Review records are caller assertions, not independent authorship certification. The standalone skill produces this same span review handoff; mixed-source fixtures must prove quoted/AI spans are excluded.
 
-Deletion durably removes source text from active/canonical payload storage and retains only a tombstone with identity/hash/revocation provenance as permitted. It advances corpus version, invalidates dependent artifacts and in-flight jobs, and creates/updates cleanup receipts for configured projections. A partial/unknown remote purge cannot be labeled erased everywhere. A future explicit legal-retention mode is outside this first slice; do not silently keep removed text in an audit/history copy.
+Deletion durably removes source text from active/canonical payload storage and retains only a tombstone with identity/hash/revocation provenance as permitted. It advances corpus version, invalidates dependent artifacts and in-flight jobs, and creates/updates cleanup receipts for configured projections. Since the 2026-10-27 permission work, the tombstone also keeps the permission history and the final grant, including the operator-entered authorization basis. A partial/unknown remote purge cannot be labeled erased everywhere. A future explicit legal-retention mode is outside this first slice; do not silently keep removed text in an audit/history copy.
 
 ## Jobs and derived data
 

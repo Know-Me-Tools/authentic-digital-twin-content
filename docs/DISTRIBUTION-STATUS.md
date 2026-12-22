@@ -1,6 +1,6 @@
 # Distribution Status — authentic-digital-twin-content
 
-**Last updated:** 2026-05-19
+**Last updated:** 2026-12-22 (the agentskills.io check below dates from 2026-05-19)
 **Skill version:** 2.0.0
 **Standard:** Authentic Digital Twin Content Standard v2
 
@@ -12,6 +12,18 @@
 |---|---|---|
 | GitHub release (Know-Me-Tools/authentic-digital-twin-content) | **live** | v2.0.0 released at https://github.com/Know-Me-Tools/authentic-digital-twin-content |
 | agentskills.io community showcase | **not yet — submissions not open** | Skill directories not accepted per current CONTRIBUTING.md; watch repo for update |
+
+---
+
+## Unreleased work and version mismatch
+
+`main` contains substantial work added after v2.0.0; see the [changelog](../CHANGELOG.md).
+No release has been cut for it.
+
+The version numbers disagree. `SKILL.md` and the GitHub release say 2.0.0, while
+`.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` say 1.0.0, and the
+marketplace description still names Standard v1. Align them before the next release or
+any marketplace submission.
 
 ---
 

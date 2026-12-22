@@ -71,6 +71,18 @@ Command IDs, exact bodies, source version and correlations persist before dispat
 
 The earlier prepare_operation metadata API remains available for portable planning. A prepared record is not a completed remote operation. Public adapter capability status remains configured_unverified until separate actual execution receipts exist; syntax validation never means connected.
 
+## Known limits
+
+- Uploads, status reads and cleanup share one lifetime limit of 256 commands per
+  operation. A large upload that stays pending through repeated reconciliation can use
+  up the limit, after which cleanup requests are refused. Use small uploads, and avoid
+  repeated polling.
+- An inconclusive memory lookup is recorded as uncertain. A later exact match may not
+  return the operation to completed; inspect its command records.
+
+Both were raised in review and are tracked in
+[status and expected improvements](../roadmap.md#known-defects).
+
 ## Existing service reuse
 
 [Discovery](../../scripts/service-discovery/README.md) inventories existing launch agents and applies explicit configuration before candidate resolution. It never installs or restarts services. The admin uses an explicit action and requires a separate allowed tenant/subject list. Native inspection reports unknown health/compatibility/authorization. The pure resolver accepts fresh scoped verification receipts, but the native HTTP inventory route does not yet produce those receipts or auto-update adapter configuration. Until an authorized verifier is connected, reuse uses explicit operator configuration after verification; ambiguity remains manual.

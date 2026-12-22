@@ -121,7 +121,9 @@ Export provides Markdown and a provenance manifest with current draft/corpus
 hashes, source citation offsets, contribution metadata, an optional composition
 attempt receipt and operator-reported artifact verification. A host-observed
 composition receipt applies only when its draft hash matches the current draft;
-manual revisions return to caller-reported provenance. The admin may download these bytes.
+manual revisions return to caller-reported provenance. The manifest's
+`composition_attempt` is always the latest attempt, so compare its draft hash with
+`draft_sha256` before relying on it. The admin may download these bytes.
 Downloaded user copies cannot be recalled by later local deletion.
 
 Any corpus mutation invalidates previous article versions and atomically clears

@@ -1,7 +1,7 @@
 {
   "operatorDecision": {
-    "reference": "article-composition-operator-exit-2026-12-06",
-    "text": "Close article-composition on the 2026-12-06 full boundary run. All six adopted scenarios passed on the current tree, but the contract budget cannot be shown to hold: repair attempts exceeded the ceiling of 2 and time, tool-call and no-progress use were never measured. I accept closure on the exercised evidence with the stated limits."
+    "reference": "article-composition-operator-exit-2026-12-07",
+    "text": "Close article-composition on the 2026-12-06 full boundary run. All six adopted scenarios passed on that tree and the code is merged to main at 507bae5. The contract budget cannot be shown to hold: repair attempts exceeded the ceiling of 2 and time, tool-call and no-progress use were never measured, so a PASS closure is not available. The three functionalScope items are recorded as withdrawn because the exit validator requires it; they were delivered, as each destination states. I accept closure on the exercised evidence with the stated limits."
   },
   "exercised": [
     {
@@ -93,7 +93,23 @@
       ]
     }
   ],
-  "withdrawn": [],
+  "withdrawn": [
+    {
+      "kind": "scope",
+      "id": "Bounded stateless composition request and explicit dispatch",
+      "destination": "https://github.com/Know-Me-Tools/authentic-digital-twin-content/pull/3"
+    },
+    {
+      "kind": "scope",
+      "id": "Durable metadata/current-version result integration",
+      "destination": "https://github.com/Know-Me-Tools/authentic-digital-twin-content/pull/3"
+    },
+    {
+      "kind": "scope",
+      "id": "Existing admin article evaluation/export path",
+      "destination": "https://github.com/Know-Me-Tools/authentic-digital-twin-content/pull/3"
+    }
+  ],
   "budgetAccounting": {
     "class": "unmetered"
   },
@@ -106,6 +122,7 @@
     "No test composes on an article that already holds a draft, and no test runs with a credential present.",
     "The export manifest attaches the last composition attempt, not the attempt bound to the exported draft.",
     "A server stop during dispatch leaves the attempt pending; only a caller disconnect is covered by the 2026-12-06 fix.",
-    "The original contract text adopted as fdf749ec was lost in the 2026-10-27 reboot; the phase is bound to the re-adopted text 78d46f05."
+    "The original contract text adopted as fdf749ec was lost in the 2026-10-27 reboot; the phase is bound to the re-adopted text 78d46f05.",
+    "The three functionalScope items are labelled withdrawn in this record although they were delivered: implemented, merged to main at 507bae5 through the pull request named as their destination, and exercised by AC-01 to AC-06. The exit validator does not account scope items through exercised scenarios. No successor phase carries them."
   ]
 }

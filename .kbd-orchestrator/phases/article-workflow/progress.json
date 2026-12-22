@@ -2,17 +2,18 @@
   "schemaVersion": "2",
   "generatedBy": "kbd-runtime",
   "projectionContractVersion": 2,
-  "sourceRevision": 174,
-  "derivedRevision": 174,
+  "sourceRevision": 214,
+  "derivedRevision": 214,
   "frontier": {
-    "464b5e51-b329-43fd-93b7-ba899d827cd0": 170,
+    "464b5e51-b329-43fd-93b7-ba899d827cd0": 206,
+    "f0120d8a-022d-48be-b859-1213d040f108": 4,
     "f480dc0e-b72c-4dda-88fc-06aeedbfa3f8": 4
   },
   "conflictCount": 0,
   "phase": "article-workflow",
   "phaseId": "article-workflow",
   "parentPhase": null,
-  "last_updated": "2026-10-27T09:22:02.232329Z",
+  "last_updated": "2026-12-06T14:13:37.316181Z",
   "last_updated_by": "kbd-runtime",
   "changes_total": 1,
   "changes_completed": 1,
@@ -51,7 +52,7 @@
     "primaryCounter": "implementation",
     "implementation": {
       "completed": 23,
-      "total": 24,
+      "total": 25,
       "status": "BLOCKED"
     },
     "evidence": {

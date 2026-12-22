@@ -182,16 +182,19 @@ request. Do not use a fresh request ID to evade an uncertain result.
 
 Revocation fences finalization and removes private derived bodies. Metadata-only
 attempt history remains so an interrupted request does not disappear. A response
-received after invalidation cannot restore the draft. If the client disconnects
-or process stops before a terminal receipt, the persisted pending attempt must be
-treated as unresolved; the application does not silently redispatch it.
+received after invalidation cannot restore the draft. If the caller
+disconnects, the server finishes the request on its own and records the outcome. If the
+server process stops first, the attempt stays pending and must be treated as
+unresolved; the application does not silently redispatch it. That article can then
+neither be generated nor replaced by import, so prepare a new packet.
 
 ## Verification boundary
 
 `crates/adt-server/tests/composition.rs` exercises the actual server process,
 canonical files and HTTP with a deterministic synthetic peer: preview/dispatch,
 selected-only payload, evaluation/export, restart/replay, authorization and hash
-failures, rejected tool/refusal/truncated results, timeout and in-flight revocation.
+failures, rejected tool/refusal/truncated results, timeout, caller disconnect and
+in-flight revocation.
 The permission-edit scenario follows an existing selected source through compose,
 evaluate, export, permission removal, restart, restoration and a new explicit
 grant check. It also checks audit/source preservation, stale and foreign edits,

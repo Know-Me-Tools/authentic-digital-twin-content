@@ -18,6 +18,11 @@ prepared span and a claim occurring in its named section; this is reference
 integrity, not factual entailment. Provider/model/tool and artifact verification
 are caller assertions. No artifact command or code is executed.
 
+An optional host composition request uses the same draft path. The core records a
+durable attempt before dispatch, refuses a second dispatch while an attempt is pending
+or uncertain, and clears private content but keeps attempt metadata when the corpus
+changes. See [bounded composition](../../docs/storage/composition.md).
+
 `article_evaluation` reads the evaluation saved at import. Only reviewed original
 held-out evidence explicitly permitted for `evaluation` contributes descriptive
 word/sentence metrics. It returns IDs/hashes and metrics, never held-out excerpts.
@@ -81,8 +86,10 @@ independent proof of human authorship. `Evidence::metadata()` deliberately omits
 all source text and free-form provenance fields for transport replay.
 
 Deleting evidence removes its payload from the next canonical snapshot. The
-tombstone retains only generated IDs, digest, actor, time, version and cleanup
-status. Every corpus change invalidates prior jobs and removes their inventories.
+tombstone retains generated IDs, digest, actor, time, version, cleanup status, the
+permission history and the final permission grant. The grant includes the
+operator-entered authorization basis, so any source text pasted there survives
+deletion. No other evidence input field is kept. Every corpus change invalidates prior jobs and removes their inventories.
 Configured projections remain `pending_not_dispatched`; this crate cannot certify
 remote erasure. No append log, revision file or backup stores the removed body.
 Filesystem snapshots, operating-system caches and physical-media erasure are

@@ -3,6 +3,13 @@
 Checked 2026-10-26 on macOS with Node v26.5.0. This records packaging and local
 tooling evidence; it does not certify Windows execution or native agent invocation.
 
+> **Update, 2026-12-22.** The CI workflow now runs on Windows, macOS and Linux with Node
+> 22 and 24. All six jobs passed for `main` at `cb69d95`
+> ([run](https://github.com/Know-Me-Tools/authentic-digital-twin-content/actions/runs/47823484618)).
+> That covers the hooks, installer and bundle checks, not live agent invocation. The Rust
+> service listed below as future work has since been built; see [service setup](service.md)
+> and [current status](roadmap.md). The rest of this page is the original 2026-10-26 record.
+
 ## Delivered artifacts
 
 - `.agent-team/authentic-digital-twin/team.json`: twelve roles with ownership,

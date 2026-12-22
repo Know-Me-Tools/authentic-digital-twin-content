@@ -30,11 +30,12 @@ On Windows, supply an absolute Windows configuration path. Open `http://127.0.0.
 2. Add source text with source identity, authorship labels, context, permissions and training/held-out split. Preserve original text; unknown dates remain unknown. Adding evidence records the operator's assertions, not independently certified authorship.
 3. Review attribution spans before counting original training words. Only confirmed human-original spans with `voice_analysis` permission count. Unreviewed, quoted, AI-generated and held-out text count zero.
 4. Request a local rebuild and inspect its durable job events. This rebuild produces an eligibility inventory, not a semantic graph or a voice verdict. Changed evidence invalidates results based on an older profile version.
-5. Remove evidence to revoke its local payload and invalidate dependent work. Configured downstream cleanup stays pending until a real purge receipt exists. No remote erasure is claimed by local deletion.
+5. Edit a source's permissions when its permitted uses change. The text and its review are kept, the change is recorded, and articles built on the earlier version are invalidated.
+6. Remove evidence to revoke its local payload and invalidate dependent work. Configured downstream cleanup stays pending until a real purge receipt exists. No remote erasure is claimed by local deletion.
 
 Raw source inspection is authenticated REST with no-store caching. MCP tools and persisted replay return metadata only. This prevents transport history from retaining deleted source bodies. Source text is still sensitive while actively stored; directory backup and host access policy remain the operator's responsibility.
 
-For articles, use the [local writing workflow](article-writing.md): prepare a situation-specific evidence packet, import a draft and usable artifact, inspect its separate evaluation, and export Markdown with provenance. It works with remote integrations disabled. It does not run a language model or certify voice, factual truth or production readiness. The [article API](mcp/article-workflow.md) documents current fields and permissions.
+For articles, use the [local writing workflow](article-writing.md): prepare a situation-specific evidence packet, import a draft and usable artifact, inspect its separate evaluation, and export Markdown with provenance. It works with remote integrations disabled. By default it does not run a language model; an operator can enable [one-request composition](storage/composition.md) for a specific profile and destination. It does not certify voice, factual truth or production readiness. The [article API](mcp/article-workflow.md) documents current fields and permissions.
 
 ## External integration decision
 
@@ -55,5 +56,7 @@ npm --prefix apps/admin run verify:service
 ```
 
 This runs the finite local acceptance commands serially and writes timestamped logs and a JSON receipt under the canonical active phase's `.kbd-orchestrator/phases/<phase>/verification/` directory. It stops at a failed gate. Rust acceptance starts the real service against synthetic UAR/memory HTTP peers; browser acceptance uses installed Chrome through Playwright and a temporary local server with synthetic data. It does not download a browser or connect to providers. A successful run does not certify remote systems, Windows/Linux execution on a Mac, or a human author's voice acceptance.
+
+The latest recorded full run was on 2026-12-06, on macOS with synthetic data. All 11 gates passed: 83 Rust tests (one more is a helper that its parent test starts), 10 browser and discovery tests, and 18 portability tests. See the [receipt](../.kbd-orchestrator/phases/article-composition/verification/2026-12-06T14-48-06.462Z/receipt.json). The repository's CI does not run this suite. [Status and expected improvements](roadmap.md) lists known defects and remaining gates.
 
 The uncomfortable limitation is that a working executor can look like a verified remote digital twin. Live UAR 1.3.0, shared SurrealDB 3.3.0, provider inference, semantic quality, full downstream erasure and human voice acceptance remain separate unverified gates. Discovery proposes reuse; it does not grant access or change an installed runtime.

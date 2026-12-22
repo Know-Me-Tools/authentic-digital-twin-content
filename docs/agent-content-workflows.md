@@ -29,8 +29,7 @@ Read the package's `SKILL.md`, then the relevant references:
 
 When examples or summaries disagree with a versioned standard, follow the declared
 standard and record the discrepancy. Do not silently alter a standard to match an
-example. The README mixes historical v1 wording with v2 documentation; it is not
-the final authority on new-content behavior.
+example. The README is a summary, not the final authority on new-content behavior.
 
 ## Select the workflow
 

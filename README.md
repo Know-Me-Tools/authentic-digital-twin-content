@@ -1,11 +1,16 @@
 # Authentic Digital Twin Content
 
-A Claude Code plugin and Agent Skill for generating long-form content in a named human author's voice — with explicit, block-level provenance annotation so readers can audit which content is human-authored, which is AI-drafted-then-human-edited, and which is AI verbatim.
+A Claude Code plugin and Agent Skill for writing in a named human author's voice — articles, email, social posts and voice prep — with explicit provenance disclosure, so readers can tell which content is human-authored, which is AI-drafted-then-human-edited, and which is AI verbatim.
 
 The optional [local multi-profile service](docs/service.md) adds an Axum HTTP MCP
-server and React 19 administration for permissioned evidence and durable local
-jobs. Remote generation and graph integrations have separate verification gates;
-the portable skill remains usable without the service.
+server and React 19 administration for permissioned evidence, durable local jobs
+and an [article workflow](docs/article-writing.md): prepare evidence, import or
+optionally generate a draft, evaluate it and export it with provenance. Remote
+integrations are off by default and have not been verified against live services.
+The portable skill works without the service.
+
+See [status and expected improvements](docs/roadmap.md) for what works today, known
+defects and what is planned.
 
 ## Installation
 
@@ -44,7 +49,9 @@ This skill conforms to the [Agent Skills](https://agentskills.io) open format. I
 
 Modern published writing is increasingly co-produced by a human author and one or more AI tools. The reader has no way to tell, from the surface of an article, which sentences carry the author's certification and which are AI output passing under their byline. This skill closes that gap.
 
-Every block of substantive content in an article produced by this skill declares its authorship via an italic eyebrow line:
+Disclosure has three tiers, matched to where the content appears: a full per-block manifest for long-form work (Tier 1), one compact tag for email and social posts (Tier 2), and a channel-level statement for voice, video and live chat (Tier 3).
+
+In a Tier 1 article, every block of substantive content declares its authorship via an italic eyebrow line:
 
 - `_— Author Name._` for original prose by the human author
 - `_— Author Name ← AI: <Provider> <Model> via <Tool>._` for AI-drafted content the author edited substantively
@@ -52,7 +59,7 @@ Every block of substantive content in an article produced by this skill declares
 
 A **content provenance manifest** at the article footer reports every block, its category, and (for AI-involved blocks) the model provider, model name, and authoring tool used to produce it.
 
-This is the **Authentic Digital Twin Content Standard v1**. Full specification: `skills/authentic-digital-twin-content/references/authenticity-standard.md`.
+This is the **Authentic Digital Twin Content Standard v2**. Full specification: [`authentic-digital-twin-content-standard-v2.md`](skills/authentic-digital-twin-content/docs/standards/authentic-digital-twin-content-standard-v2.md).
 
 ---
 
@@ -62,7 +69,11 @@ This is the **Authentic Digital Twin Content Standard v1**. Full specification: 
 |---|---|
 | `.claude-plugin/plugin.json` | Claude Code plugin manifest |
 | `skills/authentic-digital-twin-content/SKILL.md` | The skill definition |
-| `skills/authentic-digital-twin-content/references/authenticity-standard.md` | The v1 standard specification |
+| `skills/authentic-digital-twin-content/docs/standards/` | Standard v2 (current) and v1 specifications |
+| `skills/authentic-digital-twin-content/references/authenticity-standard.md` | v1 category definitions and manifest rules, still used by v2 Tier 1 |
+| `skills/authentic-digital-twin-content/references/communication-surface-taxonomy.md` | Which tier and register each surface uses |
+| `skills/authentic-digital-twin-content/references/profile-onboarding.md` | Setting up an author profile, permissions and evidence handoffs |
+| `skills/authentic-digital-twin-content/references/article-workflow.md` | Article packet, drafting and separate evaluation |
 | `skills/authentic-digital-twin-content/references/voice-extraction-process.md` | How to build a new author's substrate from raw inputs |
 | `skills/authentic-digital-twin-content/references/annotation-scheme.md` | Operational playbook for applying annotations |
 | `skills/authentic-digital-twin-content/references/surreal-memory-schema.md` | Graph schema for persistence (optional) |
@@ -70,6 +81,11 @@ This is the **Authentic Digital Twin Content Standard v1**. Full specification: 
 | `skills/authentic-digital-twin-content/zed-workspace-article.md` | Worked example: rewritten article under the standard |
 | `skills/authentic-digital-twin-content/docs/digital-twin-travis/` | Worked example: complete substrate for Travis James |
 | `skills/authentic-digital-twin-content/docs/authentic-digital-twin-conversation-transcript.md` | Decision history for this skill |
+| `crates/` | Optional Rust service: `adt-core`, `adt-adapters`, `adt-server` |
+| `apps/admin/` | React 19 administration for the service |
+| `docs/` | Service, article workflow, integration, team and distribution guides |
+| `docs/roadmap.md` | Current status, known defects and expected improvements |
+| `openspec/` | Behavior specifications and change records |
 
 ---
 
@@ -81,7 +97,7 @@ The skill operates in three modes.
 
 **Mode B — Rewrite.** An existing article is in AI-default voice. Ask the skill to rewrite it under the standard. The skill classifies each block, rewrites the human-voice blocks against the substrate, preserves the AI-verbatim blocks, and applies annotations.
 
-**Mode C — Bootstrap.** No substrate exists yet for the author. The skill scaffolds the substrate directory using the template, collects raw inputs from the author, runs the extraction process, and produces a complete twelve-file substrate ready for Generate mode.
+**Mode C — Bootstrap.** No substrate exists yet for the author. The skill scaffolds the substrate directory using the template, collects raw inputs from the author, runs the extraction process, and produces a complete 13-file substrate (an index, a state ledger and eleven numbered documents) ready for Generate mode.
 
 ---
 
@@ -107,7 +123,7 @@ The skill refuses to generate from substrate that fails either gate. Voice-flat 
 
 ## Worked examples
 
-Three annotated examples show how the standard applies across tiers and registers:
+Three annotated examples show how the standard applies across tiers and registers. Travis James reviewed and approved the Tier 2 and Tier 3 examples on 2026-12-07.
 
 | File | What it demonstrates |
 |---|---|
@@ -168,6 +184,6 @@ See [CHANGELOG.md](CHANGELOG.md) for version history.
 
 Licensed under the Apache License 2.0 — see [LICENSE](LICENSE).
 
-The standard, the schema, and the methodology are intended to be re-used. Any author can bootstrap a substrate and apply the v1 standard to their own publishing. The standard is versioned; articles declare which version they were produced under.
+The standard, the schema, and the methodology are intended to be re-used. Any author can bootstrap a substrate and apply the standard to their own publishing. The standard is versioned; articles declare which version they were produced under.
 
 **Exception:** `skills/authentic-digital-twin-content/docs/digital-twin-travis/` and the raw source records in `docs/author-sources/travis/` — All rights reserved. Published as a reference implementation only; do not reproduce or use to train models without explicit written permission from Travis James.

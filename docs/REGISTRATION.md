@@ -36,7 +36,7 @@ The Anthropic marketplace is the highest-reach distribution channel for Claude C
 
 **Prerequisites:**
 - Plugin must be public on GitHub (complete ✓)
-- `plugin.json` must be valid and include `name`, `description`, `version`, `author` (complete ✓)
+- `plugin.json` must be valid and include `name`, `description`, `version`, `author` (present, but the version is still 1.0.0 while the skill is 2.0.0; [align it first](DISTRIBUTION-STATUS.md#unreleased-work-and-version-mismatch))
 - README must document installation and usage (complete ✓)
 
 **Submission forms:**

@@ -20,8 +20,8 @@ to the client. When unavailable, follow role instructions sequentially and say s
 | Maintenance and assurance | evaluation-engineer | Retrieval/provenance acceptance, client testing and quality evidence |
 | Maintenance and assurance | release-engineer | TypeScript 7/Node tooling, package delivery and client adapters |
 
-The manifest assigns write paths, dependencies, inputs, outputs and skills. Paths
-for future crates are ownership plans, not implemented services. Shared generated
+The manifest assigns write paths, dependencies, inputs, outputs and skills. The
+Rust crates it names now exist; see [service setup](service.md). Shared generated
 files require an explicit handoff between skill-maintainer and release-engineer.
 Reviewers write findings in separate directories and do not silently edit code.
 
@@ -90,7 +90,8 @@ workflow. Project-specific companions carry Apache-2.0 notices.
 EdgeQuake, Surreal-memory, Compass graph discovery and Prometheus knowledge/wiki.
 This is capability discovery, not a data inventory or connectivity test. Each
 deployment still supplies authorized workspace/scope and credentials through its
-native configuration. Direct SurrealDB requires a future configured Rust adapter.
+native configuration. The service has a remote memory client, tested only against
+synthetic peers; see [remote execution](storage/adapters.md).
 
 Evidence collection starts from the user's bounded author/source/date scope.
 Prefer a connector or exported files; use observable computer control when needed.
@@ -120,8 +121,9 @@ collect private evidence, deploy a server or publish a release automatically.
 
 Run the actual scripts documented in `scripts/portability/README.md` and
 `scripts/team-bundle/README.md`. Runtime tests work without installing TypeScript;
-maintainers install the pinned compiler before build/drift checks. A Windows CI
-job is provided, but an unrun job is not Windows execution evidence.
+maintainers install the pinned compiler before build/drift checks. CI runs
+these checks on Windows, macOS and Linux with Node 22 and 24. It does not start any
+agent client.
 
 Research sources and protocol/storage observations:
 
@@ -130,8 +132,8 @@ Research sources and protocol/storage observations:
 - `.agent-team/authentic-digital-twin/exports/*/export-receipt.json`
 
 The difficult limit is compatibility: current rmcp does not implement every
-historical transport. The team must build and test the missing adapters; this
-configuration does not make an unimplemented Rust service universally compatible.
+historical transport. The implemented service supports Streamable HTTP only, in the two
+revisions listed in its [MCP guide](mcp/service.md).
 
 See [delivery verification](agent-team-verification.md) for the exact checks,
 review corrections, installed inventory and remaining runtime limits.

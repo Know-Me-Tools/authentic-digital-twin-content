@@ -42,12 +42,20 @@ pub(crate) fn routes() -> Router<AppState> {
             post(external_cleanup),
         )
         .route(
+            "/api/v1/profiles/{profile}/external-operations/{operation}/confirm-absent",
+            post(external_confirm_absent),
+        )
+        .route(
             "/api/v1/profiles/{profile}/external-operations/{operation}/result",
             get(external_result),
         )
         .route(
             "/api/v1/profiles/{profile}/external-operations/{operation}/graph",
             get(external_graph),
+        )
+        .route(
+            "/api/v1/profiles/{profile}/external-operations/{operation}/query",
+            post(external_query),
         )
         .route("/api/v1/capabilities", get(capabilities))
         .route("/api/v1/profiles", get(profiles).post(create_profile))
@@ -400,12 +408,42 @@ async fn external_cleanup(
 ) -> Response {
     result(state.0.external.cleanup(&p, &profile, &id).await)
 }
+async fn external_confirm_absent(
+    State(state): State<AppState>,
+    Extension(p): Extension<Principal>,
+    Path((profile, id)): Path<(String, String)>,
+) -> Response {
+    result(core_call(move || state.0.store.confirm_external_absent(&p, &profile, &id)).await)
+}
 async fn external_result(
     State(state): State<AppState>,
     Extension(p): Extension<Principal>,
     Path((profile, id)): Path<(String, String)>,
 ) -> Response {
     result(core_call(move || state.0.store.external_result(&p, &profile, &id)).await)
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct ExternalQuery {
+    query: String,
+}
+async fn external_query(
+    State(state): State<AppState>,
+    Extension(p): Extension<Principal>,
+    Path((profile, id)): Path<(String, String)>,
+    input: Result<Json<ExternalQuery>, JsonRejection>,
+) -> Response {
+    let input = match body(input) {
+        Ok(v) => v,
+        Err(r) => return *r,
+    };
+    result(
+        state
+            .0
+            .external
+            .edgequake_query(&p, &profile, &id, &input.query)
+            .await,
+    )
 }
 async fn external_graph(
     State(state): State<AppState>,

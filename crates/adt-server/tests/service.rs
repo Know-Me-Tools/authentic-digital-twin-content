@@ -542,12 +542,12 @@ async fn real_service_adapter_capabilities_and_invalid_startup() {
         "uar":{"endpoint":"https://uar.example.invalid","bearer_token_env":"ADT_SYNTHETIC_UAR_TOKEN","bindings":[{
             "tenant_id":"tenant-a","profile_id":profile,"owner_key":"synthetic-owner","workspace_id":"synthetic-workspace",
             "team_instance_id":"synthetic-team","knowledge_base_id":"synthetic-kb"}]},
-        "surreal_memory":{"database_endpoint":"wss://database.example.invalid/rpc","expected_server_version":"3.3.0","bindings":[{
+        "surreal_memory":{"database_endpoint":"wss://database.example.invalid/rpc","expected_server_version":"4.0.1","bindings":[{
             "tenant_id":"tenant-a","profile_id":profile,"memory_endpoint":"https://memory.example.invalid",
             "bearer_token_env":"ADT_SYNTHETIC_MEMORY_TOKEN","namespace":"synthetic_tenant","database":"synthetic_profile",
             "database_username_env":"ADT_SYNTHETIC_DB_USERNAME","database_password_env":"ADT_SYNTHETIC_DB_PASSWORD"}]},
-        "edgequake":{"mcp_endpoint":"https://edgequake.example.invalid/mcp","bearer_token_env":"ADT_SYNTHETIC_EDGEQUAKE_TOKEN","bindings":[{
-            "tenant_id":"tenant-a","profile_id":profile,"workspace_id":"synthetic-edge-workspace"}]}
+        "edgequake":{"mcp_endpoint":"https://edgequake.example.invalid/mcp","expected_server_version":"0.34.0","bearer_token_env":"ADT_SYNTHETIC_EDGEQUAKE_TOKEN","bindings":[{
+            "tenant_id":"tenant-a","profile_id":profile,"workspace_id":"11111111-1111-4111-8111-111111111111"}]}
     });
     std::fs::write(&server.config_path, serde_json::to_vec(&config).unwrap()).unwrap();
     server.start().await;

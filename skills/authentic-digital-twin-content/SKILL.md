@@ -283,7 +283,7 @@ The evidence collector operates only within authorized source and author scope,
 preserving actual authorship and source receipts. A separately installed service
 may administer profiles, evidence and durable local rebuild jobs. Inspect its actual
 capabilities before use; this standalone package neither starts it nor requires it.
-UAR orchestration, remote SurrealDB 3.3.0/memory and optional EdgeQuake bindings need
+UAR orchestration, SurrealDB 4.x/memory and optional EdgeQuake bindings need
 separate configuration, transfer authorization and live verification. Configuration
 alone does not establish connectivity, graph completion or deletion. See
 [NOTICE.md](NOTICE.md) for source-data restrictions.

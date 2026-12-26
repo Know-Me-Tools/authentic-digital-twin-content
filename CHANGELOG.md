@@ -27,6 +27,8 @@ verified. Known defects and planned work: [status and expected improvements](doc
 - **One-request composition** — optional draft generation from the brief and selected excerpts only. Off by default, limited to one approved destination per profile, previewed before sending and never retried automatically
 - **Permission editing** — change an existing source's permitted uses without re-importing it. Each change is recorded and invalidates articles built on the earlier version
 - **Remote execution clients** for UAR and surreal-memory, off by default, plus read-only discovery of installed services
+- **EdgeQuake client** for upload, status, query and delete in one workspace per profile, off by default. It stops if the server version differs or the credential can reach another workspace, and confirms a deletion only for a document that it saw before and a later read reports missing. Tested against synthetic peers only
+- **Local HTTP mode** — `local_loopback` allows plain HTTP to numeric loopback addresses and HTTPS elsewhere
 
 ### Added — development tooling
 
@@ -35,6 +37,11 @@ verified. Known defects and planned work: [status and expected improvements](doc
 
 ### Changed
 
+- **Breaking:** the memory client now needs a stable SurrealDB 4.x release, 4.0.1 or later. It refused everything except 3.3.0 before
+- UAR uploads no longer need a team or the team execution capability; generation still needs both, and now checks them before it sends the instruction. A UAR on this machine with sign-in off needs no credential, and `document_owner_key` accepts the longer owner key that UAR 1.4 reports on ingestion jobs
+- **Breaking:** an `edgequake` configuration now needs `expected_server_version` and a lowercase UUID for `workspace_id`. Earlier versions accepted the block but never used it
+- Memory projection now posts to the address that surreal-memory 1.11.0 serves; a trailing slash made every write fail
+- An older service binary cannot open a store that contains an EdgeQuake operation
 - Deleting a source now keeps its permission history and final grant, including the operator-entered authorization basis. This changes the stored format one way: an older service binary cannot open a store that contains such a deletion record
 - The all-rights-reserved exception now also covers `docs/author-sources/travis/`. The Big Five source PDF lives there, outside the distributed skill
 - OpenSpec integrations updated to 2.3.0

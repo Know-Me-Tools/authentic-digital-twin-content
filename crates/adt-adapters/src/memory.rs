@@ -12,7 +12,7 @@ use url::Url;
 
 use crate::{
     ValidatedAdapters,
-    config::{REQUIRED_SURREAL_VERSION, identifier},
+    config::{accepts_surreal_version, identifier, supported_surreal_version},
     http::{BoundedHttpClient, HttpError, HttpPolicy, Method, RequestEffect},
 };
 
@@ -93,6 +93,7 @@ pub struct MemoryDeleteReceipt {
 pub struct MemoryClient {
     gateway: BoundedHttpClient,
     database: BoundedHttpClient,
+    minimum_version: String,
     dispatch_check: Option<Arc<dyn Fn() -> Result<(), HttpError> + Send + Sync>>,
 }
 
@@ -116,7 +117,7 @@ impl MemoryClient {
             .surreal_memory
             .as_ref()
             .ok_or(HttpError::InvalidConfiguration)?;
-        if config.expected_server_version != REQUIRED_SURREAL_VERSION {
+        if supported_surreal_version(&config.expected_server_version).is_none() {
             return Err(HttpError::InvalidConfiguration);
         }
         let binding = config
@@ -134,6 +135,7 @@ impl MemoryClient {
             // Never send the gateway bearer or database-user credentials to this
             // read-only endpoint. A protected version endpoint fails closed.
             database: BoundedHttpClient::new(database_endpoint.as_str(), None, policy)?,
+            minimum_version: config.expected_server_version.clone(),
             dispatch_check: None,
         })
     }
@@ -165,7 +167,7 @@ impl MemoryClient {
             .await?;
         let observed = text.trim();
         let observed = observed.strip_prefix("surrealdb-").unwrap_or(observed);
-        if observed != REQUIRED_SURREAL_VERSION {
+        if !accepts_surreal_version(&self.minimum_version, observed) {
             return Err(HttpError::VersionMismatch);
         }
         Ok(MemoryVersionReceipt {
@@ -189,7 +191,7 @@ impl MemoryClient {
             .gateway
             .json(
                 Method::POST,
-                &["api", "v1", "entities", ""],
+                &["api", "v1", "entities"],
                 &[],
                 Some(&body),
                 201,

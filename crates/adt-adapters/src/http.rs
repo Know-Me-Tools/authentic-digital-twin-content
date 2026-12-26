@@ -1,14 +1,16 @@
 //! Bounded host-owned HTTP transport. Construction never resolves credentials or connects.
 
-use std::{net::IpAddr, time::Duration};
+use std::time::Duration;
 
 use reqwest::{
     Client, RequestBuilder,
-    header::{AUTHORIZATION, HeaderMap, HeaderName, HeaderValue},
+    header::{ACCEPT, AUTHORIZATION, CONTENT_TYPE, HeaderMap, HeaderName, HeaderValue},
 };
 use serde::{Deserialize, Serialize, de::DeserializeOwned};
 use serde_json::Value;
 use url::Url;
+
+use crate::config::numeric_loopback;
 
 pub use reqwest::Method;
 
@@ -16,6 +18,8 @@ pub use reqwest::Method;
 #[serde(rename_all = "snake_case")]
 pub enum EndpointMode {
     HttpsOnly,
+    /// HTTPS to any host, or plain HTTP to a numeric loopback address.
+    LocalLoopback,
     SyntheticLoopback,
 }
 
@@ -126,22 +130,15 @@ impl BoundedHttpClient {
         {
             return Err(HttpError::InvalidConfiguration);
         }
-        match policy.mode {
-            EndpointMode::HttpsOnly if endpoint.scheme() != "https" => {
-                return Err(HttpError::InvalidConfiguration);
-            }
-            EndpointMode::SyntheticLoopback => {
-                let host = endpoint
-                    .host_str()
-                    .unwrap_or_default()
-                    .trim_matches(['[', ']']);
-                if !matches!(endpoint.scheme(), "http" | "https")
-                    || !host.parse::<IpAddr>().is_ok_and(|ip| ip.is_loopback())
-                {
-                    return Err(HttpError::InvalidConfiguration);
-                }
-            }
-            EndpointMode::HttpsOnly => {}
+        let numeric_loopback = numeric_loopback(&endpoint);
+        let allowed = match (policy.mode, endpoint.scheme()) {
+            (EndpointMode::HttpsOnly | EndpointMode::LocalLoopback, "https") => true,
+            (EndpointMode::LocalLoopback, "http") => numeric_loopback,
+            (EndpointMode::SyntheticLoopback, "http" | "https") => numeric_loopback,
+            _ => false,
+        };
+        if !allowed {
+            return Err(HttpError::InvalidConfiguration);
         }
         let authorization = bearer
             .map(|token| {
@@ -430,6 +427,37 @@ impl BoundedHttpClient {
             });
         }
         Ok(())
+    }
+
+    /// POST one JSON-RPC message to the configured endpoint itself. MCP servers
+    /// require both media types in Accept; an event-stream reply is refused.
+    pub async fn json_rpc<T: DeserializeOwned>(
+        &self,
+        body: &Value,
+        effect: RequestEffect,
+    ) -> Result<T, HttpError> {
+        let body = serde_json::to_vec(body).map_err(|_| HttpError::InvalidRequest)?;
+        if body.len() > self.policy.max_request_bytes {
+            return Err(HttpError::InvalidRequest);
+        }
+        let mut headers = HeaderMap::new();
+        if let Some(auth) = &self.authorization {
+            headers.insert(AUTHORIZATION, auth.clone());
+        }
+        headers.insert(
+            ACCEPT,
+            HeaderValue::from_static("application/json, text/event-stream"),
+        );
+        headers.insert(CONTENT_TYPE, HeaderValue::from_static("application/json"));
+        let request = self
+            .client
+            .post(self.endpoint.clone())
+            .headers(headers)
+            .body(body);
+        let bytes = self.read(request, 200, effect).await?;
+        serde_json::from_slice(&bytes).map_err(|_| HttpError::InvalidResponse {
+            uncertain: effect == RequestEffect::Write,
+        })
     }
 
     pub async fn multipart_file<T: DeserializeOwned>(

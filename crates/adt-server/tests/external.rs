@@ -56,6 +56,13 @@ struct PeerState {
     malformed_output: bool,
     drop_upload_response: bool,
     capability_mode: Option<String>,
+    edge_documents: BTreeMap<String, (String, String, &'static str)>,
+    edge_ingests: usize,
+    edge_unrestricted: bool,
+    edge_unavailable: bool,
+    edge_refuse_delete: Option<String>,
+    edge_foreign_hit: bool,
+    uar_without_sign_in: bool,
 }
 #[derive(Clone)]
 struct Peer(Arc<Mutex<PeerState>>);
@@ -65,7 +72,7 @@ impl Peer {
         let peer = Self(Arc::new(Mutex::new(PeerState {
             endpoint: format!("http://{}", listener.local_addr().unwrap()),
             document: "doc-synthetic".into(),
-            version: "3.3.0".into(),
+            version: "4.0.1".into(),
             ..Default::default()
         })));
         let router = Router::new()
@@ -84,6 +91,65 @@ fn attempt(s: &PeerState, cancel: bool) -> Value {
         .unwrap();
     json!({"id":"attempt-a","runId":s.run_override.as_deref().unwrap_or("run-a"),"ownerId":"owner-a","workspaceId":"workspace-a","teamId":"team-a","taskId":s.task.as_ref().unwrap()["id"],"memberId":s.member_override.as_deref().unwrap_or("writer-a"),"status":if cancel && s.cancellation_requested && !s.cancellation_complete{"cancellation_requested"}else if cancel || s.cancellation_complete{"cancelled"}else if s.pending{"running"}else{"succeeded"},"executionOutcome":if s.pending{Value::Null}else{json!("succeeded")},"effectDisposition":"confirmed","accountingState":if s.pending{"reserved-unknown"}else{"settled"},"output":if s.pending||cancel{Value::Null}else{json!({"text":if s.malformed_output{""}else{GENERATED},"evidence_ids":[context[0]["evidence_id"]],"document_ids":[context[0]["document_id"]],"provider":"spoofed-model-self-report","model":"not-observed"})}})
 }
+/// Synthetic EdgeQuake 0.34.0: writes go to the credential's workspace, and deletion
+/// finishes only when the test says so.
+fn edgequake(s: &mut PeerState, body: &[u8]) -> Response {
+    let request: Value = serde_json::from_slice(body).unwrap();
+    if request["method"] == "initialize" {
+        return Json(json!({"jsonrpc":"2.0","id":1,"result":{"serverInfo":{"name":"edgequake-mcp","version":"0.34.0"}}}))
+            .into_response();
+    }
+    let arguments = &request["params"]["arguments"];
+    if arguments["workspace_id"] != "11111111-1111-4111-8111-111111111111" && !s.edge_unrestricted {
+        return (
+            StatusCode::FORBIDDEN,
+            Json(json!({"jsonrpc":"2.0","id":1,"error":{"code":-32003,"message":"Forbidden"}})),
+        )
+            .into_response();
+    }
+    let id = arguments["document_id"].as_str().unwrap_or_default();
+    let missing = || json!({"ok":false,"error":{"code":"eq/not_found","message":format!("Document not found: {id}")}});
+    let content = match request["params"]["name"].as_str().unwrap() {
+        "eq_document_list" => json!({"ok":true,"items":[],"total":0}),
+        "eq_ingest" => {
+            s.edge_ingests += 1;
+            let id = format!("edge-doc-{}", s.edge_ingests);
+            let text = |key: &str| arguments[key].as_str().unwrap().to_owned();
+            s.edge_documents
+                .insert(id.clone(), (text("title"), text("content"), "processing"));
+            json!({"ok":true,"document_id":id,"task_id":"insert-1","status":"pending","ready":false})
+        }
+        "eq_document_get" if s.edge_unavailable => {
+            return StatusCode::SERVICE_UNAVAILABLE.into_response();
+        }
+        "eq_document_delete" if s.edge_refuse_delete.as_deref() == Some(id) => {
+            json!({"ok":false,"error":{"code":"eq/not_found","message":"Conflict: synthetic refusal"}})
+        }
+        "eq_document_get" => match s.edge_documents.get(id) {
+            Some((_, _, status)) => json!({"ok":true,"documents":[{"id":id,"status":status}]}),
+            None => missing(),
+        },
+        "eq_document_delete" => {
+            assert_eq!(arguments["confirm"], true);
+            s.deletes += 1;
+            s.edge_documents.get_mut(id).unwrap().2 = "deleting";
+            json!({"ok":true,"document_id":id,"accepted":true,"deleted":false,"status":"accepted","task_id":"delete-1"})
+        }
+        "eq_retrieve" => {
+            let mut chunks = vec![
+                json!({"document_id":"edge-doc-1","text":format!("{ORIGINAL}\n"),"score":0.9}),
+                json!({"document_id":"edge-doc-1","text":EXCLUDED,"score":0.8}),
+            ];
+            if s.edge_foreign_hit {
+                chunks.push(json!({"document_id":"edge-doc-foreign","text":"Foreign private marker","score":0.99}));
+            }
+            json!({"ok":true,"chunks":chunks,"truncation":{"truncated":false}})
+        }
+        other => panic!("unexpected tool {other}"),
+    };
+    Json(json!({"jsonrpc":"2.0","id":1,"result":{"content":[],"structuredContent":content}}))
+        .into_response()
+}
 async fn upstream(
     State(peer): State<Peer>,
     method: Method,
@@ -93,7 +159,12 @@ async fn upstream(
 ) -> Response {
     let path = uri.path();
     peer.0.lock().unwrap().requests += 1;
+    let anonymous = path.starts_with("/api/") && peer.0.lock().unwrap().uar_without_sign_in;
+    if anonymous && headers.contains_key("authorization") {
+        return StatusCode::UNAUTHORIZED.into_response();
+    }
     if path != "/version"
+        && !anonymous
         && headers.get("authorization").and_then(|v| v.to_str().ok())
             != Some("Bearer synthetic-upstream-token-only")
     {
@@ -120,6 +191,10 @@ async fn upstream(
         gate.release.notified().await;
     }
     let mut s = peer.0.lock().unwrap();
+    if path == "/mcp" {
+        assert_eq!(headers["accept"], "application/json, text/event-stream");
+        return edgequake(&mut s, &body);
+    }
     if path == "/version" {
         return format!("surrealdb-{}", s.version).into_response();
     }
@@ -143,8 +218,20 @@ async fn upstream(
             _ => (),
         }
     }
+    let no_team = s.capability_mode.as_deref() == Some("no_team");
+    if no_team && path.contains("/team-instances/") {
+        return StatusCode::NOT_FOUND.into_response();
+    }
     if path == "/api/uar/capabilities" || path == "/api/v1/collaboration/capabilities" {
-        return Json(json!({"uar_version":"1.3.0","instance":{"id":s.instance_override.as_deref().unwrap_or("instance-a"),"profile":"uar.service-instance/1"},"endpoints":{"runtime":s.endpoint},"authentication":{"principalMode":"token-subject"},"capabilities":["collaboration_team_execution_v1","service_instance_placement_v1"],"bindingOwnerId":"owner-a"})).into_response();
+        let capabilities: &[&str] = if no_team {
+            &["service_instance_placement_v1"]
+        } else {
+            &[
+                "collaboration_team_execution_v1",
+                "service_instance_placement_v1",
+            ]
+        };
+        return Json(json!({"uar_version":"1.3.0","instance":{"id":s.instance_override.as_deref().unwrap_or("instance-a"),"profile":"uar.service-instance/1"},"endpoints":{"runtime":s.endpoint},"authentication":{"principalMode":"token-subject"},"capabilities":capabilities,"bindingOwnerId":"owner-a"})).into_response();
     }
     if path == "/api/v1/collaboration/team-instances/team-a" {
         return Json(team(&s)).into_response();
@@ -153,7 +240,12 @@ async fn upstream(
         return Json(json!({"id":"kb-a"})).into_response();
     }
     if path.ends_with("/ingestion") {
-        return Json(json!({"owner_id":"owner-a","document_id":path.split('/').rev().nth(1).unwrap(),"kb_id":"kb-a","generation":"generation-a","state":if s.ingestion_pending{"pending"}else{"indexed"},"attempts":1})).into_response();
+        let owner = if s.uar_without_sign_in {
+            "issuer-qualified-owner-a"
+        } else {
+            "owner-a"
+        };
+        return Json(json!({"owner_id":owner,"document_id":path.split('/').rev().nth(1).unwrap(),"kb_id":"kb-a","generation":"generation-a","state":if s.ingestion_pending{"pending"}else{"indexed"},"attempts":1})).into_response();
     }
     if path == "/api/uar/knowledge-bases/kb-a/search" {
         return Json(json!({"results":[{"content":ORIGINAL,"score":0.9,"document_id":s.document,"metadata":{}},{"content":EXCLUDED,"score":0.99,"document_id":"unknown-cross-profile","metadata":{}}]})).into_response();
@@ -203,7 +295,7 @@ async fn upstream(
     if path.starts_with("/api/v1/collaboration/team-instances/team-a/tasks/") {
         return Json(s.task.clone().unwrap()).into_response();
     }
-    if path == "/api/v1/entities/" && method == Method::POST {
+    if path == "/api/v1/entities" && method == Method::POST {
         let mut value: Value = serde_json::from_slice(&body).unwrap();
         value["created_at"] = json!("2026-10-26T00:00:00Z");
         value["updated_at"] = value["created_at"].clone();
@@ -326,7 +418,7 @@ impl App {
         let endpoint = peer.0.lock().unwrap().endpoint.clone();
         let base = format!("http://{address}");
         let config = dir.path().join("config.json");
-        let body = json!({"bind":address.to_string(),"data_root":data,"admin_root":null,"allowed_hosts":[address.to_string()],"allowed_origins":[base],"principals":[{"token_sha256":adt_server::sha256(TOKEN.as_bytes()),"principal":p},{"token_sha256":adt_server::sha256(b"synthetic-other-tenant"),"principal":{"tenant_id":"tenant-b","subject":"owner","profile_ids":["*"],"can_create_profiles":true}}],"adapters":{"uar":{"endpoint":endpoint,"bearer_token_env":"ADT_SYNTHETIC_TEST_TOKEN","bindings":[{"tenant_id":"tenant-a","profile_id":profile,"owner_key":"owner-a","workspace_id":"workspace-a","team_instance_id":"team-a","knowledge_base_id":"kb-a"}]},"surreal_memory":{"database_endpoint":endpoint,"expected_server_version":"3.3.0","bindings":[{"tenant_id":"tenant-a","profile_id":profile,"memory_endpoint":endpoint,"bearer_token_env":"ADT_SYNTHETIC_TEST_TOKEN","namespace":"synthetic_ns","database":"synthetic_profile","database_username_env":"UNRESOLVED_TEST_USER","database_password_env":"UNRESOLVED_TEST_PASSWORD"}]}},"execution":{"enabled":enabled,"http":{"mode":"synthetic_loopback","timeout_ms":2000,"max_request_bytes":1048576,"max_response_bytes":1048576},"grants":[{"tenant_id":"tenant-a","profile_id":profile,"allow_uar_upload":true,"allow_generation":true,"allow_memory_projection":true,"memory_gateway_isolation_confirmed":true,"uar_expected_version":"1.3.0","uar_instance_id":"instance-a","uar_member_id":"writer-a","uar_role":"writer","reservation":{"tokens":2048,"costMicrounits":1000,"elapsedSeconds":30}}]}});
+        let body = json!({"bind":address.to_string(),"data_root":data,"admin_root":null,"allowed_hosts":[address.to_string()],"allowed_origins":[base],"principals":[{"token_sha256":adt_server::sha256(TOKEN.as_bytes()),"principal":p},{"token_sha256":adt_server::sha256(b"synthetic-other-tenant"),"principal":{"tenant_id":"tenant-b","subject":"owner","profile_ids":["*"],"can_create_profiles":true}}],"adapters":{"uar":{"endpoint":endpoint,"bearer_token_env":"ADT_SYNTHETIC_TEST_TOKEN","bindings":[{"tenant_id":"tenant-a","profile_id":profile,"owner_key":"owner-a","workspace_id":"workspace-a","team_instance_id":"team-a","knowledge_base_id":"kb-a"}]},"surreal_memory":{"database_endpoint":endpoint,"expected_server_version":"4.0.1","bindings":[{"tenant_id":"tenant-a","profile_id":profile,"memory_endpoint":endpoint,"bearer_token_env":"ADT_SYNTHETIC_TEST_TOKEN","namespace":"synthetic_ns","database":"synthetic_profile","database_username_env":"UNRESOLVED_TEST_USER","database_password_env":"UNRESOLVED_TEST_PASSWORD"}]},"edgequake":{"mcp_endpoint":format!("{endpoint}/mcp"),"expected_server_version":"0.34.0","bearer_token_env":"ADT_SYNTHETIC_TEST_TOKEN","bindings":[{"tenant_id":"tenant-a","profile_id":profile,"workspace_id":"11111111-1111-4111-8111-111111111111"}]}},"execution":{"enabled":enabled,"http":{"mode":"synthetic_loopback","timeout_ms":2000,"max_request_bytes":1048576,"max_response_bytes":1048576},"grants":[{"tenant_id":"tenant-a","profile_id":profile,"allow_uar_upload":true,"allow_generation":true,"allow_memory_projection":true,"memory_gateway_isolation_confirmed":true,"allow_edgequake_upload":true,"edgequake_workspace_isolation_confirmed":true,"uar_expected_version":"1.3.0","uar_instance_id":"instance-a","uar_member_id":"writer-a","uar_role":"writer","reservation":{"tokens":2048,"costMicrounits":1000,"elapsedSeconds":30}}]}});
         std::fs::write(&config, serde_json::to_vec(&body).unwrap()).unwrap();
         let mut app = Self {
             dir,
@@ -418,6 +510,17 @@ impl App {
             .unwrap();
         assert!(r.status().is_success());
         r.json().await.unwrap()
+    }
+    async fn send(&self, id: &str, suffix: &str, body: &Value) -> (StatusCode, String) {
+        let r = self
+            .http
+            .post(self.op_url(id, suffix))
+            .bearer_auth(TOKEN)
+            .json(body)
+            .send()
+            .await
+            .unwrap();
+        (r.status(), r.text().await.unwrap())
     }
     async fn upload(&self) -> String {
         let op = self.admit("uar_upload").await;
@@ -595,6 +698,222 @@ async fn ax05_memory_version_graph_filter_and_entity_cleanup() {
     server.abort();
 }
 #[tokio::test]
+async fn ax06_edgequake_upload_query_and_deletion_report_only_observed_state() {
+    let (peer, server) = Peer::start().await;
+    let app = App::new(&peer, true).await;
+    let op = app.admit("edgequake_upload").await;
+    let id = op["id"].as_str().unwrap();
+    assert_eq!(app.post(id, "/execute").await["status"], "pending");
+    {
+        let mut s = peer.0.lock().unwrap();
+        let (title, text, status) = s.edge_documents.get_mut("edge-doc-1").unwrap();
+        assert_eq!(*title, format!("adt-{id}-{}", app.evidence));
+        assert_eq!(text, ORIGINAL);
+        *status = "indexed";
+    }
+    let done = app.post(id, "/reconcile").await;
+    assert_eq!(done["status"], "completed");
+    assert!(!done.to_string().contains(ORIGINAL));
+
+    // A failed read is not evidence about the document.
+    peer.0.lock().unwrap().edge_unavailable = true;
+    let (status, _) = app.send(id, "/reconcile", &Value::Null).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    assert_eq!(app.get(id, "").await["status"], "completed");
+    peer.0.lock().unwrap().edge_unavailable = false;
+
+    let question = json!({"query":"cobalt"});
+    let (status, body) = app.send(id, "/query", &question).await;
+    assert!(status.is_success());
+    let found: Value = serde_json::from_str(&body).unwrap();
+    assert_eq!(found["truncated"], false);
+    assert_eq!(found["hits"].as_array().unwrap().len(), 1);
+    assert_eq!(found["hits"][0]["text"], ORIGINAL);
+    assert_eq!(found["hits"][0]["evidence_id"], app.evidence);
+    assert_eq!(found["withheld"], 1);
+    peer.0.lock().unwrap().edge_foreign_hit = true;
+    let (status, body) = app.send(id, "/query", &question).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    assert!(!body.contains("Foreign private marker"));
+
+    app.revoke().await;
+    assert!(!app.send(id, "/query", &question).await.0.is_success());
+    // Waiting for the deletion reuses one command, however often it is checked.
+    let mut commands = Vec::new();
+    for _ in 0..3 {
+        let waiting = app.post(id, "/cleanup").await;
+        assert_eq!(waiting["cleanup_confirmed"], false);
+        commands.push(waiting["commands"].as_array().unwrap().len());
+    }
+    assert_eq!(commands, [3, 3, 3]);
+    peer.0.lock().unwrap().edge_documents.clear();
+    assert_eq!(app.post(id, "/cleanup").await["cleanup_confirmed"], true);
+    let s = peer.0.lock().unwrap();
+    assert_eq!((s.edge_ingests, s.deletes), (1, 1));
+    server.abort();
+}
+#[tokio::test]
+async fn ax06_edgequake_credential_with_wider_access_sends_no_source() {
+    let (peer, server) = Peer::start().await;
+    peer.0.lock().unwrap().edge_unrestricted = true;
+    let app = App::new(&peer, true).await;
+    let op = app.admit("edgequake_upload").await;
+    let id = op["id"].as_str().unwrap();
+    let (status, _) = app.send(id, "/execute", &Value::Null).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    assert_eq!(peer.0.lock().unwrap().edge_ingests, 0);
+    // Nothing was claimed, so a corrected credential can still run the operation.
+    peer.0.lock().unwrap().edge_unrestricted = false;
+    assert_eq!(app.post(id, "/execute").await["status"], "pending");
+    assert_eq!(peer.0.lock().unwrap().edge_ingests, 1);
+    server.abort();
+}
+#[tokio::test]
+async fn ax06_one_refused_deletion_does_not_strand_the_other_documents() {
+    let (peer, server) = Peer::start().await;
+    let app = App::new(&peer, true).await;
+    let text = "Second synthetic source.";
+    let second: Value = app
+        .http
+        .post(format!("{}/api/v1/profiles/{}/evidence", app.base, app.profile))
+        .bearer_auth(TOKEN)
+        .json(&json!({"source_id":"synthetic:second","text":text,"authorship":"human_original","context":{"channel":"synthetic","audience":"tests","occurred_at":null},"permissions":{"consent_confirmed":true,"allowed_uses":["remote_projection","remote_embedding","remote_retention"],"source_authority":"synthetic test fixture"},"split":"training","reviewed_spans":[{"start_byte":0,"end_byte":text.len(),"authorship":"human_original"}],"span_review_confirmed":true}))
+        .send()
+        .await
+        .unwrap()
+        .json()
+        .await
+        .unwrap();
+    let admitted: Value = app
+        .http
+        .post(format!(
+            "{}/api/v1/profiles/{}/external-operations",
+            app.base, app.profile
+        ))
+        .bearer_auth(TOKEN)
+        .json(&json!({"kind":"edgequake_upload","evidence_ids":[app.evidence, second["id"]]}))
+        .send()
+        .await
+        .unwrap()
+        .json()
+        .await
+        .unwrap();
+    let id = admitted["id"].as_str().unwrap();
+    app.post(id, "/execute").await;
+    peer.0.lock().unwrap().edge_refuse_delete = Some("edge-doc-1".into());
+    let (status, _) = app.send(id, "/cleanup", &Value::Null).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    {
+        let mut s = peer.0.lock().unwrap();
+        assert_eq!(s.edge_documents["edge-doc-1"].2, "processing");
+        assert_eq!(s.edge_documents["edge-doc-2"].2, "deleting");
+        s.edge_documents.remove("edge-doc-2");
+        s.edge_refuse_delete = None;
+    }
+    assert_eq!(app.post(id, "/cleanup").await["cleanup_confirmed"], false);
+    peer.0.lock().unwrap().edge_documents.clear();
+    assert_eq!(app.post(id, "/cleanup").await["cleanup_confirmed"], true);
+    server.abort();
+}
+#[tokio::test]
+async fn ax06_a_document_missing_before_any_deletion_is_not_confirmed_as_deleted() {
+    let (peer, server) = Peer::start().await;
+    let app = App::new(&peer, true).await;
+    let op = app.admit("edgequake_upload").await;
+    let id = op["id"].as_str().unwrap();
+    app.post(id, "/execute").await;
+    peer.0.lock().unwrap().edge_documents.clear();
+    for _ in 0..2 {
+        let (status, _) = app.send(id, "/cleanup", &Value::Null).await;
+        assert_eq!(status, StatusCode::BAD_REQUEST);
+        assert_eq!(app.get(id, "").await["cleanup_confirmed"], false);
+    }
+    // The operator's own check releases the text without claiming a confirmed deletion.
+    let stated = app.post(id, "/confirm-absent").await;
+    assert!(stated["operator_confirmed_absent_at"].is_string());
+    assert_eq!(stated["cleanup_confirmed"], false);
+    let again = app.admit("edgequake_upload").await;
+    app.post(again["id"].as_str().unwrap(), "/execute").await;
+    assert_eq!(peer.0.lock().unwrap().edge_ingests, 2);
+    server.abort();
+}
+#[tokio::test]
+async fn ax06_a_document_seen_by_cleanup_withdraws_the_absence_statement() {
+    let (peer, server) = Peer::start().await;
+    let app = App::new(&peer, true).await;
+    let op = app.admit("edgequake_upload").await;
+    let id = op["id"].as_str().unwrap();
+    app.post(id, "/execute").await;
+    peer.0.lock().unwrap().edge_refuse_delete = Some("edge-doc-1".into());
+    let (status, _) = app.send(id, "/cleanup", &Value::Null).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    let stated = app.post(id, "/confirm-absent").await;
+    assert!(stated["operator_confirmed_absent_at"].is_string());
+    let (status, _) = app.send(id, "/cleanup", &Value::Null).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    assert!(app.get(id, "").await["operator_confirmed_absent_at"].is_null());
+    server.abort();
+}
+#[tokio::test]
+async fn ax07_uar_without_sign_in_and_earlier_team_bound_upload_can_be_cleaned_up() {
+    let (peer, server) = Peer::start().await;
+    let mut app = App::new(&peer, true).await;
+    app.stop();
+    let mut config: Value = serde_json::from_slice(&std::fs::read(&app.config).unwrap()).unwrap();
+    config["adapters"]["uar"]
+        .as_object_mut()
+        .unwrap()
+        .remove("bearer_token_env");
+    config["adapters"]["uar"]["bindings"][0]["document_owner_key"] =
+        json!("issuer-qualified-owner-a");
+    std::fs::write(&app.config, serde_json::to_vec(&config).unwrap()).unwrap();
+    let endpoint = {
+        let mut s = peer.0.lock().unwrap();
+        s.uar_without_sign_in = true;
+        s.endpoint.clone()
+    };
+    // Recreate the record that the previous release wrote, with a team in the binding.
+    let id = {
+        let store = Store::open(app.dir.path().join("data")).unwrap();
+        let p: Principal =
+            serde_json::from_value(config["principals"][0]["principal"].clone()).unwrap();
+        let binding: adt_core::HostBinding = serde_json::from_value(json!({"binding_id":"earlier-release","endpoint_id":adt_server::sha256(endpoint.as_bytes()),"owner_id":"owner-a","workspace_id":"workspace-a","knowledge_base_id":"kb-a","team_id":"team-a","namespace":null,"database":null})).unwrap();
+        let request =
+            serde_json::from_value(json!({"kind":"uar_upload","evidence_ids":[app.evidence]}))
+                .unwrap();
+        store
+            .admit_external(&p, &app.profile, &request, &binding)
+            .unwrap()
+            .id
+    };
+    app.start().await;
+    assert_eq!(app.post(&id, "/execute").await["status"], "completed");
+    assert_eq!(app.post(&id, "/cleanup").await["cleanup_confirmed"], true);
+    assert_eq!(peer.0.lock().unwrap().deletes, 1);
+    server.abort();
+}
+#[tokio::test]
+async fn ax07_uar_without_team_execution_accepts_uploads_but_not_generation() {
+    let (peer, server) = Peer::start().await;
+    peer.0.lock().unwrap().capability_mode = Some("no_team".into());
+    let app = App::new(&peer, true).await;
+    app.upload().await;
+    let op = app.admit("uar_generate").await;
+    let id = op["id"].as_str().unwrap();
+    let refused = app
+        .http
+        .post(app.op_url(id, "/execute"))
+        .bearer_auth(TOKEN)
+        .send()
+        .await
+        .unwrap();
+    assert_eq!(refused.status(), StatusCode::BAD_REQUEST);
+    assert_eq!(peer.0.lock().unwrap().tasks, 0);
+    // The refusal came before the instruction was sent as a search.
+    assert_eq!(app.get(id, "").await["commands"], json!([]));
+    server.abort();
+}
+#[tokio::test]
 async fn disabled_execution_and_wrong_database_version_never_write() {
     let (peer, server) = Peer::start().await;
     let app = App::new(&peer, false).await;
@@ -613,7 +932,7 @@ async fn disabled_execution_and_wrong_database_version_never_write() {
     assert_eq!(peer.0.lock().unwrap().uploads, 0);
     assert_eq!(peer.0.lock().unwrap().requests, 0);
     drop(app);
-    peer.0.lock().unwrap().version = "3.2.0".into();
+    peer.0.lock().unwrap().version = "3.3.0".into();
     let app = App::new(&peer, true).await;
     let op = app.admit("memory_project").await;
     let id = op["id"].as_str().unwrap();

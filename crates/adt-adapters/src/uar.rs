@@ -1,4 +1,5 @@
-//! Executable owner/workspace-scoped UAR client for the inspected 1.1.1/1.3.0 API contract.
+//! Executable owner/workspace-scoped UAR client for the inspected 1.1.1, 1.3.0 and 1.4.0-rc API contracts.
+//! Document operations need no team; team, task and attempt operations need the team execution capability.
 //! Runtime version matching is mandatory; source inspection and local fixtures do not certify a live service.
 
 use std::sync::Arc;
@@ -16,8 +17,10 @@ pub struct UarClientConfig {
     pub expected_version: String,
     pub instance_id: String,
     pub owner_id: String,
+    /// Owner on ingestion jobs, which can carry an issuer that `owner_id` lacks.
+    pub document_owner_id: String,
     pub workspace_id: String,
-    pub team_id: String,
+    pub team_id: Option<String>,
     pub knowledge_base_id: String,
     pub http: HttpPolicy,
 }
@@ -221,6 +224,14 @@ fn valid_id(value: &str) -> bool {
         && !matches!(value, "." | "..")
 }
 
+fn require_capability(value: &Capabilities, required: &str) -> Result<(), HttpError> {
+    if value.capabilities.iter().any(|name| name == required) {
+        Ok(())
+    } else {
+        Err(HttpError::UnsupportedStatus)
+    }
+}
+
 fn canonical_endpoint(value: &str) -> Result<String, HttpError> {
     let parsed = Url::parse(value).map_err(|_| HttpError::IdentityMismatch)?;
     if !parsed.username().is_empty()
@@ -234,21 +245,22 @@ fn canonical_endpoint(value: &str) -> Result<String, HttpError> {
 }
 
 impl UarClient {
-    pub fn new(config: UarClientConfig, bearer: &str) -> Result<Self, HttpError> {
+    pub fn new(config: UarClientConfig, bearer: Option<&str>) -> Result<Self, HttpError> {
         if [
             &config.expected_version,
             &config.instance_id,
             &config.owner_id,
+            &config.document_owner_id,
             &config.workspace_id,
-            &config.team_id,
             &config.knowledge_base_id,
         ]
-        .iter()
+        .into_iter()
+        .chain(&config.team_id)
         .any(|value| !valid_id(value))
         {
             return Err(HttpError::InvalidConfiguration);
         }
-        let http = BoundedHttpClient::new(&config.endpoint, Some(bearer), config.http.clone())?;
+        let http = BoundedHttpClient::new(&config.endpoint, bearer, config.http.clone())?;
         Ok(Self {
             config,
             http,
@@ -283,6 +295,13 @@ impl UarClient {
         [("x-uar-workspace-id", self.config.workspace_id.as_str())]
     }
 
+    fn team_id(&self) -> Result<&str, HttpError> {
+        self.config
+            .team_id
+            .as_deref()
+            .ok_or(HttpError::InvalidConfiguration)
+    }
+
     fn check_capabilities(&self, value: &Capabilities) -> Result<(), HttpError> {
         if value.uar_version != self.config.expected_version {
             return Err(HttpError::VersionMismatch);
@@ -295,24 +314,11 @@ impl UarClient {
         {
             return Err(HttpError::IdentityMismatch);
         }
-        if ![
-            "collaboration_team_execution_v1",
-            "service_instance_placement_v1",
-        ]
-        .iter()
-        .all(|required| {
-            value
-                .capabilities
-                .iter()
-                .any(|capability| capability == required)
-        }) {
-            return Err(HttpError::UnsupportedStatus);
-        }
-        Ok(())
+        require_capability(value, "service_instance_placement_v1")
     }
 
     fn check_team(&self, team: &UarTeam) -> Result<(), HttpError> {
-        if team.id != self.config.team_id
+        if team.id != self.team_id()?
             || team.owner_id != self.config.owner_id
             || team.workspace_id != self.config.workspace_id
         {
@@ -334,7 +340,7 @@ impl UarClient {
                     "v1",
                     "collaboration",
                     "team-instances",
-                    &self.config.team_id,
+                    self.team_id()?,
                 ],
                 &self.headers(),
                 None,
@@ -346,7 +352,34 @@ impl UarClient {
         Ok(team)
     }
 
+    /// Check the bound instance, owner and knowledge base for document operations.
+    pub async fn verify_documents(&self) -> Result<UarIdentity, HttpError> {
+        let (runtime, _) = self.verify_instance().await?;
+        self.verify_knowledge_base().await?;
+        Ok(self.identity(runtime))
+    }
+
+    /// Check everything document operations need, plus team execution and the bound team.
     pub async fn verify(&self) -> Result<UarIdentity, HttpError> {
+        self.team_id()?;
+        let (runtime, collaboration) = self.verify_instance().await?;
+        for value in [&runtime, &collaboration] {
+            require_capability(value, "collaboration_team_execution_v1")?;
+        }
+        self.bound_team().await?;
+        self.verify_knowledge_base().await?;
+        Ok(self.identity(runtime))
+    }
+
+    fn identity(&self, capabilities: Capabilities) -> UarIdentity {
+        UarIdentity {
+            version: capabilities.uar_version,
+            instance_id: capabilities.instance.id,
+            owner_id: self.config.owner_id.clone(),
+        }
+    }
+
+    async fn verify_instance(&self) -> Result<(Capabilities, Capabilities), HttpError> {
         let capabilities: Capabilities = self
             .http
             .json(
@@ -374,7 +407,10 @@ impl UarClient {
         if collaboration.binding_owner_id.as_deref() != Some(self.config.owner_id.as_str()) {
             return Err(HttpError::IdentityMismatch);
         }
-        self.bound_team().await?;
+        Ok((capabilities, collaboration))
+    }
+
+    async fn verify_knowledge_base(&self) -> Result<(), HttpError> {
         let kb: KnowledgeBase = self
             .http
             .json(
@@ -394,11 +430,7 @@ impl UarClient {
         if kb.id != self.config.knowledge_base_id {
             return Err(HttpError::IdentityMismatch);
         }
-        Ok(UarIdentity {
-            version: capabilities.uar_version,
-            instance_id: capabilities.instance.id,
-            owner_id: self.config.owner_id.clone(),
-        })
+        Ok(())
     }
 
     pub async fn team(&self) -> Result<UarTeam, HttpError> {
@@ -420,7 +452,7 @@ impl UarClient {
                     "v1",
                     "collaboration",
                     "team-instances",
-                    &self.config.team_id,
+                    self.team_id()?,
                     "tasks",
                     task_id,
                 ],
@@ -437,7 +469,7 @@ impl UarClient {
     }
 
     pub async fn upload(&self, filename: &str, bytes: &[u8]) -> Result<UarDocument, HttpError> {
-        self.verify().await?;
+        self.verify_documents().await?;
         self.check_dispatch()?;
         let document: UarDocument = self
             .http
@@ -471,7 +503,7 @@ impl UarClient {
         if !valid_id(document_id) {
             return Err(HttpError::InvalidRequest);
         }
-        self.verify().await?;
+        self.verify_documents().await?;
         let job: UarIngestion = self
             .http
             .json(
@@ -491,7 +523,7 @@ impl UarClient {
                 RequestEffect::Read,
             )
             .await?;
-        if job.owner_id != self.config.owner_id
+        if job.owner_id != self.config.document_owner_id
             || job.document_id != document_id
             || job.kb_id != self.config.knowledge_base_id
             || !valid_id(&job.generation)
@@ -522,7 +554,7 @@ impl UarClient {
         {
             return Err(HttpError::InvalidRequest);
         }
-        self.verify().await?;
+        self.verify_documents().await?;
         self.check_dispatch()?;
         let response: SearchResponse = self
             .http
@@ -557,7 +589,7 @@ impl UarClient {
         if !valid_id(document_id) {
             return Err(HttpError::InvalidRequest);
         }
-        self.verify().await?;
+        self.verify_documents().await?;
         self.http
             .empty(
                 Method::DELETE,
@@ -605,7 +637,7 @@ impl UarClient {
                     "v1",
                     "collaboration",
                     "team-instances",
-                    &self.config.team_id,
+                    self.team_id()?,
                     "tasks",
                 ],
                 &self.headers(),
@@ -654,7 +686,7 @@ impl UarClient {
                     "v1",
                     "collaboration",
                     "team-instances",
-                    &self.config.team_id,
+                    self.team_id()?,
                     "tasks",
                     task_id,
                     "admit",
@@ -681,7 +713,7 @@ impl UarClient {
     ) -> Result<(), HttpError> {
         if attempt.owner_id != self.config.owner_id
             || attempt.workspace_id != self.config.workspace_id
-            || attempt.team_id != self.config.team_id
+            || attempt.team_id != self.team_id()?
             || attempt.task_id != task_id
             || attempt_id.is_some_and(|id| id != attempt.id)
             || !valid_id(&attempt.id)
@@ -728,7 +760,7 @@ impl UarClient {
                     "v1",
                     "collaboration",
                     "team-instances",
-                    &self.config.team_id,
+                    self.team_id()?,
                     "execution",
                 ],
                 &self.headers(),
@@ -780,7 +812,7 @@ impl UarClient {
                     "v1",
                     "collaboration",
                     "team-instances",
-                    &self.config.team_id,
+                    self.team_id()?,
                     "attempts",
                     attempt_id,
                     "cancel",
@@ -815,7 +847,7 @@ impl UarClient {
                     "v1",
                     "collaboration",
                     "team-instances",
-                    &self.config.team_id,
+                    self.team_id()?,
                     "artifacts",
                 ],
                 &self.headers(),
@@ -831,7 +863,7 @@ impl UarClient {
         if selected.iter().any(|artifact| {
             artifact.owner_id != self.config.owner_id
                 || artifact.workspace_id != self.config.workspace_id
-                || artifact.team_id != self.config.team_id
+                || Some(&artifact.team_id) != self.config.team_id.as_ref()
                 || artifact.task_id != task_id
                 || artifact.member_id != attempt.member_id
         }) {

@@ -906,3 +906,148 @@ fn cleanup_waits_for_unresolved_uploads_and_late_mappings_and_remains_idempotent
             .cleanup_confirmed
     );
 }
+
+#[test]
+fn edgequake_workspace_is_isolated_per_profile_and_needs_retention_permission() {
+    let root = tempfile::tempdir().unwrap();
+    let principal = owner();
+    let store = Store::open(root.path()).unwrap();
+    let workspace = |binding_id: &str| HostBinding {
+        binding_id: binding_id.into(),
+        endpoint_id: "synthetic-edgequake".into(),
+        owner_id: None,
+        workspace_id: Some("shared-workspace".into()),
+        knowledge_base_id: None,
+        team_id: None,
+        namespace: None,
+        database: None,
+    };
+    let admit = |name: &str, input: &EvidenceInput, binding: &HostBinding| {
+        let profile = store.create_profile(&principal, name.into(), None).unwrap();
+        let added = store.add_evidence(&principal, &profile.id, input).unwrap();
+        store.admit_external(
+            &principal,
+            &profile.id,
+            &request(ExternalKind::EdgequakeUpload, &added.evidence.id),
+            binding,
+        )
+    };
+    admit("First profile", &evidence(), &workspace("first")).unwrap();
+    assert!(matches!(
+        admit("Second profile", &evidence(), &workspace("second")),
+        Err(Error::Forbidden)
+    ));
+    let mut no_retention = evidence();
+    no_retention
+        .permissions
+        .allowed_uses
+        .retain(|value| value != "remote_retention");
+    let mut own = workspace("third");
+    own.workspace_id = Some("third-workspace".into());
+    assert!(matches!(
+        admit("Third profile", &no_retention, &own),
+        Err(Error::Forbidden)
+    ));
+    // The same reviewed text in two records is sent once.
+    own.workspace_id = Some("fifth-workspace".into());
+    let profile = store
+        .create_profile(&principal, "Fifth profile".into(), None)
+        .unwrap();
+    let mut variant = evidence();
+    variant.source_id = "fixture-variant".into();
+    variant.text = variant
+        .text
+        .replace("AI-private-canary.", "AI-changed-canary.");
+    let ids: Vec<String> = [evidence(), variant]
+        .iter()
+        .map(|input| {
+            store
+                .add_evidence(&principal, &profile.id, input)
+                .unwrap()
+                .evidence
+                .id
+        })
+        .collect();
+    let mut both = request(ExternalKind::EdgequakeUpload, &ids[0]);
+    both.evidence_ids = ids;
+    let first = store
+        .admit_external(&principal, &profile.id, &both, &own)
+        .unwrap();
+    assert_eq!(first.sources.len(), 1);
+    // A second operation admitted earlier must not replace the first one's document.
+    let second = store
+        .admit_external(&principal, &profile.id, &both, &own)
+        .unwrap();
+    let source = first.sources[0].evidence_id.as_str();
+    let prepare = |operation: &str| {
+        store.prepare_external_command(
+            &principal,
+            &profile.id,
+            operation,
+            &spec("upload", ExternalAction::Upload, Some(source)),
+            |_| Ok(b"synthetic".to_vec()),
+        )
+    };
+    let command = prepare(&first.id).unwrap();
+    store
+        .claim_external_command(&principal, &profile.id, &first.id, &command.id)
+        .unwrap();
+    let late = prepare(&second.id).unwrap();
+    let claim_late = || store.claim_external_command(&principal, &profile.id, &second.id, &late.id);
+    assert!(matches!(claim_late(), Err(Error::Conflict)));
+    assert!(matches!(
+        store.admit_external(&principal, &profile.id, &both, &own),
+        Err(Error::Conflict)
+    ));
+    // The first upload's outcome is unknown. Only the operator can release the text, only
+    // after cleanup, and the record never turns that statement into a confirmed deletion.
+    let state_absent = || store.confirm_external_absent(&principal, &profile.id, &first.id);
+    assert!(matches!(state_absent(), Err(Error::Conflict)));
+    store
+        .request_external_cleanup(&principal, &profile.id, &first.id)
+        .unwrap();
+    let stated = state_absent().unwrap();
+    assert!(stated.operator_confirmed_absent_at.is_some());
+    assert!(!stated.cleanup_confirmed);
+    // A request that ends after the statement may still have stored the text.
+    let lost = store
+        .observe_external(
+            &principal,
+            &profile.id,
+            &first.id,
+            &command.id,
+            &ExternalObservation {
+                binding: own.clone(),
+                status: ObservationStatus::Uncertain,
+                correlations: vec![],
+                result: None,
+            },
+        )
+        .unwrap();
+    assert!(lost.operator_confirmed_absent_at.is_none());
+    state_absent().unwrap();
+    // A late receipt for the first upload disproves the statement and blocks again.
+    let arrived = store
+        .observe_external(
+            &principal,
+            &profile.id,
+            &first.id,
+            &command.id,
+            &ExternalObservation {
+                binding: own.clone(),
+                status: ObservationStatus::Pending,
+                correlations: vec![document(source)],
+                result: None,
+            },
+        )
+        .unwrap();
+    assert!(arrived.operator_confirmed_absent_at.is_none());
+    assert!(matches!(claim_late(), Err(Error::Conflict)));
+    state_absent().unwrap();
+    assert!(claim_late().is_ok());
+    own.workspace_id = None;
+    assert!(matches!(
+        admit("Fourth profile", &evidence(), &own),
+        Err(Error::Validation(_))
+    ));
+}

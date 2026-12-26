@@ -1,4 +1,6 @@
 //! Trusted host execution. Kernels have no network or credential access.
+mod edgequake;
+
 use crate::config::sha256;
 use adt_adapters::{
     AdapterConfig, HttpError, HttpPolicy,
@@ -39,6 +41,10 @@ pub struct ExecutionGrant {
     pub allow_memory_projection: bool,
     #[serde(default)]
     pub memory_gateway_isolation_confirmed: bool,
+    #[serde(default)]
+    pub allow_edgequake_upload: bool,
+    #[serde(default)]
+    pub edgequake_workspace_isolation_confirmed: bool,
     pub uar_expected_version: Option<String>,
     pub uar_instance_id: Option<String>,
     pub uar_member_id: Option<String>,
@@ -81,6 +87,9 @@ impl ExecutionConfig {
             if g.allow_memory_projection && !g.memory_gateway_isolation_confirmed {
                 return Err("Memory execution requires confirmed gateway isolation");
             }
+            if g.allow_edgequake_upload && !g.edgequake_workspace_isolation_confirmed {
+                return Err("EdgeQuake execution requires confirmed workspace isolation");
+            }
         }
         Ok(())
     }
@@ -117,6 +126,7 @@ impl ExternalHost {
             ExternalKind::UarUpload => grant.allow_uar_upload,
             ExternalKind::UarGenerate => grant.allow_generation,
             ExternalKind::MemoryProject => grant.allow_memory_projection,
+            ExternalKind::EdgequakeUpload => grant.allow_edgequake_upload,
         } {
             return Err(Error::Forbidden);
         }
@@ -146,7 +156,10 @@ impl ExternalHost {
                 binding.owner_id = Some(b.owner_key.clone());
                 binding.workspace_id = Some(b.workspace_id.clone());
                 binding.knowledge_base_id = Some(b.knowledge_base_id.clone());
-                binding.team_id = Some(b.team_instance_id.clone());
+                // Uploads record no team, so adding one later cannot block their cleanup.
+                if kind == ExternalKind::UarGenerate {
+                    binding.team_id = b.team_instance_id.clone();
+                }
             }
             ExternalKind::MemoryProject => {
                 let c = self
@@ -164,6 +177,17 @@ impl ExternalHost {
                 binding.namespace = Some(b.namespace.clone());
                 binding.database = Some(b.database.clone());
             }
+            ExternalKind::EdgequakeUpload => {
+                let c = self.adapters.edgequake.as_ref().ok_or(Error::Forbidden)?;
+                let b = c
+                    .bindings
+                    .iter()
+                    .find(|b| b.tenant_id == p.tenant_id && b.profile_id == profile)
+                    .ok_or(Error::Forbidden)?;
+                let endpoint = c.canonical_endpoint().map_err(|_| Error::Forbidden)?;
+                binding.endpoint_id = sha256(endpoint.as_bytes());
+                binding.workspace_id = Some(b.workspace_id.clone());
+            }
         }
         binding.binding_id = sha256(&serde_json::to_vec(&binding).map_err(|_| Error::Storage)?);
         Ok(binding)
@@ -177,7 +201,11 @@ impl ExternalHost {
             .find(|b| b.tenant_id == p.tenant_id && b.profile_id == profile)
             .ok_or(Error::Forbidden)?;
         // This is the only UAR credential lookup; disabled/ungranted requests never reach it.
-        let token = std::env::var(&c.bearer_token_env)
+        let token = c
+            .bearer_token_env
+            .as_ref()
+            .map(std::env::var)
+            .transpose()
             .map_err(|_| Error::Validation("Configured UAR credential reference is unavailable"))?;
         UarClient::new(
             UarClientConfig {
@@ -185,12 +213,16 @@ impl ExternalHost {
                 expected_version: grant.uar_expected_version.clone().ok_or(Error::Forbidden)?,
                 instance_id: grant.uar_instance_id.clone().ok_or(Error::Forbidden)?,
                 owner_id: b.owner_key.clone(),
+                document_owner_id: b
+                    .document_owner_key
+                    .clone()
+                    .unwrap_or_else(|| b.owner_key.clone()),
                 workspace_id: b.workspace_id.clone(),
                 team_id: b.team_instance_id.clone(),
                 knowledge_base_id: b.knowledge_base_id.clone(),
                 http: self.config.http.clone(),
             },
-            &token,
+            token.as_deref(),
         )
         .map_err(remote_error)
     }
@@ -260,7 +292,11 @@ impl ExternalHost {
         Ok(client.with_attempt_identity(member, run))
     }
     fn current_binding(&self, p: &Principal, profile: &str, op: &ExternalOperation) -> Result<()> {
-        if self.binding(p, profile, op.kind)? != op.binding {
+        let current = self.binding(p, profile, op.kind)?;
+        // Earlier versions recorded a team for uploads. It has no effect on documents.
+        let earlier_upload =
+            op.kind == ExternalKind::UarUpload && op.binding.same_knowledge_scope(&current);
+        if current != op.binding && !earlier_upload {
             return Err(Error::Conflict);
         }
         Ok(())
@@ -287,6 +323,7 @@ impl ExternalHost {
             ExternalKind::UarUpload => self.upload(p, profile, work).await,
             ExternalKind::MemoryProject => self.project(p, profile, work).await,
             ExternalKind::UarGenerate => self.generate(p, profile, work).await,
+            ExternalKind::EdgequakeUpload => self.edgequake_upload(p, profile, work).await,
         }
     }
     fn prepare<F>(
@@ -500,6 +537,8 @@ impl ExternalHost {
                 .instruction
                 .clone()
                 .ok_or(Error::Validation("Generation requires an instruction"))?;
+            // Search needs no team, so check for one before sending the instruction.
+            client.verify().await.map_err(remote_error)?;
             let search = self.prepare(
                 p,
                 profile,
@@ -522,7 +561,7 @@ impl ExternalHost {
                 u.kind == ExternalKind::UarUpload
                     && u.status == ExternalStatus::Completed
                     && u.source_version == work.operation.source_version
-                    && u.binding == work.operation.binding
+                    && u.binding.same_knowledge_scope(&work.operation.binding)
             }) {
                 for c in &upload.correlations {
                     if c.kind == CorrelationKind::Document
@@ -717,6 +756,7 @@ impl ExternalHost {
         let op = self.store.get_external(p, profile, id)?;
         self.current_binding(p, profile, &op)?;
         match op.kind {
+            ExternalKind::EdgequakeUpload => self.edgequake_reconcile(p, profile, op).await,
             ExternalKind::UarUpload => {
                 let client = self.uar(p, profile, op.kind)?;
                 let documents: Vec<_> = op
@@ -1003,6 +1043,9 @@ impl ExternalHost {
             return Ok(op);
         }
         match op.kind {
+            ExternalKind::EdgequakeUpload => {
+                return self.edgequake_cleanup(p, profile, op).await;
+            }
             ExternalKind::UarUpload => {
                 let client = self.uar(p, profile, op.kind)?;
                 for c in op

@@ -455,7 +455,7 @@ fn tools() -> Vec<Tool> {
             ),
         ),
     ];
-    entries.push(("external_admit","Persist a scoped external operation intent; returns metadata only",object(json!({"profile_id":string,"request":object(json!({"kind":{"type":"string","enum":["uar_upload","uar_generate","memory_project"]},"evidence_ids":{"type":"array","items":string},"expected_version":{"type":["integer","null"]},"instruction":{"type":["string","null"]}}), &["kind","evidence_ids"])}), &["profile_id","request"])));
+    entries.push(("external_admit","Persist a scoped external operation intent; returns metadata only",object(json!({"profile_id":string,"request":object(json!({"kind":{"type":"string","enum":["uar_upload","uar_generate","memory_project","edgequake_upload"]},"evidence_ids":{"type":"array","items":string},"expected_version":{"type":["integer","null"]},"instruction":{"type":["string","null"]}}), &["kind","evidence_ids"])}), &["profile_id","request"])));
     entries.push((
         "external_list",
         "List external operation metadata",

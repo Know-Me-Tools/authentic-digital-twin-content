@@ -1,11 +1,43 @@
-use std::collections::BTreeSet;
+use std::{collections::BTreeSet, net::IpAddr};
 
 use serde::{Deserialize, Serialize};
 use url::Url;
 
 use crate::AdapterError;
 
-pub const REQUIRED_SURREAL_VERSION: &str = "3.3.0";
+/// EdgeQuake's shared default workspace, which `default` also resolves to.
+const DEFAULT_EDGEQUAKE_WORKSPACE: &str = "00000000-0000-0000-0000-000000000003";
+/// A workspace no profile may use. A credential limited to one workspace is refused here.
+pub(crate) const FOREIGN_EDGEQUAKE_WORKSPACE: &str = "ffffffff-ffff-4fff-bfff-ffffffffffff";
+
+/// Oldest stable release accepted. Later 4.x releases are accepted; 5.x is not.
+pub const MINIMUM_SURREAL_VERSION: (u64, u64, u64) = (4, 0, 1);
+
+/// Parse a supported stable release. Prerelease and build suffixes are refused.
+pub(crate) fn supported_surreal_version(value: &str) -> Option<(u64, u64, u64)> {
+    let mut parts = value.split('.').map(|part| {
+        let canonical = !part.is_empty()
+            && part.bytes().all(|byte| byte.is_ascii_digit())
+            && (part.len() == 1 || !part.starts_with('0'));
+        canonical.then(|| part.parse::<u64>().ok()).flatten()
+    });
+    let version = (parts.next()??, parts.next()??, parts.next()??);
+    (parts.next().is_none()
+        && version.0 == MINIMUM_SURREAL_VERSION.0
+        && version >= MINIMUM_SURREAL_VERSION)
+        .then_some(version)
+}
+
+/// True when the observed release is supported and not older than the configured minimum.
+pub(crate) fn accepts_surreal_version(minimum: &str, observed: &str) -> bool {
+    matches!(
+        (
+            supported_surreal_version(minimum),
+            supported_surreal_version(observed),
+        ),
+        (Some(minimum), Some(observed)) if observed >= minimum
+    )
+}
 
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -19,7 +51,9 @@ pub struct AdapterConfig {
 #[serde(deny_unknown_fields)]
 pub struct UarConfig {
     pub endpoint: String,
-    pub bearer_token_env: String,
+    /// Omit only for a UAR on this machine that runs with sign-in turned off.
+    #[serde(default)]
+    pub bearer_token_env: Option<String>,
     pub bindings: Vec<UarBinding>,
 }
 
@@ -29,8 +63,13 @@ pub struct UarBinding {
     pub tenant_id: String,
     pub profile_id: String,
     pub owner_key: String,
+    /// Owner key on UAR's ingestion jobs, when it differs. UAR 1.4 adds the issuer there.
+    #[serde(default)]
+    pub document_owner_key: Option<String>,
     pub workspace_id: String,
-    pub team_instance_id: String,
+    /// Needed for generation only. Document operations work without a team.
+    #[serde(default)]
+    pub team_instance_id: Option<String>,
     pub knowledge_base_id: String,
 }
 
@@ -38,6 +77,7 @@ pub struct UarBinding {
 #[serde(deny_unknown_fields)]
 pub struct SurrealMemoryConfig {
     pub database_endpoint: String,
+    /// Oldest server release this configuration accepts, within the supported range.
     pub expected_server_version: String,
     pub bindings: Vec<SurrealMemoryBinding>,
 }
@@ -61,8 +101,18 @@ pub struct SurrealMemoryBinding {
 #[serde(deny_unknown_fields)]
 pub struct EdgeQuakeConfig {
     pub mcp_endpoint: String,
+    /// Exact release whose workspace and error behavior was checked.
+    pub expected_server_version: String,
     pub bearer_token_env: String,
     pub bindings: Vec<EdgeQuakeBinding>,
+}
+
+impl EdgeQuakeConfig {
+    /// One spelling per address, so a respelled URL cannot hide a shared workspace.
+    pub fn canonical_endpoint(&self) -> Result<String, AdapterError> {
+        let url = endpoint(&self.mcp_endpoint, false)?;
+        Ok(url.as_str().trim_end_matches('/').to_owned())
+    }
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -111,8 +161,16 @@ pub struct ValidatedAdapters {
 impl AdapterConfig {
     pub fn validate(&self) -> Result<ValidatedAdapters, AdapterError> {
         if let Some(uar) = &self.uar {
-            endpoint(&uar.endpoint, false)?;
-            env_reference(&uar.bearer_token_env)?;
+            let uar_url = endpoint(&uar.endpoint, false)?;
+            match &uar.bearer_token_env {
+                Some(reference) => env_reference(reference)?,
+                None if numeric_loopback(&uar_url) => (),
+                None => {
+                    return Err(AdapterError::InvalidConfig(
+                        "only a UAR on a numeric loopback address may omit a credential",
+                    ));
+                }
+            }
             let mut scopes = BTreeSet::new();
             let mut stores = BTreeSet::new();
             let mut teams = BTreeSet::new();
@@ -122,7 +180,6 @@ impl AdapterConfig {
                 for value in [
                     &binding.owner_key,
                     &binding.workspace_id,
-                    &binding.team_instance_id,
                     &binding.knowledge_base_id,
                 ] {
                     identifier(value)?;
@@ -132,22 +189,24 @@ impl AdapterConfig {
                         "profiles must not share a UAR knowledge base",
                     ));
                 }
-                if !teams.insert((
-                    &binding.owner_key,
-                    &binding.workspace_id,
-                    &binding.team_instance_id,
-                )) {
-                    return Err(AdapterError::InvalidConfig(
-                        "profiles must not share a UAR team instance",
-                    ));
+                if let Some(owner) = &binding.document_owner_key {
+                    identifier(owner)?;
+                }
+                if let Some(team) = &binding.team_instance_id {
+                    identifier(team)?;
+                    if !teams.insert((&binding.owner_key, &binding.workspace_id, team)) {
+                        return Err(AdapterError::InvalidConfig(
+                            "profiles must not share a UAR team instance",
+                        ));
+                    }
                 }
             }
         }
         if let Some(memory) = &self.surreal_memory {
             endpoint(&memory.database_endpoint, true)?;
-            if memory.expected_server_version != REQUIRED_SURREAL_VERSION {
+            if supported_surreal_version(&memory.expected_server_version).is_none() {
                 return Err(AdapterError::InvalidConfig(
-                    "expected remote SurrealDB version must be exactly 3.3.0",
+                    "expected remote SurrealDB version must be a stable 4.x release from 4.0.1",
                 ));
             }
             let mut scopes = BTreeSet::new();
@@ -178,13 +237,22 @@ impl AdapterConfig {
         }
         if let Some(edgequake) = &self.edgequake {
             endpoint(&edgequake.mcp_endpoint, false)?;
+            identifier(&edgequake.expected_server_version)?;
             env_reference(&edgequake.bearer_token_env)?;
             let mut scopes = BTreeSet::new();
             let mut workspaces = BTreeSet::new();
             nonempty_bindings(edgequake.bindings.len())?;
             for binding in &edgequake.bindings {
                 scope(&binding.tenant_id, &binding.profile_id, &mut scopes)?;
-                identifier(&binding.workspace_id)?;
+                // One spelling per workspace, so two profiles cannot share it by alias.
+                if !canonical_uuid(&binding.workspace_id)
+                    || [DEFAULT_EDGEQUAKE_WORKSPACE, FOREIGN_EDGEQUAKE_WORKSPACE]
+                        .contains(&binding.workspace_id.as_str())
+                {
+                    return Err(AdapterError::InvalidConfig(
+                        "EdgeQuake workspace must be a lowercase UUID other than the default",
+                    ));
+                }
                 if !workspaces.insert(&binding.workspace_id) {
                     return Err(AdapterError::InvalidConfig(
                         "profiles must not share an EdgeQuake workspace",
@@ -224,19 +292,38 @@ impl ValidatedAdapters {
         }
     }
 
-    /// Require exact observed version before any future remote data operation.
+    /// Require a supported observed version before any remote data operation.
     /// Passing this check alone does not attest auth, migrations or durability.
     pub fn check_observed_surreal_version(&self, observed: &str) -> Result<(), AdapterError> {
-        if self.config.surreal_memory.is_none() {
-            return Err(AdapterError::Disabled);
-        }
-        if observed != REQUIRED_SURREAL_VERSION {
+        let memory = self
+            .config
+            .surreal_memory
+            .as_ref()
+            .ok_or(AdapterError::Disabled)?;
+        if !accepts_surreal_version(&memory.expected_server_version, observed) {
             return Err(AdapterError::InvalidConfig(
-                "observed remote SurrealDB version must be exactly 3.3.0",
+                "observed remote SurrealDB version is outside the accepted 4.x range",
             ));
         }
         Ok(())
     }
+}
+
+fn canonical_uuid(value: &str) -> bool {
+    value.len() == 36
+        && value.bytes().enumerate().all(|(index, byte)| match index {
+            8 | 13 | 18 | 23 => byte == b'-',
+            _ => matches!(byte, b'0'..=b'9' | b'a'..=b'f'),
+        })
+}
+
+/// Host names are excluded, because they depend on name resolution.
+pub(crate) fn numeric_loopback(url: &Url) -> bool {
+    url.host_str()
+        .unwrap_or_default()
+        .trim_matches(['[', ']'])
+        .parse::<IpAddr>()
+        .is_ok_and(|ip| ip.is_loopback())
 }
 
 fn nonempty_bindings(length: usize) -> Result<(), AdapterError> {

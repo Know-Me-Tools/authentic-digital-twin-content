@@ -51,13 +51,13 @@ impl Drop for Peer {
 impl Peer {
     async fn start() -> Self {
         let state = Arc::new(PeerState {
-            version: Mutex::new("surrealdb-3.3.0\n".to_owned()),
+            version: Mutex::new("surrealdb-4.0.1\n".to_owned()),
             graph: Mutex::new(json!({"entities": [], "relations": []})),
             ..PeerState::default()
         });
         let app = Router::new()
             .route("/version", get(version))
-            .route("/api/v1/entities/", post(create))
+            .route("/api/v1/entities", post(create))
             .route("/api/v1/entities/search", get(search))
             .route("/api/v1/entities/{name}/neighbors", get(neighbors))
             .route("/api/v1/entities/{name}", delete(remove))
@@ -78,7 +78,7 @@ impl Peer {
         AdapterConfig {
             surreal_memory: Some(SurrealMemoryConfig {
                 database_endpoint: format!("{}/rpc", self.endpoint),
-                expected_server_version: "3.3.0".to_owned(),
+                expected_server_version: "4.0.1".to_owned(),
                 bindings: vec![SurrealMemoryBinding {
                     tenant_id: "synthetic-tenant".to_owned(),
                     profile_id: "synthetic-profile".to_owned(),
@@ -278,13 +278,15 @@ async fn real_memory_client_version_create_reconcile_graph_and_delete_are_scoped
 #[tokio::test]
 async fn wrong_observed_database_version_prevents_gateway_writes() {
     let peer = Peer::start().await;
-    *peer.state.version.lock().unwrap() = "surrealdb-3.3.1".to_owned();
-    let error = peer
-        .client()
-        .create_entity(&input("own-name"))
-        .await
-        .unwrap_err();
-    assert_eq!(error, HttpError::VersionMismatch);
+    for refused in ["3.3.0", "4.0.0", "4.1.0-beta", "5.0.0"] {
+        *peer.state.version.lock().unwrap() = format!("surrealdb-{refused}");
+        let error = peer
+            .client()
+            .create_entity(&input("own-name"))
+            .await
+            .unwrap_err();
+        assert_eq!(error, HttpError::VersionMismatch, "{refused}");
+    }
     assert_eq!(peer.state.writes.load(Ordering::SeqCst), 0);
     assert_eq!(peer.state.requests.load(Ordering::SeqCst), 0);
 }
@@ -423,7 +425,7 @@ async fn websocket_rpc_endpoint_probes_http_root_version_without_gateway_credent
             .await
             .unwrap()
             .observed_server_version,
-        "3.3.0"
+        "4.0.1"
     );
     assert_eq!(peer.state.version_requests.load(Ordering::SeqCst), 1);
     assert_eq!(peer.state.requests.load(Ordering::SeqCst), 0);

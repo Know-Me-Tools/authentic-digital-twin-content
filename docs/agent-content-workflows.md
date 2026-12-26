@@ -116,7 +116,7 @@ service merely because that service is connected.
 The standalone skill does not depend on the optional Axum/React service. Its first
 service slice targets evidence administration and durable local eligibility jobs;
 it does not establish semantic graph construction or human voice fidelity. Check
-actual capabilities/receipts. UAR orchestration and remote SurrealDB exactly 3.3.0
+actual capabilities/receipts. UAR orchestration and SurrealDB 4.0.1 or later
 or optional EdgeQuake require scoped destination authorization and live verification.
 Keep configuration validation distinct from tested compatibility. MCP evidence tools
 and replay are metadata-only; raw-source inspection uses authorized current evidence

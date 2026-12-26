@@ -12,6 +12,7 @@ pub enum ExternalKind {
     UarUpload,
     UarGenerate,
     MemoryProject,
+    EdgequakeUpload,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
@@ -35,6 +36,24 @@ pub struct HostBinding {
     pub team_id: Option<String>,
     pub namespace: Option<String>,
     pub database: Option<String>,
+}
+
+impl HostBinding {
+    /// True when both bindings reach the same knowledge base. Uploads record no
+    /// team, so the team is not part of this comparison.
+    pub fn same_knowledge_scope(&self, other: &Self) -> bool {
+        self.endpoint_id == other.endpoint_id
+            && self.owner_id == other.owner_id
+            && self.workspace_id == other.workspace_id
+            && self.knowledge_base_id == other.knowledge_base_id
+    }
+
+    /// The workspace that is itself the store: no knowledge base divides it further.
+    fn workspace_store(&self) -> Option<&str> {
+        self.workspace_id
+            .as_deref()
+            .filter(|_| self.knowledge_base_id.is_none())
+    }
 }
 
 #[derive(Clone, Copy, Debug, Serialize, Deserialize, PartialEq, Eq)]
@@ -187,6 +206,10 @@ pub struct ExternalOperation {
     pub cleanup_receipts: Vec<CleanupReceipt>,
     pub cleanup_requested: bool,
     pub cleanup_confirmed: bool,
+    /// When the operator stated that an EdgeQuake workspace no longer holds this text.
+    /// It allows the text to be sent again. It is not a deletion receipt.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub operator_confirmed_absent_at: Option<String>,
     pub remote_history_retained: bool,
     pub created_at: String,
     pub updated_at: String,
@@ -314,6 +337,13 @@ impl Store {
             }
             validate_binding_isolation(state, profile_id, binding)?;
             let projections = project_sources(state, principal, profile_id, request)?;
+            if request.kind == ExternalKind::EdgequakeUpload
+                && projections
+                    .iter()
+                    .any(|p| text_may_be_stored(state, binding, "", &p.source.projected_sha256))
+            {
+                return Err(Error::Conflict);
+            }
             let timestamp = now();
             let metadata = ExternalOperation {
                 id: Uuid::new_v4().to_string(),
@@ -334,6 +364,7 @@ impl Store {
                 cleanup_receipts: Vec::new(),
                 cleanup_requested: false,
                 cleanup_confirmed: false,
+                operator_confirmed_absent_at: None,
                 remote_history_retained: false,
                 created_at: timestamp.clone(),
                 updated_at: timestamp.clone(),
@@ -487,7 +518,10 @@ impl Store {
                         && upload.metadata.status == ExternalStatus::Completed
                         && upload.metadata.source_version == record.metadata.source_version
                         && upload.payload.is_some()
-                        && same_knowledge_scope(&upload.metadata.binding, &record.metadata.binding)
+                        && upload
+                            .metadata
+                            .binding
+                            .same_knowledge_scope(&record.metadata.binding)
                         && upload
                             .metadata
                             .sources
@@ -649,6 +683,22 @@ impl Store {
                     return Err(Error::Conflict);
                 }
             }
+            // Another operation may have sent the same text since this one was admitted.
+            // Checked here because claiming is what permits the request.
+            if command.spec.action == ExternalAction::Upload
+                && record.metadata.kind == ExternalKind::EdgequakeUpload
+                && record.metadata.sources.iter().any(|source| {
+                    Some(&source.evidence_id) == command.spec.evidence_id.as_ref()
+                        && text_may_be_stored(
+                            state,
+                            &record.metadata.binding,
+                            operation_id,
+                            &source.projected_sha256,
+                        )
+                })
+            {
+                return Err(Error::Conflict);
+            }
             let record = state
                 .external_operations
                 .get_mut(operation_id)
@@ -753,6 +803,13 @@ impl Store {
                 .get_mut(operation_id)
                 .ok_or(Error::NotFound)?;
             merge_correlations(&mut record.metadata, &observation.correlations)?;
+            // A document seen after the operator's statement disproves it, and an upload
+            // that ends after the statement may still have stored the text.
+            if (!observation.correlations.is_empty() || !cleanup_action)
+                && observation.status != ObservationStatus::Deleted
+            {
+                record.metadata.operator_confirmed_absent_at = None;
+            }
             let command = record
                 .metadata
                 .commands
@@ -905,6 +962,31 @@ impl Store {
         })
     }
 
+    /// Record the operator's statement that the workspace no longer holds this text, for
+    /// uploads whose outcome or removal EdgeQuake cannot prove. Cleanup stays unconfirmed.
+    pub fn confirm_external_absent(
+        &self,
+        principal: &Principal,
+        profile_id: &str,
+        operation_id: &str,
+    ) -> Result<ExternalOperation> {
+        self.transact(|state| {
+            let record = authorize_external(state, principal, profile_id, operation_id)?;
+            if record.metadata.kind != ExternalKind::EdgequakeUpload
+                || !record.metadata.cleanup_requested
+            {
+                return Err(Error::Conflict);
+            }
+            let record = state
+                .external_operations
+                .get_mut(operation_id)
+                .ok_or(Error::NotFound)?;
+            record.metadata.operator_confirmed_absent_at = Some(now());
+            event(record, "operator_confirmed_absent")?;
+            Ok(record.metadata.clone())
+        })
+    }
+
     pub fn external_result(
         &self,
         principal: &Principal,
@@ -986,6 +1068,13 @@ fn validate_binding(binding: &HostBinding, kind: ExternalKind) -> Result<()> {
                 ));
             }
         }
+        ExternalKind::EdgequakeUpload => {
+            if binding.workspace_store().is_none() {
+                return Err(Error::Validation(
+                    "EdgeQuake requires an isolated workspace binding",
+                ));
+            }
+        }
     }
     Ok(())
 }
@@ -1008,6 +1097,8 @@ fn validate_binding_isolation(
                 && ((old.knowledge_base_id.is_some()
                     && old.knowledge_base_id == binding.knowledge_base_id)
                     || (old.team_id.is_some() && old.team_id == binding.team_id)
+                    || (old.workspace_store().is_some()
+                        && old.workspace_store() == binding.workspace_store())
                     || (old.namespace.is_some()
                         && old.database.is_some()
                         && old.namespace == binding.namespace
@@ -1019,17 +1110,56 @@ fn validate_binding_isolation(
     Ok(())
 }
 
-fn same_knowledge_scope(left: &HostBinding, right: &HostBinding) -> bool {
-    left.endpoint_id == right.endpoint_id
-        && left.owner_id == right.owner_id
-        && left.workspace_id == right.workspace_id
-        && left.knowledge_base_id == right.knowledge_base_id
+/// EdgeQuake keeps one document per text in a workspace: sending the same text again
+/// deletes the earlier document. True while another operation's copy may still exist.
+fn text_may_be_stored(
+    state: &State,
+    binding: &HostBinding,
+    operation_id: &str,
+    projected_sha256: &str,
+) -> bool {
+    state
+        .external_operations
+        .values()
+        .map(|record| &record.metadata)
+        .filter(|other| {
+            other.kind == ExternalKind::EdgequakeUpload
+                && other.id != operation_id
+                && other.operator_confirmed_absent_at.is_none()
+                && other.binding.same_knowledge_scope(binding)
+        })
+        .any(|other| {
+            other
+                .sources
+                .iter()
+                .filter(|source| source.projected_sha256 == projected_sha256)
+                .any(|source| {
+                    let remains = other.correlations.iter().any(|document| {
+                        document.kind == CorrelationKind::Document
+                            && document.evidence_id.as_ref() == Some(&source.evidence_id)
+                            && !other.cleanup_receipts.iter().any(|receipt| {
+                                receipt.kind == document.kind
+                                    && receipt.remote_id == document.remote_id
+                                    && receipt.status == ObservationStatus::Deleted
+                            })
+                    });
+                    remains
+                        || other.commands.iter().any(|command| {
+                            command.spec.evidence_id.as_ref() == Some(&source.evidence_id)
+                                && !source_write_resolved(other, command)
+                        })
+                })
+        })
 }
 
 fn required_uses(kind: ExternalKind) -> &'static [&'static str] {
     match kind {
         ExternalKind::UarUpload | ExternalKind::MemoryProject => {
             &["remote_projection", "remote_embedding"]
+        }
+        // EdgeQuake also keeps the text and extracts entities with a model provider.
+        ExternalKind::EdgequakeUpload => {
+            &["remote_projection", "remote_embedding", "remote_retention"]
         }
         ExternalKind::UarGenerate => &["generation", "remote_projection", "remote_retention"],
     }
@@ -1061,6 +1191,7 @@ fn project_sources(
         .map(|e| e.content_sha256.as_str())
         .collect();
     let mut hashes = BTreeSet::new();
+    let mut projected = BTreeSet::new();
     let mut output = Vec::new();
     for id in selected {
         let evidence = state
@@ -1109,6 +1240,12 @@ fn project_sources(
             ));
         }
         if !hashes.insert(evidence.content_sha256.clone()) {
+            continue;
+        }
+        // Different records can contain the same reviewed text.
+        if request.kind == ExternalKind::EdgequakeUpload
+            && !projected.insert(digest(text.as_bytes()))
+        {
             continue;
         }
         output.push(StoredProjection {
@@ -1181,7 +1318,10 @@ fn current_external<'a>(
 
 fn validate_action(operation: &ExternalOperation, spec: &CommandSpec) -> Result<()> {
     let allowed = match spec.action {
-        ExternalAction::Upload => operation.kind == ExternalKind::UarUpload,
+        ExternalAction::Upload => matches!(
+            operation.kind,
+            ExternalKind::UarUpload | ExternalKind::EdgequakeUpload
+        ),
         ExternalAction::Search
         | ExternalAction::CreateTask
         | ExternalAction::AdmitTask
@@ -1368,7 +1508,9 @@ fn validate_correlations(
             return Err(Error::Forbidden);
         }
         match operation.kind {
-            ExternalKind::UarUpload if correlation.kind != CorrelationKind::Document => {
+            ExternalKind::UarUpload | ExternalKind::EdgequakeUpload
+                if correlation.kind != CorrelationKind::Document =>
+            {
                 return Err(Error::Forbidden);
             }
             ExternalKind::MemoryProject if correlation.kind != CorrelationKind::Entity => {
@@ -1436,11 +1578,11 @@ fn merge_correlations(
 
 fn completion_ready(operation: &ExternalOperation, has_result: bool) -> bool {
     match operation.kind {
-        ExternalKind::UarUpload | ExternalKind::MemoryProject => {
-            let kind = if operation.kind == ExternalKind::UarUpload {
-                CorrelationKind::Document
-            } else {
+        ExternalKind::UarUpload | ExternalKind::EdgequakeUpload | ExternalKind::MemoryProject => {
+            let kind = if operation.kind == ExternalKind::MemoryProject {
                 CorrelationKind::Entity
+            } else {
+                CorrelationKind::Document
             };
             operation.sources.iter().all(|source| {
                 operation.correlations.iter().any(|correlation| {

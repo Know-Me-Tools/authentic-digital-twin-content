@@ -7,7 +7,7 @@ HTTP. `apps/admin` contains React 19 administration. See [service setup](service
 and the [service contract](architecture/service-contract.md).
 
 The standalone Markdown skill works without this runtime. Remote execution,
-semantic graphs, generation and live SurrealDB 3.3.0 compatibility are not
+semantic graphs, generation and live SurrealDB 4.x compatibility are not
 established by local build or fixture success. Advertise only implemented features
 supported by appropriate acceptance receipts.
 
@@ -68,7 +68,7 @@ Require destination permission and server-owned bindings. Do not create teams,
 upload evidence or resolve credentials merely because an adapter is configured.
 See [adapter contracts](storage/adapters.md).
 
-Shared SurrealDB is remote-only and must be exactly 3.3.0. Namespace/database/profile
+SurrealDB is a separate server and must be a stable 4.x release, 4.0.1 or later. Namespace/database/profile
 isolation and deletion of retained history need authorized live acceptance.
 Never substitute embedded storage or run startup migrations. EdgeQuake is optional;
 an ingestion/deletion admission is not its terminal outcome.

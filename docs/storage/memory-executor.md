@@ -8,7 +8,8 @@ copy.
 
 ## Contract and source
 
-The entity contract was inspected at surreal-memory-server revision
+The local 1.11.0 server on SurrealDB 4.0.1 serves the same routes, but this client
+has not been run against it. The entity contract was inspected at surreal-memory-server revision
 `1184156d9cf2fb576faf83284cb7339f42011ef5` (package 1.10.2, SurrealDB dependencies
 pinned to 3.3.0). `MemoryClient` uses these source routes:
 
@@ -56,8 +57,9 @@ entity creation. Only reviewed, permitted training evidence may be projected;
 held-out evaluation samples and revoked evidence must remain excluded.
 
 Each entity operation first observes the configured database with the documented
-read-only `GET /version` endpoint. Only `3.3.0` or `surrealdb-3.3.0` (with surrounding
-whitespace permitted) passes. Configuration pins and the memory server's `/health`
+read-only `GET /version` endpoint. A stable 4.x release passes if it is at least
+4.0.1 and at least `expected_server_version`, with or without the `surrealdb-`
+prefix. Releases 3.x and 5.x and prereleases fail. Configuration pins and the memory server's `/health`
 package version are not database-version evidence. This does not instantiate a
 database client, open a schema session, or run migrations. The official protocol
 reference is [SurrealDB HTTP protocol](https://github.com/surrealdb/docs.surrealdb.com/blob/main/src/content/reference/rest-api/http-protocol.mdx).
@@ -68,8 +70,8 @@ prefixes are rejected during construction; no reverse-proxy URL is guessed.
 Deployments with path-prefixed database gateways require an explicit supported
 version-probe configuration in a later change. The probe receives no gateway
 bearer or database credentials. If unauthenticated version observation is denied,
-execution fails closed. Production transport requires HTTPS; numeric loopback HTTP
-is available only through the explicit synthetic policy.
+execution fails closed. Transport requires HTTPS, except that the
+`local_loopback` mode allows plain HTTP to a numeric loopback address.
 
 ## Retention and unsupported surfaces
 
@@ -90,6 +92,6 @@ projection/reconciliation/deletion, foreign graph filtering, encoded identity,
 wrong observed version, uncertain and mismatched create responses, gateway
 credentials, missing isolation/scope, and database probe paths. These tests must
 run with the integrator's completed phase gate. Their presence is not evidence of
-a successful run. Live SurrealDB 3.3.0 compatibility, deployed gateway isolation,
+a successful run. Live SurrealDB 4.x compatibility, deployed gateway isolation,
 provider retention, and real credentials remain unverified until separately
 authorized live checks occur.

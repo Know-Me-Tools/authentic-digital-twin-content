@@ -76,7 +76,7 @@ pub enum RemoteTarget {
     Uar {
         owner_key: String,
         workspace_id: String,
-        team_instance_id: String,
+        team_instance_id: Option<String>,
         knowledge_base_id: String,
     },
     SurrealMemory {
@@ -196,6 +196,11 @@ impl ValidatedAdapters {
                         || request.remote_expected_revision.is_none())
                 {
                     return Err(AdapterError::InvalidOperation);
+                }
+                if request.action == ProjectionAction::RunAgent
+                    && binding.team_instance_id.is_none()
+                {
+                    return Err(AdapterError::MissingBinding);
                 }
                 RemoteTarget::Uar {
                     owner_key: binding.owner_key.clone(),

@@ -2,15 +2,15 @@
   "schemaVersion": "1",
   "generatedBy": "kbd-runtime",
   "projectionContractVersion": 2,
-  "sourceRevision": 234,
-  "derivedRevision": 234,
+  "sourceRevision": 235,
+  "derivedRevision": 235,
   "frontier": {
     "464b5e51-b329-43fd-93b7-ba899d827cd0": 206,
     "f0120d8a-022d-48be-b859-1213d040f108": 15,
-    "f480dc0e-b72c-4dda-88fc-06aeedbfa3f8": 13
+    "f480dc0e-b72c-4dda-88fc-06aeedbfa3f8": 14
   },
   "conflictCount": 0,
-  "updatedAt": "2026-12-07T14:19:08.620228Z",
+  "updatedAt": "2026-12-23T15:37:10.405448Z",
   "cursor": [
     "article-composition",
     "execute"
@@ -88,6 +88,18 @@
             }
           }
         ],
+        "annotations": []
+      },
+      {
+        "type": "phase",
+        "id": "connect-live-services",
+        "canonicalId": "connect-live-services",
+        "status": "PENDING",
+        "progress": {
+          "done": 0,
+          "total": 0
+        },
+        "children": [],
         "annotations": []
       },
       {

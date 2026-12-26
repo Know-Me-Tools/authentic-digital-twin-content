@@ -27,7 +27,7 @@ the Rust service or the admin.
 
 | Defect | Effect | Source |
 |---|---|---|
-| A remote operation has one lifetime limit of 256 commands, shared by uploads, status reads and cleanup | A large upload that stays pending through several reconciliations can reach the limit, after which cleanup of the uploaded evidence is refused | Open review comment on [pull request 3](https://github.com/Know-Me-Tools/authentic-digital-twin-content/pull/3); the limit is still in `crates/adt-core/src/external.rs`. Not reproduced by a test |
+| A remote operation has one lifetime limit of 256 commands, shared by uploads, status reads and cleanup | A large upload that stays pending through several reconciliations can reach the limit, after which cleanup of the uploaded evidence is refused | Open review comment on [pull request 3](https://github.com/Know-Me-Tools/authentic-digital-twin-content/pull/3); EdgeQuake operations reuse commands and avoid it; for the others the limit is still in `crates/adt-core/src/external.rs`. Not reproduced by a test |
 | An inconclusive memory read is recorded as `uncertain` and never superseded | A later exact match may not restore the operation to completed | Open review comment on [pull request 3](https://github.com/Know-Me-Tools/authentic-digital-twin-content/pull/3); the check is still in place. Not reproduced by a test |
 | Article export attaches the latest composition attempt, not the one that produced the exported draft | After a manual revision, the receipt in the manifest can describe a different draft | [Phase verification](../.kbd-orchestrator/phases/article-composition/verification.md) |
 | A server stop during a composition request leaves the attempt pending | That article can no longer be generated or replaced by import; a new packet is needed. A caller disconnect no longer has this effect | [Phase verification](../.kbd-orchestrator/phases/article-composition/verification.md) |
@@ -65,10 +65,11 @@ the Rust service or the admin.
 Each needs a verified destination and the owner's explicit permission first.
 
 - Qualify one real composition endpoint and record its retention terms.
-- Verify UAR 1.3.0 and shared SurrealDB 3.3.0 against running instances.
+- Verify the UAR, SurrealDB 4.x and EdgeQuake clients against running instances.
+- Enable generation on a UAR instance that advertises team execution. The inspected
+  1.4.0-rc.7 instance does not.
 - Produce one article from approved evidence, run its artifact, and record the
   author's verdict on voice.
-- Decide whether EdgeQuake is needed. It is configuration-only today.
 
 Not built: automatic account ingestion, semantic retrieval, a production identity
 provider and multi-process hosting.

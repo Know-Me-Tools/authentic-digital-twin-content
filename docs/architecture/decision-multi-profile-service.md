@@ -14,7 +14,7 @@ Use one Axum application for authenticated REST, Streamable HTTP MCP and the Rea
 
 Use UAR as the orchestration boundary. Its source already integrates liter-llm for inference, so a separate liter-llm orchestration mode would duplicate responsibilities. UAR knowledge bases are per-profile projections, not the authority for consent, source attribution or removal. Read the [UAR source assessment](source-assessments/uar.md) for the APIs and gaps actually observed. No paused UAR code or deployment is changed.
 
-Surreal-memory and optional EdgeQuake are projections behind explicit server-owned bindings. Shared remote SurrealDB must be exactly 3.3.0 and isolated by namespace/database/profile policy. A configured URL is not compatibility evidence. Existing memory history retains deleted text; a source deletion cannot claim complete downstream erasure without a proven purge receipt. See the [storage assessment](source-assessments/storage.md). Configuration validation never loads a credential value, migrates a database or performs a network call.
+Surreal-memory and optional EdgeQuake are projections behind explicit server-owned bindings. SurrealDB must be a stable 4.x release, 4.0.1 or later (changed from exactly 3.3.0 on 2026-12-23), and isolated by namespace/database/profile policy. A configured URL is not compatibility evidence. Existing memory history retains deleted text; a source deletion cannot claim complete downstream erasure without a proven purge receipt. See the [storage assessment](source-assessments/storage.md). Configuration validation never loads a credential value, migrates a database or performs a network call.
 
 ## First slice and later gates
 
@@ -30,4 +30,4 @@ The new Cargo workspace uses exact direct dependency pins and a generated lockfi
 
 The transport API was checked against [rmcp 3.7.0](https://docs.rs/rmcp/3.7.0/rmcp/) and [Axum 0.8.9](https://docs.rs/axum/0.8.9/axum/). Workspace inheritance follows the [Cargo manifest reference](https://doc.rust-lang.org/cargo/reference/workspaces.html). Direct dependency versions were checked against published package documentation and cached crates.io package manifests; version existence is not a security audit. The [MCP assessment](source-assessments/mcp.md) distinguishes the current protocol from legacy initialization.
 
-The uncomfortable risk is a useful local interface implying that remote retrieval, deletion or voice quality has been verified. Remote SurrealDB 3.3.0, deployed UAR, EdgeQuake, Windows and Linux execution remain NOT RUN until receipts say otherwise. No inference or remote database operation is authorized by this decision.
+The uncomfortable risk is a useful local interface implying that remote retrieval, deletion or voice quality has been verified. SurrealDB 4.x, deployed UAR, EdgeQuake, Windows and Linux execution remain NOT RUN until receipts say otherwise. No inference or remote database operation is authorized by this decision.

@@ -1,6 +1,6 @@
 # Local multi-profile service
 
-The service combines authenticated Axum REST and Streamable HTTP MCP with a React 19 admin. Evidence files remain canonical. Explicit host operations can execute UAR and memory clients; optional configuration alone does not activate a connection, upload a source or establish compatibility. Consult the phase verification receipts for observed acceptance results.
+The service combines authenticated Axum REST and Streamable HTTP MCP with a React 19 admin. Evidence files remain canonical. Explicit host operations can execute UAR, memory and EdgeQuake clients; optional configuration alone does not activate a connection, upload a source or establish compatibility. Consult the phase verification receipts for observed acceptance results.
 
 ## Build and run
 
@@ -41,11 +41,13 @@ For articles, use the [local writing workflow](article-writing.md): prepare a si
 
 Use UAR for orchestration with its existing liter-llm inference integration. Keep consent, provenance, profile authorization and deletion policy in this service. The [architecture decision](architecture/decision-multi-profile-service.md) links source assessments. The [executor guide](storage/adapters.md) documents concrete UAR upload, search, task admission, result reconciliation and cleanup, plus memory entity projection and scoped graph reads. These operations require explicit per-profile grants and current evidence permissions. The service does not install teams, migrate SurrealDB or ingest account data automatically.
 
-Shared remote SurrealDB must be exactly 3.3.0. The memory client probes its actual version before writes; namespace/database/profile isolation requires an authenticated, isolated gateway. EdgeQuake is optional and has no enabled executor in this phase. An admitted remote task is not a completed index or deletion. Credentials are references in configuration and are not resolved at startup. UAR team history has no complete purge contract: generation requires explicit remote-retention permission and never promises global erasure.
+SurrealDB must be a stable 4.x release, 4.0.1 or later. The memory client probes its actual version before writes; namespace/database/profile isolation requires an authenticated, isolated gateway. EdgeQuake is optional; its client needs a credential limited to the profile's own workspace. An admitted remote task is not a completed index or deletion. Credentials are references in configuration and are not resolved at startup. UAR team history has no complete purge contract: generation requires explicit remote-retention permission and never promises global erasure.
 
-The admin's **Inspect installed services** action is available only to explicitly configured host operators. It inventories existing launch agents without creating, starting or changing services. Found, running, healthy, compatible and authorized remain separate states. See the [discovery guide](../scripts/service-discovery/README.md) for configuration precedence, ambiguity and manual setup. A discovered PID never enables execution. The shared runtime setup owner remains responsible for the requested UAR 1.3.0 installation.
+The admin's **Inspect installed services** action is available only to explicitly configured host operators. It inventories existing launch agents without creating, starting or changing services. Found, running, healthy, compatible and authorized remain separate states. See the [discovery guide](../scripts/service-discovery/README.md) for configuration precedence, ambiguity and manual setup. A discovered PID never enables execution. The runtime owner remains responsible for the UAR installation.
 
 To expose inventory, add an optional `discovery` object to the private server configuration with absolute `node_executable` and `helper_path` paths, an `allowed_operators` array of exact `{tenant_id, subject}` pairs, and optional `overrides` containing `{kind, endpoint}`. The helper path points to this checkout's `scripts/service-discovery/discover.mjs`; use the Node executable actually installed on that host. Empty operator grants deny inspection. Ordinary profile creation permission does not grant access to host inventory. Overrides identify existing instances and preserve their configured endpoint paths; they do not activate adapters.
+
+On macOS, do not set `ProcessType` to `Background` in the service's launch agent. It throttles child processes, and the inventory helper can then exceed its 10-second limit. Use `Standard`.
 
 ## Verification
 
@@ -59,4 +61,4 @@ This runs the finite local acceptance commands serially and writes timestamped l
 
 The latest recorded full run was on 2026-12-06, on macOS with synthetic data. All 11 gates passed: 83 Rust tests (one more is a helper that its parent test starts), 10 browser and discovery tests, and 18 portability tests. See the [receipt](../.kbd-orchestrator/phases/article-composition/verification/2026-12-06T14-48-06.462Z/receipt.json). The repository's CI does not run this suite. [Status and expected improvements](roadmap.md) lists known defects and remaining gates.
 
-The uncomfortable limitation is that a working executor can look like a verified remote digital twin. Live UAR 1.3.0, shared SurrealDB 3.3.0, provider inference, semantic quality, full downstream erasure and human voice acceptance remain separate unverified gates. Discovery proposes reuse; it does not grant access or change an installed runtime.
+The uncomfortable limitation is that a working executor can look like a verified remote digital twin. Live UAR, SurrealDB and EdgeQuake, provider inference, semantic quality, full downstream erasure and human voice acceptance remain separate unverified gates. Discovery proposes reuse; it does not grant access or change an installed runtime.

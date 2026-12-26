@@ -5,12 +5,16 @@
 
 pub mod composition;
 mod config;
+pub mod edgequake;
 pub mod http;
 pub mod memory;
 mod operations;
 pub mod uar;
 
 pub use config::*;
+pub use edgequake::{
+    EdgeQuakeClient, EdgeQuakeHit, EdgeQuakeRetrieval, EdgeQuakeState, VerifiedWorkspace,
+};
 pub use http::{BoundedHttpClient, EndpointMode, HttpError, HttpPolicy, RequestEffect};
 pub use memory::{
     MemoryClient, MemoryDeleteReceipt, MemoryEntity, MemoryEntityInput, MemoryGraph,
